@@ -13,3 +13,6 @@ tests/shots
 skills-lock.json
 VIDEO_SKILLS_REPORT.md
 docs/GAME_SKILLS_REPORT.md
+
+.vercel
+.env*

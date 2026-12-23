@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-**Nothing has been deployed.** `vercel.json` also has `"git": { "deploymentEnabled": false }`, so connecting a Git repository to Vercel will not publish the game by itself. Delete that line when you want automatic deployments.
+**Live at https://laksam-rider.vercel.app** (Vercel project `laksam-rider`), first deployed 2026-12-24.
 
 ## What gets deployed
 
@@ -33,7 +33,7 @@ npx vercel             # preview address; who can open it depends on the project
 npx vercel --prod      # production
 ```
 
-The first run asks for a project name. To undo a production deployment, use **Deployments → Promote** on an earlier one, or `npx vercel rollback`.
+To undo a production deployment, use **Deployments → Promote** on an earlier one, or `npx vercel rollback`.
 
 ## Headers
 

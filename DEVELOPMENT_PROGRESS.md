@@ -28,10 +28,11 @@ Updated 2026-12-24. Test results are in [artifacts/final-evidence.md](artifacts/
 - [x] Light models for distant vehicles, people and animals; town geometry packed; shaders compiled in parallel
 - [x] Library code split from game code
 - [x] `vercel.json`, security headers and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- [x] Live at https://laksam-rider.vercel.app
 
 ## Pending
 
-- [ ] Deploy to Vercel (needs the owner's approval)
+- [ ] Rare traffic glitch: two rickshaws can briefly touch where a junction exit narrows
 - [ ] Try it on a real phone, and in Safari and Firefox
 - [ ] Ride test by a person: handling, sound, medal times
 - [ ] Local knowledge check: schools, mosques and bazaars that OpenStreetMap does not have

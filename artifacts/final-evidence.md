@@ -36,6 +36,12 @@ Live counter on medium: 41–80 fps, with automatic resolution between 100% and 
 - Game loaded under the headers in `vercel.json` with no console errors.
 - `npm audit --omit=dev`: 0 vulnerabilities.
 
+## Public site, https://laksam-rider.vercel.app
+
+- All browser suites against the public address: 143 passed, 1 failed (bypass: two rickshaws overlapped in 1 of 161 samples).
+- Real-time visit without debug mode, desktop and emulated iPhone: riding, braking, map, touch throttle and audio work; no console errors, no failed files; 9 files, 893 kB.
+- Menu ready in 13–18 s on this computer, against 17 s for the local copy at the same time. Files arrive in 1–3 s; the rest is building the town.
+
 ## Not tested
 
-A physical phone, Safari, Firefox, sound by ear, handling with a human rider, or a real Vercel deployment.
+A physical phone, Safari, Firefox, sound by ear or handling with a human rider.
