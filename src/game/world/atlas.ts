@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { makeRng, type Rng } from '../core/math.ts';
+import { SITES } from './derived.ts';
+import { PLACES } from './mapData.ts';
 
 export type UV = [number, number, number, number];
 const SIZE = 2048;
@@ -33,15 +35,62 @@ export class Atlas {
   private y = 0;
   private row = 0;
   texture!: THREE.CanvasTexture;
+  /** A second sheet with the boards of every named place. */
+  names!: THREE.CanvasTexture;
+  private tall = TALL;
 
   constructor() {
     this.canvas.width = SIZE;
     this.canvas.height = TALL;
     this.ctx = this.canvas.getContext('2d')!;
     this.draw(makeRng(42));
-    this.texture = new THREE.CanvasTexture(this.canvas);
-    this.texture.colorSpace = THREE.SRGBColorSpace;
-    this.texture.anisotropy = 8;
+    this.texture = this.finish();
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = this.canvas.height = this.tall = SIZE;
+    this.ctx = this.canvas.getContext('2d')!;
+    this.x = this.y = this.row = 0;
+    this.drawNames();
+    this.names = this.finish();
+  }
+
+  private finish() {
+    const t = new THREE.CanvasTexture(this.canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }
+
+  private drawNames() {
+    const boards: [string, string, string][] = [
+      ['station', 'রেলস্টেশন', 'RAILWAY STATION'], ['nawabbari', 'নবাব বাড়ি', 'NAWAB BARI'], ['college', 'সরকারি কলেজ', 'GOVT. COLLEGE'], ['health', 'হাসপাতাল', 'HOSPITAL'],
+      ['fatehpur', 'ফতেপুর', 'FATEHPUR'], ['dighi', 'জগন্নাথ দীঘি', 'JAGANNATH DIGHI'], ['stadium', 'স্টেডিয়াম', 'STADIUM'], ['bazar', 'লাকসাম বাজার', 'LAKSAM BAZAAR'],
+      ['parishad', 'উপজেলা পরিষদ', 'UPAZILA PARISHAD'], ['dakatia', 'ডাকাতিয়া নদী', 'DAKATIA RIVER'],
+      ...PLACES.filter((p) => p.union).map((p): [string, string, string] => [p.id, p.bn, p.name.toUpperCase()]),
+    ];
+    for (const [k, bn, en] of boards) {
+      this.add(`name_${k}`, 264, 96, (c) => {
+        c.fillStyle = '#f6f3ea';
+        c.fillRect(0, 0, 264, 96);
+        c.fillStyle = '#1a1a1a';
+        c.fillRect(0, 0, 264, 6);
+        c.fillRect(0, 90, 264, 6);
+        this.text(bn, 132, 37, 38, 244, '#161616', 800);
+        this.text(en, 132, 73, 21, 244, '#333', 600);
+      });
+    }
+    SITES.forEach(([id], i) => {
+      const p = PLACES.find((k) => k.id === id)!;
+      const [bg, fg] = [['#0c5c3b', '#ffffff'], ['#103f86', '#ffffff'], ['#7c1f28', '#fff3d0'], ['#f3efe2', '#14507a']][i % 4];
+      this.add(`plate_${id}`, 448, 80, (c) => {
+        c.fillStyle = bg;
+        c.fillRect(0, 0, 448, 80);
+        c.strokeStyle = fg;
+        c.lineWidth = 3;
+        c.strokeRect(4, 4, 440, 72);
+        this.text(p.bn, 224, 31, 36, 420, fg, 800);
+        this.text(p.name, 224, 61, 19, 420, fg, 600);
+      });
+    });
   }
 
   private add(name: string, w: number, h: number, fn: (c: CanvasRenderingContext2D) => void) {
@@ -50,7 +99,7 @@ export class Atlas {
       this.y += this.row + 4;
       this.row = 0;
     }
-    if (this.y + h > TALL) throw new Error('Atlas is full');
+    if (this.y + h > this.tall) throw new Error('Atlas is full');
     const { ctx } = this;
     ctx.save();
     ctx.translate(this.x, this.y);
@@ -59,7 +108,7 @@ export class Atlas {
     ctx.clip();
     fn(ctx);
     ctx.restore();
-    this.uv[name] = [(this.x + 1) / SIZE, 1 - (this.y + h - 1) / TALL, (this.x + w - 1) / SIZE, 1 - (this.y + 1) / TALL];
+    this.uv[name] = [(this.x + 1) / SIZE, 1 - (this.y + h - 1) / this.tall, (this.x + w - 1) / SIZE, 1 - (this.y + 1) / this.tall];
     this.x += w + 4;
     this.row = Math.max(this.row, h);
   }
@@ -427,21 +476,6 @@ export class Atlas {
     plate('cinema', '#b3202a', '#ffe06a', 'পলাশ সিনেমা হল', 'PALASH CINEMA HALL');
     plate('busstop', '#103f86', '#ffffff', 'বাস স্টপ', 'BUS STOP');
     board('welcome', [['লাকসামে স্বাগতম', 'Welcome to Laksam', '★']]);
-    for (const [k, bn, en] of [
-      ['station', 'রেলস্টেশন', 'RAILWAY STATION'], ['nawabbari', 'নবাব বাড়ি', 'NAWAB BARI'], ['college', 'সরকারি কলেজ', 'GOVT. COLLEGE'], ['health', 'হাসপাতাল', 'HOSPITAL'],
-      ['fatehpur', 'ফতেপুর', 'FATEHPUR'], ['dighi', 'জগন্নাথ দীঘি', 'JAGANNATH DIGHI'], ['stadium', 'স্টেডিয়াম', 'STADIUM'], ['bazar', 'লাকসাম বাজার', 'LAKSAM BAZAAR'],
-      ['parishad', 'উপজেলা পরিষদ', 'UPAZILA PARISHAD'], ['dakatia', 'ডাকাতিয়া নদী', 'DAKATIA RIVER'],
-    ]) {
-      this.add(`name_${k}`, 330, 120, (c) => {
-        c.fillStyle = '#f6f3ea';
-        c.fillRect(0, 0, 330, 120);
-        c.fillStyle = '#1a1a1a';
-        c.fillRect(0, 0, 330, 8);
-        c.fillRect(0, 112, 330, 8);
-        this.text(bn, 165, 46, 48, 300, '#161616', 800);
-        this.text(en, 165, 91, 26, 300, '#333', 600);
-      });
-    }
     const round = (name: string, fn: (c: CanvasRenderingContext2D) => void) =>
       this.add(name, 128, 128, (c) => {
         c.fillStyle = '#fff';

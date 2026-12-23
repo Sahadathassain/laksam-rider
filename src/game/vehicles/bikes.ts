@@ -19,6 +19,14 @@ export const BIKES: BikeSpec[] = [
   { id: 'haor', name: 'Haor 200X', kind: 'Trail', blurb: 'Long travel and knobbly tyres for the paddy tracks.', top: 112, accel: 5.6, power: 96, brake: 8, grip: 8.6, agility: 1.16, offroad: 0.96, gears: 5, idle: 1400, redline: 9000, cyl: 1, color: 0xe0641c, accent: 0xf3f1ea, style: 'trail', seat: 0.94, lean: 0.06, bars: [0.4, 1.18, 0.36], foot: [0.19, 0.42, 0.02] },
 ];
 
+/** The owner's changes to a bike: colours, helmet, and things bolted on. */
+export interface BikeLook { paint?: number; accent?: number; helmet?: number; extras?: Extra[] }
+export type Extra = 'rack' | 'box' | 'guard' | 'screen';
+export const EXTRAS: [Extra, string][] = [['rack', 'Carrier'], ['box', 'Top box'], ['guard', 'Leg guard'], ['screen', 'Windscreen']];
+export const PAINTS = [0xb5202a, 0x123f8c, 0x0f7a4b, 0xe0641c, 0xf0b429, 0x5a2a7a, 0x111417, 0xe9e6dc, 0x7f878c, 0x0e7f8c];
+export const ACCENTS = [0xf0b429, 0x39c0d8, 0xf4f2ea, 0xc79a3a, 0xd8402f, 0x7fd14a, 0x1b1d1f];
+export const HELMETS = [0x20262c, 0xf0efe9, 0xb5202a, 0x123f8c, 0xf0b429, 0x0f7a4b];
+
 type MatKey = 'paint' | 'accent' | 'black' | 'metal' | 'chrome' | 'rubber' | 'seat' | 'lens' | 'tail';
 
 export interface BikeModel {
@@ -75,14 +83,15 @@ function wheel(r: number, w: number, spoked: boolean, knob: boolean) {
   return k;
 }
 
-export function createBike(s: BikeSpec): BikeModel {
+export function createBike(s: BikeSpec, look: BikeLook = {}): BikeModel {
+  const has = (e: Extra) => !!look.extras?.includes(e);
   const st = s.style;
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
   const tailMat = std({ color: 0x7a0d0b, emissive: 0xff2010, emissiveIntensity: 0.15, roughness: 0.4 });
   const lensMat = std({ color: 0xe8eef0, emissive: 0xfff0cc, emissiveIntensity: 0.25, roughness: 0.15 });
   const mats: Record<string, THREE.Material> = {
-    paint: new THREE.MeshPhysicalMaterial({ color: s.color, roughness: 0.34, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.7 }),
-    accent: std({ color: s.accent, roughness: 0.4, metalness: 0.2, envMapIntensity: 1.4 }),
+    paint: new THREE.MeshPhysicalMaterial({ color: look.paint ?? s.color, roughness: 0.34, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.7 }),
+    accent: std({ color: look.accent ?? s.accent, roughness: 0.4, metalness: 0.2, envMapIntensity: 1.4 }),
     black: std({ color: 0x191b1d, roughness: 0.5, metalness: 0.45, envMapIntensity: 1.3 }),
     metal: std({ color: 0x8b9094, roughness: 0.42, metalness: 0.85, envMapIntensity: 1.6 }),
     chrome: std({ color: 0xd9dee0, roughness: 0.13, metalness: 1, envMapIntensity: 2 }),
@@ -95,7 +104,8 @@ export function createBike(s: BikeSpec): BikeModel {
     jeans: std({ color: 0x2c3646, roughness: 0.9 }),
     skin: std({ color: 0x8a5a3c, roughness: 0.7 }),
     shoe: std({ color: 0x2b201a, roughness: 0.7 }),
-    helmet: new THREE.MeshPhysicalMaterial({ color: st === 'sport' ? 0xf0efe9 : 0x20262c, roughness: 0.25, clearcoat: 1, envMapIntensity: 1.6 }),
+    helmet: new THREE.MeshPhysicalMaterial({ color: look.helmet !== undefined ? look.helmet : st === 'sport' ? 0xf0efe9 : 0x20262c, roughness: 0.25, clearcoat: 1, envMapIntensity: 1.6 }),
+    clear: new THREE.MeshStandardMaterial({ color: 0xbfd6dc, roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.34, side: THREE.DoubleSide, envMapIntensity: 2 }),
     visor: std({ color: 0x0c1218, roughness: 0.08, metalness: 0.6, envMapIntensity: 2 }),
   };
   const R = st === 'trail' ? 0.335 : 0.305;
@@ -188,6 +198,19 @@ export function createBike(s: BikeSpec): BikeModel {
   k.add('tail', T.box(st === 'classic' ? 0.09 : 0.13, 0.055, 0.045, 0, ty, tz));
   k.add('black', T.box(0.05, 0.02, 0.22, 0, ty - 0.1, tz + 0.02).rotateX(0), T.box(0.19, 0.13, 0.012, 0, ty - 0.2, tz - 0.05));
   k.add('accent', T.box(0.17, 0.11, 0.004, 0, ty - 0.2, tz - 0.058));
+  // Things the owner has bolted on.
+  const ry = Math.max(ty + 0.07, s.seat + 0.09);
+  if (has('rack') || has('box')) {
+    for (const x of [-0.1, -0.035, 0.035, 0.1]) k.add('metal', T.bar([x, ry, tz + 0.26], [x, ry, tz - 0.16], 0.008));
+    for (const z of [0.26, 0.05, -0.16]) k.add('metal', T.bar([-0.12, ry, tz + z], [0.12, ry, tz + z], 0.009));
+    for (const x of [-0.11, 0.11]) k.add('metal', T.bar([x, ry, tz + 0.05], [x * 0.9, ty - 0.12, tz + 0.2], 0.009));
+  }
+  if (has('box')) {
+    k.add('black', profile([[tz - 0.3, ry + 0.02], [tz + 0.16, ry + 0.02], [tz + 0.13, ry + 0.21], [tz - 0.27, ry + 0.21]], 0.42, 0.04, false, 2));
+    k.add('paint', profile([[tz - 0.28, ry + 0.2], [tz + 0.13, ry + 0.2], [tz + 0.06, ry + 0.33], [tz - 0.22, ry + 0.33]], 0.41, 0.05, false, 2));
+    k.add('tail', T.box(0.2, 0.03, 0.02, 0, ry + 0.17, tz - 0.31));
+  }
+  if (has('guard')) for (const x of [-1, 1]) k.add('chrome', T.tube([[x * 0.07, 0.3, 0.3], [x * 0.3, 0.32, 0.4], [x * 0.34, 0.52, 0.44], [x * 0.24, 0.66, 0.42], [x * 0.05, 0.7, 0.38]], 0.014, 24));
   if (st !== 'classic') k.add('black', T.arc(R + 0.055, 0.018, R, zr, 0.6, 2.5, 3.6, 16));
   k.into(body, mats);
 
@@ -220,6 +243,11 @@ export function createBike(s: BikeSpec): BikeModel {
   } else {
     f.add(st === 'classic' ? 'chrome' : 'paint', T.ball(0.115, 0, 0.92, 0.53, 1, 1, 0.95, 14));
     f.add('lens', new THREE.CylinderGeometry(0.098, 0.1, 0.03, 18).rotateX(Math.PI / 2).translate(0, 0.92, 0.625));
+  }
+  if (has('screen') && st !== 'sport') {
+    const g = new THREE.CylinderGeometry(0.3, 0.26, 0.42, 12, 1, true, -0.75, 1.5).scale(0.95, 1, 0.75).rotateX(-0.38).translate(0, 1.27, 0.33);
+    f.add('clear', g);
+    f.add('metal', T.bar([-0.12, 1.02, 0.46], [-0.15, 1.2, 0.5], 0.007), T.bar([0.12, 1.02, 0.46], [0.15, 1.2, 0.5], 0.007));
   }
   f.add('black', T.axle(0.05, 0.05, 0.055, 1.05, 0.44, 14).rotateY(0), T.box(0.2, 0.05, 0.08, 0, 1.03, 0.46));
   if (st === 'trail') f.add('paint', profile([[1.0, 0.7], [0.6, 0.78], [0.36, 0.72], [0.6, 0.72]], 0.14, 0.012));

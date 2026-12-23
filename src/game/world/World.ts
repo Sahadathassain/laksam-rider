@@ -1,21 +1,19 @@
 import * as THREE from 'three';
-import { Batcher } from '../core/Batcher.ts';
-import { ColliderGrid, makeBox } from '../core/Collision.ts';
-import { makeRng } from '../core/math.ts';
+import { ColliderGrid } from '../core/Collision.ts';
 import { ActorBatch, actorMaterial, nightUniform } from '../vehicles/parts.ts';
-import { vehicleById } from '../vehicles/npcModels.ts';
 import { CLOTH, personGeometry } from '../vehicles/people.ts';
 import { Atlas } from './atlas.ts';
-import { Buildings, type SitSpot } from './buildings.ts';
+import type { SitSpot } from './buildings.ts';
+import type { Pack } from './gen.ts';
 import { Layout, type Edge } from './Layout.ts';
 import { Life } from './Life.ts';
-import { HX, HZ, PLACES, WATER_LEVEL, type Place } from './mapData.ts';
-import { createMaterials, wetUniform, NO_SHADOW, type Mats } from './materials.ts';
+import { PLACES, type Place } from './mapData.ts';
+import { createMaterials, wetUniform, type Mats } from './materials.ts';
 import { Props } from './props.ts';
 import { Railway } from './Railway.ts';
-import { buildRails, buildRoads } from './roads.ts';
 import { Sky } from './Sky.ts';
-import { placeSites, Terrain, type Pond } from './Terrain.ts';
+import { Stream, type Walk } from './Stream.ts';
+import { Terrain, TerrainModel } from './Terrain.ts';
 import { createTextures, type Textures } from './textures.ts';
 import { Grass, timeUniform, Vegetation } from './Vegetation.ts';
 
@@ -30,12 +28,14 @@ export class World {
   sky!: Sky;
   veg = new Vegetation();
   grass!: Grass;
-  props = new Props();
+  props!: Props;
+  stream!: Stream;
+  /** Footpaths near the rider. */
+  walks: Walk[] = [];
   railway!: Railway;
   life!: Life;
-  ponds: Pond[] = [];
   places: Place[] = PLACES.map((p) => ({ ...p }));
-  parked: Buildings['parked'] = [];
+  parked: Pack['parked'] = [];
   mats!: Mats;
   atlasUV: Atlas['uv'] = {};
   tex!: Textures;
@@ -44,64 +44,66 @@ export class World {
   private smoke!: THREE.InstancedMesh;
   private smokeSrc: [number, number, number][] = [];
   drawDist = 420;
-  private culled: { o: THREE.Object3D; x: number; z: number; r: number; near: number }[] = [];
   private farPlain!: THREE.Mesh;
 
   /** Builds in stages so the loading bar can repaint between them. */
-  async build(renderer: THREE.WebGLRenderer, step: (label: string, k: number) => Promise<void>) {
+  async build(renderer: THREE.WebGLRenderer, start: { x: number; z: number; far: number }, step: (label: string, k: number) => Promise<void>) {
+    // A second builder only where there are cores and memory to spare.
+    const many = (navigator.hardwareConcurrency ?? 4) >= 8 && !matchMedia('(pointer: coarse)').matches;
+    const crew = Stream.crew(many ? 2 : 1);
     await step('Surveying the roads', 0.05);
     const L = (this.layout = new Layout());
-    const sites = placeSites(L);
-    this.ponds = sites.ponds;
-    await step('Flooding the paddies', 0.16);
-    const T = (this.terrain = new Terrain(L, sites));
-    await step('Painting the shop signs', 0.3);
+    const T = (this.terrain = new Terrain(new TerrainModel(L)));
+    await step('Painting the shop signs', 0.2);
     this.tex = createTextures();
     const atlas = new Atlas();
     this.atlasUV = atlas.uv;
     this.mats = createMaterials(this.tex, atlas);
     this.mats.dirt.color.setRGB(1.55, 1.6, 1.62);
     T.build(this.scene, this.tex);
-    await step('Laying tarmac and track', 0.46);
-    const b = new Batcher(250);
-    buildRoads(b, L, this.colliders);
-    buildRails(b, L, this.colliders);
-    await step('Opening the bazaar', 0.56);
-    const bl = new Buildings(b, L, T, this.colliders, atlas);
-    bl.build();
-    this.parked = bl.parked;
-    this.props.build(this.scene, b, L, T, this.colliders, atlas, this.tex, this.mats);
-    b.build(this.scene, this.mats, NO_SHADOW);
-    await step('Planting trees', 0.7);
-    this.veg.populate(L, T, this.colliders);
     this.veg.build(this.scene, this.tex);
     this.grass = new Grass(T, this.tex, 15000);
     this.scene.add(this.grass.mesh);
     this.makeWater();
-    await step('Calling the train', 0.82);
+    this.props = new Props(this.scene, L, this.tex);
+    await step('Calling the train', 0.34);
     this.railway = new Railway(this.scene, L);
     this.railway.parkedBoxes.forEach((x) => this.colliders.add(x));
-    for (const k of this.parked) {
-      const type = vehicleById(k.id);
-      this.colliders.add(makeBox(k.x, k.z, type.wid, type.len, k.rot));
-    }
-    this.life = new Life(this.scene, L, T, this.colliders, this.ponds);
-    this.makePeople(bl.sit, bl.stand);
-    this.makeSmoke(bl.smoke);
-    // Beyond the fog nothing is visible, so static chunks out there are skipped entirely.
-    // Small details (rails, lamps, wires, kerb paint) drop out earlier: they are sub-pixel by then.
-    const small: Record<string, number> = { steel: 0.45, paint: 0.4, lamp: 0.6, dark: 0.5, wires: 0.6, dirt: 0.6, track: 0.7, plain: 0.8 };
-    this.scene.updateMatrixWorld(true);
-    for (const o of [...this.scene.children, ...this.terrain.group.children]) {
-      if (!(o instanceof THREE.Mesh || o instanceof THREE.LineSegments) || o instanceof THREE.InstancedMesh || o.name === 'water' || o.name === 'far') continue;
-      o.geometry.computeBoundingSphere();
-      const s = o.geometry.boundingSphere!;
-      this.culled.push({ o, x: s.center.x, z: s.center.z, r: s.radius, near: small[o.name] ?? 1 });
-    }
-    this.farPlain = this.terrain.group.children.find((c) => c.name === 'far') as THREE.Mesh;
+    this.life = new Life(this.scene);
+    this.makePeople();
+    this.makeSmoke();
+    this.farPlain = T.group.children.find((c) => c.name === 'far') as THREE.Mesh;
     this.sky = new Sky(this.scene, renderer);
     this.sky.onChange = () => this.applyNight();
+    this.stream = new Stream({ scene: this.scene, mats: this.mats, terrain: T, veg: this.veg, col: this.colliders, L, water: this.water, atlas });
+    await step('Raising the landmarks', 0.42);
+    await this.stream.start(crew);
+    const r = Math.min(start.far, 420);
+    while (!this.stream.ready(start.x, start.z, r)) {
+      this.stream.update(start.x, start.z, start.far, 2);
+      await step('Building Laksam around you', 0.45 + 0.42 * this.stream.progress(start.x, start.z, r));
+    }
+    this.gather(start.x, start.z);
   }
+
+  private gathered = { v: -1, x: 1e9, z: 1e9 };
+  /** Collect the people, animals, lamps and parked vehicles of the squares near the rider. */
+  gather(x: number, z: number) {
+    const g = this.gathered;
+    if (g.v === this.stream.version && Math.hypot(g.x - x, g.z - z) < 40) return;
+    Object.assign(g, { v: this.stream.version, x, z });
+    const near = this.stream.around(x, z, 230);
+    const packs = [this.stream.resident!, ...near.map((c) => c.pack)];
+    const spots = (k: 'sit' | 'stand') => packs.flatMap((p) => { const out: SitSpot[] = []; for (let a = p[k], i = 0; i < a.length; i += 5) if (Math.abs(a[i] - x) < 400 && Math.abs(a[i + 2] - z) < 400) out.push({ x: a[i], y: a[i + 1], z: a[i + 2], rot: a[i + 3], driver: a[i + 4] > 0 }); return out; });
+    this.setPeople(spots('sit'), spots('stand'));
+    this.smokeSrc = packs.flatMap((p) => p.smoke);
+    this.life.setSpots(near.map((c) => c.pack.herds!));
+    this.props.setLamps(near.concat(this.stream.around(x, z, 420).filter((c) => !near.includes(c))).map((c) => c.pack.lamps!));
+    this.parked = this.stream.around(x, z, 340).flatMap((c) => c.pack.parked).concat(this.stream.resident!.parked);
+    this.walks = near.flatMap((c) => c.walks);
+    this.onGather();
+  }
+  onGather: () => void = () => {};
 
   private makeWater() {
     this.water = new THREE.MeshStandardMaterial({ color: 0x4c6b5c, roughness: 0.12, metalness: 0.05, normalMap: this.tex.water, normalScale: new THREE.Vector2(0.22, 0.22), envMapIntensity: 1.6, transparent: true, opacity: 0.9 });
@@ -113,52 +115,32 @@ export class World {
         vec3 mapN = normalize(vec3((n1.xy + n2.xy) * normalScale, 1.0));
         normal = normalize(tbn * mapN);`);
     };
-    // Cells only where terrain dips below the water line, so nothing is wasted under dry land.
-    const S = 40;
-    const g: number[] = [];
-    const uv: number[] = [];
-    for (let x = -HX - 100; x < HX + 100; x += S) {
-      for (let z = -HZ - 100; z < HZ + 100; z += S) {
-        let wet = false;
-        for (let i = 0; i <= 8 && !wet; i++) for (let j = 0; j <= 8 && !wet; j++) wet = this.terrain.height(x + (i * S) / 8, z + (j * S) / 8) < WATER_LEVEL + 0.1;
-        if (!wet) continue;
-        for (const [u, v] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) {
-          g.push(x + u * S, 0, z + v * S);
-          uv.push((x + u * S) / 9, (z + v * S) / 9);
-        }
-      }
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(g, 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geo.computeVertexNormals();
-    const w = new THREE.Mesh(geo, this.water);
-    w.position.y = WATER_LEVEL;
-    w.name = 'water';
-    this.scene.add(w);
   }
 
-  private makePeople(sit: SitSpot[], stand: SitSpot[]) {
-    const rng = makeRng(31);
+  private makePeople() {
     const mat = actorMaterial();
-    const add = (kind: Parameters<typeof personGeometry>[0], spots: SitSpot[]) => {
-      if (!spots.length) return;
+    const add = (kind: Parameters<typeof personGeometry>[0]) => {
       const g = personGeometry(kind);
-      const batch = new ActorBatch(g, Math.min(40, spots.length), mat);
-      const lite = new ActorBatch(g.userData.lite as THREE.BufferGeometry, Math.min(70, spots.length), mat, false);
+      const batch = new ActorBatch(g, 40, mat);
+      const lite = new ActorBatch(g.userData.lite as THREE.BufferGeometry, 70, mat, false);
       batch.mesh.name = `people_${kind}`;
       lite.mesh.name = `people_${kind}_far`;
       this.scene.add(batch.mesh, lite.mesh);
-      this.people.push({ batch, lite, spots, tints: spots.map(() => rng.pick(CLOTH)) });
+      this.people.push({ batch, lite, spots: [], tints: [] });
     };
-    add('sit', sit);
     // Everyone but the porters, who are always on the move.
-    const kinds = ['shirt', 'lungi', 'panjabi', 'saree', 'salwar', 'student'] as const;
-    kinds.forEach((k, i) => add(k, stand.filter((s, n) => (s.driver ? n % 2 === i : n % kinds.length === i))));
+    (['sit', ...KINDS] as const).forEach(add);
+  }
+  private setPeople(sit: SitSpot[], stand: SitSpot[]) {
+    // Clothes follow from where a person stands, so they do not change as squares come and go.
+    const of = (s: SitSpot, n: number) => Math.abs(Math.floor(s.x * 7.3 + s.z * 13.7)) % n;
+    this.people.forEach((p, i) => {
+      p.spots = i ? stand.filter((s) => of(s, s.driver ? 2 : KINDS.length) === i - 1) : sit;
+      p.tints = p.spots.map((s) => CLOTH[of(s, CLOTH.length)]);
+    });
   }
 
-  private makeSmoke(src: [number, number, number][]) {
-    this.smokeSrc = src;
+  private makeSmoke() {
     const m = new THREE.MeshBasicMaterial({ map: this.tex.glow, color: 0xdedad2, transparent: true, opacity: 0.2, depthWrite: false });
     this.smoke = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), m, 40);
     this.smoke.frustumCulled = false;
@@ -169,6 +151,7 @@ export class World {
     const n = this.sky.night;
     nightUniform.value = n;
     this.mats.lit.emissiveIntensity = n * 0.75;
+    this.mats.names.emissiveIntensity = n * 0.5;
     this.mats.windowLit.emissiveIntensity = n * 0.9;
     this.mats.lamp.emissiveIntensity = n * 3.5;
     this.props.setNight(n);
@@ -228,13 +211,13 @@ export class World {
   update(dt: number, cam: THREE.PerspectiveCamera, focus: THREE.Vector3, vel: THREE.Vector3) {
     this.sky.update(dt, cam.position, focus, vel);
     const far = (this.scene.fog as THREE.Fog).far;
-    for (const c of this.culled) {
-      const lim = far * c.near + c.r;
-      c.o.visible = (c.x - cam.position.x) ** 2 + (c.z - cam.position.z) ** 2 < lim * lim;
-    }
+    this.stream.update(focus.x, focus.z, far);
+    this.gather(focus.x, focus.z);
+    this.stream.show(cam.position.x, cam.position.z, far);
+    this.terrain.window(cam.position.x, cam.position.z);
     this.farPlain.position.set(cam.position.x, -1.15, cam.position.z);
     this.farPlain.scale.set(far * 0.98, 1, far * 0.98);
-    this.veg.update(cam.position.x, cam.position.z, this.drawDist);
+    this.veg.update(cam, this.drawDist);
     this.grass.update(cam.position.x, cam.position.z);
     const { x, z } = cam.position;
     const t = timeUniform.value;
@@ -275,3 +258,4 @@ export class World {
   }
 }
 const ONE = new THREE.Vector3(1, 1, 1);
+const KINDS = ['shirt', 'lungi', 'panjabi', 'saree', 'salwar', 'student'] as const;

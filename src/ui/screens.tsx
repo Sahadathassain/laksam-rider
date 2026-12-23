@@ -100,6 +100,7 @@ export function Settings({ game }: { game: Game }) {
     <Panel title="Settings" bn="সেটিংস" onBack={() => game.closePanel()}>
       {H({ children: 'Weather and time' })}
       <Choice label="Time of day" value={v.time} options={[['day', 'Day'], ['sunset', 'Sunset'], ['evening', 'Evening']]} onChange={(time) => set({ time })} />
+      <Toggle label="Time passes as you ride" on={v.cycle} onChange={(cycle) => set({ cycle })} />
       <Toggle label="Rain" on={v.rain} onChange={(rain) => set({ rain })} />
       {H({ children: 'Graphics' })}
       <Choice label="Quality" value={v.quality} options={[['low', 'Low'], ['medium', 'Medium'], ['high', 'High']]} onChange={(quality) => set({ quality })} />
@@ -131,7 +132,7 @@ export function Help({ game }: { game: Game }) {
         ))}
       </dl>
       <p className="mt-4 text-lg leading-snug">Traffic keeps left. Drag the view to look around. On a phone, use the buttons on screen.</p>
-      <p className="mt-2 text-lg leading-snug text-white/85">Roads, railway, river, ponds and named places follow OpenStreetMap at full scale. Most buildings, traffic lights and trees are modelled, so do not use the game for real navigation. Map data © OpenStreetMap contributors, ODbL.</p>
+      <p className="mt-2 text-lg leading-snug text-white/85">Roads, railway, river, canals, ponds and building outlines across Laksam Upazila are real map data at full scale. How buildings look, the trees and the traffic lights are modelled, so do not use the game for real navigation. Map data © OpenStreetMap contributors, ODbL. Building outlines: Overture Maps Foundation, including Google Open Buildings and Microsoft footprints, ODbL. Union boundaries: BBS and OCHA through geoBoundaries, CC BY 3.0 IGO. One village position: GeoNames, CC BY 4.0.</p>
     </Panel>
   );
 }

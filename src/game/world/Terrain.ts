@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { clamp, lerp, makeRng, noise2, smoothstep } from '../core/math.ts';
-import { HX, HZ, SETTLEMENTS, WATER_LEVEL } from './mapData.ts';
+import { clamp, lerp, noise2, smoothstep } from '../core/math.ts';
+import { CHUNK, SETTLEMENTS, WATER_LEVEL, type Zone } from './mapData.ts';
+import { MODEL_PONDS } from './derived.ts';
 import { OSM_PONDS } from './osmData.ts';
 import { PLOT_GLSL } from './shaders.ts';
 import { newSample } from '../core/Path.ts';
 import type { Layout } from './Layout.ts';
 import type { Textures } from './textures.ts';
 
-export interface Pad { x: number; z: number; r: number; road: NonNullable<ReturnType<Layout['road']>> }
 /** Real ponds carry their mapped outline; small homestead ponds are modelled ellipses. */
 export interface Pond { x: number; z: number; r: number; sq: number; a: number; name?: string; poly?: number[][] }
 /** Metres outside the water's edge (negative inside). */
@@ -31,202 +31,305 @@ export function pondDist(p: Pond, x: number, z: number) {
   }
   return inside ? -d : d;
 }
-export interface Sites { pads: Pad[]; ponds: Pond[] }
+/** A building's outline, as the ground sees it: homes stand on raised earth. */
+export interface Plot { x: number; z: number; w: number; d: number; rot: number; c: number; s: number }
+export const plotDist = (p: Plot, x: number, z: number) => {
+  const dx = x - p.x;
+  const dz = z - p.z;
+  const u = Math.max(0, Math.abs(dx * p.c - dz * p.s) - p.w / 2);
+  const v = Math.max(0, Math.abs(dx * p.s + dz * p.c) - p.d / 2);
+  return Math.hypot(u, v);
+};
 
-const EX = HX + 100;
-const EZ = HZ + 100;
-const CELL = 5;
-const NX = (EX * 2) / CELL + 1;
-const NZ = (EZ * 2) / CELL + 1;
+/** Things filed by map square, so a query only looks at its neighbourhood. */
+export class Buckets<T> {
+  cell: number;
+  private m = new Map<number, T[]>();
+  constructor(cell: number) {
+    this.cell = cell;
+  }
+  private key(i: number, j: number) {
+    return (i + 4096) * 8192 + j + 4096;
+  }
+  add(o: T, x: number, z: number, r: number) {
+    for (let i = Math.floor((x - r) / this.cell); i <= Math.floor((x + r) / this.cell); i++) {
+      for (let j = Math.floor((z - r) / this.cell); j <= Math.floor((z + r) / this.cell); j++) {
+        const k = this.key(i, j);
+        const l = this.m.get(k);
+        if (l) l.push(o);
+        else this.m.set(k, [o]);
+      }
+    }
+  }
+  at(x: number, z: number): readonly T[] {
+    return this.m.get(this.key(Math.floor(x / this.cell), Math.floor(z / this.cell))) ?? NONE;
+  }
+}
+const NONE: never[] = [];
+
+export const CELL = 5;
+export const CN = CHUNK / CELL + 1;
 const FIELD_Y = -1.05;
+const lattice = (i: number, j: number) => (i + 8192) * 16384 + j + 8192;
 
-/** Rural homesteads ("bari") and ponds, placed before the terrain is shaped. */
-export function placeSites(layout: Layout): Sites {
-  const rng = makeRng(71);
-  const pads: Pad[] = [];
-  const ponds: Pond[] = [];
-  const clear = (x: number, z: number, r: number) =>
-    !layout.road(x, z, r + 9) && !layout.waterIndex.nearest(x, z, r + 30) && !layout.railIndex.nearest(x, z, r + 14);
-  const apart = (x: number, z: number, r: number) =>
-    [...pads, ...ponds].every((p) => Math.hypot(p.x - x, p.z - z) > p.r + r + 3);
-  const tryPond = (x: number, z: number, r: number) => {
-    if (!clear(x, z, r) || !apart(x, z, r)) return false;
-    ponds.push({ x, z, r, sq: rng.range(0.65, 0.95), a: rng.range(0, 3.1) });
-    return true;
-  };
-  for (const p of OSM_PONDS) {
+/** All standing water: mapped outlines, plus the small modelled ponds beside villages where none were mapped. */
+export function allPonds(): Pond[] {
+  const out: Pond[] = OSM_PONDS.map((p) => {
     const x = p.pts.reduce((s, q) => s + q[0], 0) / p.pts.length;
     const z = p.pts.reduce((s, q) => s + q[1], 0) / p.pts.length;
-    ponds.push({ x, z, r: Math.max(...p.pts.map((q) => Math.hypot(q[0] - x, q[1] - z))), sq: 1, a: 0, name: p.name, poly: p.pts });
-  }
-  for (const s of SETTLEMENTS) {
-    if (s.kind !== 'village') continue;
-    for (let i = 0, got = 0; i < 60 && got < 2; i++) {
-      const a = rng.range(0, 6.28);
-      const d = rng.range(0.35, 1.1) * s.r;
-      if (tryPond(s.x + Math.sin(a) * d, s.z + Math.cos(a) * d, rng.range(12, 19))) got++;
-    }
-  }
-  for (let i = 0; i < 5000 && pads.length < 150; i++) {
-    const x = rng.range(-HX + 40, HX - 40);
-    const z = rng.range(-HZ + 40, HZ - 40);
-    if (SETTLEMENTS.some((s) => Math.hypot(s.x - x, s.z - z) < s.r + 25)) continue;
-    const r = rng.range(20, 30);
-    const near = layout.road(x, z, 110);
-    if (!near || near.d < r + 12) continue;
-    if (!clear(x, z, r) || !apart(x, z, r + 8)) continue;
-    pads.push({ x, z, r, road: near });
-    for (let k = 0; k < 8; k++) {
-      const a = rng.range(0, 6.28);
-      if (tryPond(x + Math.sin(a) * (r + 18), z + Math.cos(a) * (r + 18), rng.range(10, 15))) break;
-    }
-  }
-  return { pads, ponds };
+    return { x, z, r: Math.max(...p.pts.map((q) => Math.hypot(q[0] - x, q[1] - z))), sq: 1, a: 0, name: p.name, poly: p.pts };
+  });
+  for (const [x, z, r, sq, a] of MODEL_PONDS) out.push({ x, z, r, sq, a });
+  return out;
 }
 
-export class Terrain {
+/**
+ * The lie of the land as a pure function of position: fields, embankments under roads and railways, raised homesteads,
+ * ponds and rivers. Runs in the page and in the world-building worker.
+ */
+export class TerrainModel {
   layout: Layout;
-  sites: Sites;
-  h: Float32Array;
-  mask: Float32Array;
-  texInfo = { ex: EX, ez: EZ, cell: CELL, nx: NX, nz: NZ };
-  group = new THREE.Group();
-  constructor(layout: Layout, sites: Sites) {
+  ponds = allPonds();
+  pondsAt = new Buckets<Pond>(50);
+  plots = new Buckets<Plot>(25);
+  private zones = new Buckets<Zone>(50);
+  private cache = new Map<number, number[]>();
+  constructor(layout: Layout) {
     this.layout = layout;
-    this.sites = sites;
-    this.h = new Float32Array(NX * NZ);
-    this.mask = new Float32Array(NX * NZ * 3); // field, dirt, grassable
-    this.fill();
+    for (const p of this.ponds) this.pondsAt.add(p, p.x, p.z, p.r + 12);
+    for (const s of SETTLEMENTS) if (s.kind !== 'village') this.zones.add(s, s.x, s.z, s.r + 50);
   }
 
-  /** Coarse bucket so each vertex only tests nearby pads and ponds. */
-  bucket() {
-    const m = new Map<number, { o: any; kind: string }[]>();
-    const add = (o: { x: number; z: number }, kind: string, R: number) => {
-      for (let x = Math.floor((o.x - R) / 50); x <= Math.floor((o.x + R) / 50); x++) {
-        for (let z = Math.floor((o.z - R) / 50); z <= Math.floor((o.z + R) / 50); z++) {
-          const k = x * 4096 + z;
-          if (!m.has(k)) m.set(k, []);
-          m.get(k)!.push({ o, kind });
-        }
-      }
-    };
-    this.sites.pads.forEach((p) => add(p, 'pad', p.r + 14));
-    this.sites.ponds.forEach((p) => add(p, 'pond', p.r + 12));
-    SETTLEMENTS.forEach((p) => add(p, 'zone', p.r + 50));
-    return m;
+  /** Height, field, dirt and grass at a point of the 5 m lattice. */
+  vertex(i: number, j: number): number[] {
+    const k = lattice(i, j);
+    let v = this.cache.get(k);
+    if (!v) {
+      if (this.cache.size > 90000) this.cache.clear();
+      this.cache.set(k, (v = this.sample(i * CELL, j * CELL)));
+    }
+    return v;
+  }
+  forget() {
+    this.cache.clear();
   }
 
-  fill() {
+  private sample(x: number, z: number): number[] {
     const L = this.layout;
-    const buckets = this.bucket();
-    const near: { o: any; kind: string }[] = [];
-    for (let j = 0; j < NZ; j++) {
-      for (let i = 0; i < NX; i++) {
-        const x = -EX + i * CELL;
-        const z = -EZ + j * CELL;
-        const k = j * NX + i;
-        let y = FIELD_Y + (noise2(x * 0.02, z * 0.02) - 0.5) * 0.25;
-        let field = 1;
-        let dirt = 0;
-        near.length = 0;
-        const b = buckets.get(Math.floor(x / 50) * 4096 + Math.floor(z / 50));
-        if (b) near.push(...b);
-        for (const { o, kind } of near) {
-          const d = Math.hypot(o.x - x, o.z - z);
-          if (kind === 'zone') {
-            const w = noise2(x * 0.03, z * 0.03) * 34 - 17;
-            const t = 1 - smoothstep(o.r - 20, o.r + 16, d + w);
-            y = lerp(y, -0.14, t);
-            field = Math.min(field, 1 - smoothstep(0, 0.35, t));
-            dirt = Math.max(dirt, t * (o.kind === 'town' ? 0.6 : 0.35) * (0.45 + noise2(x * 0.09, z * 0.09)));
-          } else if (kind === 'pad') {
-            const t = 1 - smoothstep(o.r - 4, o.r + 7, d);
-            y = lerp(y, -0.1, t);
-            field = Math.min(field, 1 - smoothstep(0, 0.3, t));
-            dirt = Math.max(dirt, (1 - smoothstep(o.r * 0.25, o.r * 0.75, d)) * 0.95);
-          }
-        }
-        const r = L.roadIndex.nearest(x, z, 26);
-        let grass = 1;
-        if (r) {
-          const e = r.ref;
-          if (!L.onBridge(e, r.s, -1)) {
-            const ry = r.path.at(r.s, tmp).y;
-            const t = 1 - smoothstep(e.hw + 3.4, e.hw + 10 + ry * 3, r.d);
-            y = lerp(y, ry - 0.16, t);
-            field *= smoothstep(e.hw + 5, e.hw + 11, r.d);
-            dirt = Math.max(dirt, 0.85 * (1 - smoothstep(e.hw + 0.5, e.hw + 5.5, r.d)));
-            grass = smoothstep(e.hw + 1.8, e.hw + 5, r.d);
-          }
-        }
-        const rl = L.railIndex.nearest(x, z, 16);
-        if (rl) {
-          const t = 1 - smoothstep(4.6, 12, rl.d);
-          y = lerp(y, -0.2, t);
-          field *= smoothstep(6, 13, rl.d);
-          grass = Math.min(grass, smoothstep(2.6, 5, rl.d));
-        }
-        for (const { o, kind } of near) {
-          if (kind !== 'pond') continue;
-          const d = pondDist(o, x, z);
-          // Banks give way to a road or track that runs along the water.
-          const dry = Math.min(r ? smoothstep(r.ref.hw + 1.5, r.ref.hw + 6, r.d) : 1, rl ? smoothstep(3.5, 7, rl.d) : 1);
-          y = lerp(y, -3.9, (1 - smoothstep(-7, 1.5, d)) * dry);
-          field *= smoothstep(0, 5, d);
-        }
-        const w = L.waterIndex.nearest(x, z, 42);
-        if (w) {
-          const hw = w.ref.hw;
-          const t = 1 - smoothstep(hw - 5, hw + w.ref.bank * 0.72, w.d);
-          y = lerp(y, -4.6, t);
-          field *= smoothstep(hw + w.ref.bank * 0.7, hw + w.ref.bank + 7, w.d);
-        }
-        if (y < WATER_LEVEL + 0.35) grass = 0;
-        this.h[k] = y;
-        this.mask[k * 3] = field;
-        this.mask[k * 3 + 1] = clamp(dirt, 0, 1);
-        this.mask[k * 3 + 2] = grass * (1 - clamp(dirt * 1.3, 0, 1));
+    let y = FIELD_Y + (noise2(x * 0.02, z * 0.02) - 0.5) * 0.25;
+    let field = 1;
+    let dirt = 0;
+    for (const o of this.zones.at(x, z)) {
+      const d = Math.hypot(o.x - x, o.z - z);
+      const w = noise2(x * 0.03, z * 0.03) * 34 - 17;
+      const t = 1 - smoothstep(o.r - 20, o.r + 16, d + w);
+      y = lerp(y, -0.14, t);
+      field = Math.min(field, 1 - smoothstep(0, 0.35, t));
+      dirt = Math.max(dirt, t * (o.kind === 'town' ? 0.6 : 0.45) * (0.45 + noise2(x * 0.09, z * 0.09)));
+    }
+    let home = 99;
+    for (const p of this.plots.at(x, z)) home = Math.min(home, plotDist(p, x, z));
+    if (home < 16) {
+      const w = noise2(x * 0.07, z * 0.07) * 4;
+      const t = 1 - smoothstep(4.5 + w, 12 + w, home);
+      y = lerp(y, -0.12, t);
+      field = Math.min(field, 1 - smoothstep(0, 0.3, t));
+      dirt = Math.max(dirt, (1 - smoothstep(1.5, 5, home)) * (0.55 + 0.5 * noise2(x * 0.11, z * 0.11)));
+    }
+    const r = L.roadIndex.nearest(x, z, 26);
+    let grass = 1;
+    if (r) {
+      const e = r.ref;
+      if (!L.onBridge(e, r.s, -1)) {
+        const ry = r.path.at(r.s, tmp).y;
+        const t = 1 - smoothstep(e.hw + 3.4, e.hw + 10 + ry * 3, r.d);
+        y = lerp(y, ry - 0.16, t);
+        field *= smoothstep(e.hw + 5, e.hw + 11, r.d);
+        dirt = Math.max(dirt, 0.85 * (1 - smoothstep(e.hw + 0.5, e.hw + 5.5, r.d)));
+        grass = smoothstep(e.hw + 1.8, e.hw + 5, r.d);
       }
     }
+    const rl = L.railIndex.nearest(x, z, 16);
+    if (rl) {
+      const t = 1 - smoothstep(4.6, 12, rl.d);
+      y = lerp(y, -0.2, t);
+      field *= smoothstep(6, 13, rl.d);
+      grass = Math.min(grass, smoothstep(2.6, 5, rl.d));
+    }
+    for (const o of this.pondsAt.at(x, z)) {
+      const d = pondDist(o, x, z);
+      // Banks give way to a road or track that runs along the water.
+      const dry = Math.min(r ? smoothstep(r.ref.hw + 1.5, r.ref.hw + 6, r.d) : 1, rl ? smoothstep(3.5, 7, rl.d) : 1, smoothstep(0.5, 3, home));
+      y = lerp(y, -3.9, (1 - smoothstep(-7, 1.5, d)) * dry);
+      field *= smoothstep(0, 5, d);
+    }
+    const w = L.waterIndex.nearest(x, z, 42);
+    if (w) {
+      const hw = w.ref.hw;
+      const t = 1 - smoothstep(Math.max(0, hw - 5), hw + w.ref.bank * 0.72, w.d);
+      y = lerp(y, hw > 4 ? -4.6 : -3.4, t);
+      field *= smoothstep(hw + w.ref.bank * 0.7, hw + w.ref.bank + 7, w.d);
+    }
+    if (y < WATER_LEVEL + 0.35) grass = 0;
+    return [y, field, clamp(dirt, 0, 1), grass * (1 - clamp(dirt * 1.3, 0, 1))];
   }
 
   /** Height of the rendered triangle under (x, z). */
   height(x: number, z: number) {
-    const fx = clamp((x + EX) / CELL, 0, NX - 1.001);
-    const fz = clamp((z + EZ) / CELL, 0, NZ - 1.001);
+    const fx = x / CELL;
+    const fz = z / CELL;
     const i = Math.floor(fx);
     const j = Math.floor(fz);
-    const u = fx - i;
-    const v = fz - j;
-    const a = this.h[j * NX + i];
-    const b = this.h[j * NX + i + 1];
-    const c = this.h[(j + 1) * NX + i];
-    const d = this.h[(j + 1) * NX + i + 1];
-    return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+    return tri(fx - i, fz - j, this.vertex(i, j)[0], this.vertex(i + 1, j)[0], this.vertex(i, j + 1)[0], this.vertex(i + 1, j + 1)[0]);
   }
-
   field(x: number, z: number) {
-    const i = clamp(Math.round((x + EX) / CELL), 0, NX - 1);
-    const j = clamp(Math.round((z + EZ) / CELL), 0, NZ - 1);
-    return this.mask[(j * NX + i) * 3];
+    return this.vertex(Math.round(x / CELL), Math.round(z / CELL))[1];
   }
 
-  /** RGBA half-float texture (height, field, dirt, grass) read by the grass shader. */
-  dataTexture() {
-    const d = new Uint16Array(NX * NZ * 4);
-    const f = THREE.DataUtils.toHalfFloat;
-    for (let k = 0; k < NX * NZ; k++) {
-      d[k * 4] = f(this.h[k]);
-      d[k * 4 + 1] = f(this.mask[k * 3]);
-      d[k * 4 + 2] = f(this.mask[k * 3 + 1]);
-      d[k * 4 + 3] = f(this.mask[k * 3 + 2]);
+  /** The ground of one chunk: heights with a one-cell margin for normals, and the surface masks. */
+  chunk(ci: number, cj: number): Ground {
+    const N = CN + 2;
+    const h = new Float32Array(N * N);
+    const mask = new Float32Array(CN * CN * 3);
+    const i0 = (ci * CHUNK) / CELL;
+    const j0 = (cj * CHUNK) / CELL;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const v = this.vertex(i0 + i - 1, j0 + j - 1);
+      h[j * N + i] = v[0];
+      if (i && j && i <= CN && j <= CN) mask.set([v[1], v[2], v[3]], ((j - 1) * CN + i - 1) * 3);
     }
-    const t = new THREE.DataTexture(d, NX, NZ, THREE.RGBAFormat, THREE.HalfFloatType);
-    t.minFilter = t.magFilter = THREE.LinearFilter;
-    t.needsUpdate = true;
-    return t;
+    return { h, mask };
   }
+}
+export interface Ground { h: Float32Array<ArrayBuffer>; mask: Float32Array<ArrayBuffer> }
+const tri = (u: number, v: number, a: number, b: number, c: number, d: number) => (u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v));
+
+const ckey = (i: number, j: number) => (i + 512) * 1024 + j + 512;
+function gridIndex(step: number) {
+  const out: number[] = [];
+  for (let j = 0; j < CN - 1; j += step) for (let i = 0; i < CN - 1; i += step) {
+    const a = j * CN + i;
+    const n = CN * step;
+    out.push(a, a + n, a + step, a + step, a + n, a + n + step);
+  }
+  return new THREE.BufferAttribute(new Uint16Array(out), 1);
+}
+
+/** The ground around the rider: chunks arrive from the world stream; anywhere else falls back to the pure function. */
+export class Terrain {
+  model: TerrainModel;
+  group = new THREE.Group();
+  private grounds = new Map<number, Ground>();
+  private mat!: THREE.MeshLambertMaterial;
+  private fine = gridIndex(1);
+  private coarse = gridIndex(2);
+  constructor(model: TerrainModel) {
+    this.model = model;
+    this.group.name = 'terrain';
+  }
+
+  private at(x: number, z: number) {
+    return this.grounds.get(ckey(Math.floor(x / CHUNK), Math.floor(z / CHUNK)));
+  }
+  height(x: number, z: number) {
+    const g = this.at(x, z);
+    if (!g) return this.model.height(x, z);
+    const N = CN + 2;
+    const fx = (x - Math.floor(x / CHUNK) * CHUNK) / CELL;
+    const fz = (z - Math.floor(z / CHUNK) * CHUNK) / CELL;
+    const i = Math.floor(fx);
+    const j = Math.floor(fz);
+    const k = (j + 1) * N + i + 1;
+    return tri(fx - i, fz - j, g.h[k], g.h[k + 1], g.h[k + N], g.h[k + N + 1]);
+  }
+  private masks(x: number, z: number, c: number) {
+    const g = this.at(x, z);
+    if (!g) return this.model.vertex(Math.round(x / CELL), Math.round(z / CELL))[c + 1];
+    const i = Math.min(CN - 1, Math.round((x - Math.floor(x / CHUNK) * CHUNK) / CELL));
+    const j = Math.min(CN - 1, Math.round((z - Math.floor(z / CHUNK) * CHUNK) / CELL));
+    return g.mask[(j * CN + i) * 3 + c];
+  }
+  field(x: number, z: number) {
+    return this.masks(x, z, 0);
+  }
+
+  // A window of the ground around the camera, as RGBA half floats (height, field, dirt, grass), for the grass shader.
+  static WIN = 48;
+  uOrigin = { value: new THREE.Vector2(1e9, 1e9) };
+  data = new THREE.DataTexture(new Uint16Array(Terrain.WIN * Terrain.WIN * 4), Terrain.WIN, Terrain.WIN, THREE.RGBAFormat, THREE.HalfFloatType);
+  stale = true;
+  window(x: number, z: number) {
+    const W = Terrain.WIN;
+    const half = (W * CELL) / 2;
+    const o = this.uOrigin.value;
+    if (!this.stale && Math.max(Math.abs(o.x + half - x), Math.abs(o.y + half - z)) < half - 62) return;
+    this.stale = false;
+    o.set(Math.round((x - half) / CELL) * CELL, Math.round((z - half) / CELL) * CELL);
+    const d = this.data.image.data as unknown as Uint16Array;
+    const f = THREE.DataUtils.toHalfFloat;
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
+      const px = o.x + i * CELL;
+      const pz = o.y + j * CELL;
+      const k = (j * W + i) * 4;
+      d[k] = f(this.height(px, pz));
+      for (let c = 0; c < 3; c++) d[k + 1 + c] = f(this.masks(px, pz, c));
+    }
+    this.data.needsUpdate = true;
+  }
+
+  add(ci: number, cj: number, g: Ground): THREE.Mesh {
+    this.grounds.set(ckey(ci, cj), g);
+    this.stale = true;
+    const n = CN;
+    const N = CN + 2;
+    const pos = new Float32Array(n * n * 3);
+    const nor = new Int8Array(n * n * 4);
+    let lo = 1e9;
+    let hi = -1e9;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const k = j * n + i;
+      const q = (j + 1) * N + i + 1;
+      const y = g.h[q];
+      pos[k * 3] = ci * CHUNK + i * CELL;
+      pos[k * 3 + 1] = y;
+      pos[k * 3 + 2] = cj * CHUNK + j * CELL;
+      lo = Math.min(lo, y);
+      hi = Math.max(hi, y);
+      const nx = g.h[q - 1] - g.h[q + 1];
+      const nz = g.h[q - N] - g.h[q + N];
+      const l = 127 / Math.hypot(nx, CELL * 2, nz);
+      nor[k * 4] = nx * l;
+      nor[k * 4 + 1] = CELL * 2 * l;
+      nor[k * 4 + 2] = nz * l;
+    }
+    const b = new THREE.BufferGeometry();
+    b.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    b.setAttribute('normal', new THREE.BufferAttribute(nor, 4, true));
+    b.setAttribute('aMask', new THREE.BufferAttribute(g.mask, 3));
+    b.setAttribute('uv', this.uv);
+    b.setIndex(this.fine);
+    b.boundingSphere = new THREE.Sphere(new THREE.Vector3((ci + 0.5) * CHUNK, (lo + hi) / 2, (cj + 0.5) * CHUNK), Math.hypot(CHUNK * 0.71, (hi - lo) / 2));
+    const m = new THREE.Mesh(b, this.mat);
+    m.receiveShadow = true;
+    m.matrixAutoUpdate = false;
+    m.name = 'ground';
+    this.group.add(m);
+    return m;
+  }
+  /** Every other vertex is plenty from a distance. */
+  detail(m: THREE.Mesh, near: boolean) {
+    const i = near ? this.fine : this.coarse;
+    if (m.geometry.index !== i) m.geometry.setIndex(i);
+  }
+  remove(ci: number, cj: number, m: THREE.Mesh) {
+    this.grounds.delete(ckey(ci, cj));
+    this.group.remove(m);
+    // Shared buffers must outlive the chunk.
+    m.geometry.setIndex(null);
+    m.geometry.deleteAttribute('uv');
+    m.geometry.dispose();
+  }
+  private uv = new THREE.BufferAttribute(new Uint8Array(CN * CN * 2), 2);
 
   build(scene: THREE.Scene, tex: Textures) {
     const mat = new THREE.MeshLambertMaterial({ map: tex.ground });
@@ -255,47 +358,8 @@ export class Terrain {
           c = mix(c, vec3(0.115,0.092,0.062), smoothstep(-1.45, -2.0, vW.y));
           diffuseColor.rgb *= c;`);
     };
-    const CH = 40; // cells per chunk
-    this.group.name = 'terrain';
-    const nrm = new THREE.Vector3();
-    const H = (i: number, j: number) => this.h[clamp(j, 0, NZ - 1) * NX + clamp(i, 0, NX - 1)];
-    for (let cj = 0; cj < NZ - 1; cj += CH) {
-      for (let ci = 0; ci < NX - 1; ci += CH) {
-        const n = CH + 1;
-        const pos = new Float32Array(n * n * 3);
-        const nor = new Float32Array(n * n * 3);
-        const mask = new Float32Array(n * n * 3);
-        const idx: number[] = [];
-        for (let j = 0; j < n; j++) {
-          for (let i = 0; i < n; i++) {
-            const k = (j * n + i) * 3;
-            const gi = ci + i;
-            const gj = cj + j;
-            pos[k] = -EX + gi * CELL;
-            pos[k + 1] = H(gi, gj);
-            pos[k + 2] = -EZ + gj * CELL;
-            nrm.set(H(gi - 1, gj) - H(gi + 1, gj), CELL * 2, H(gi, gj - 1) - H(gi, gj + 1)).normalize();
-            nrm.toArray(nor, k);
-            const m = (gj * NX + gi) * 3;
-            for (let c = 0; c < 3; c++) mask[k + c] = this.mask[m + c];
-            if (i < CH && j < CH) {
-              const a = j * n + i;
-              idx.push(a, a + n, a + 1, a + 1, a + n, a + n + 1);
-            }
-          }
-        }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-        g.setAttribute('aMask', new THREE.BufferAttribute(mask, 3));
-        g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * n * 2), 2));
-        g.setIndex(idx);
-        const m = new THREE.Mesh(g, mat);
-        m.receiveShadow = true;
-        m.matrixAutoUpdate = false;
-        this.group.add(m);
-      }
-    }
+    this.mat = mat;
+    this.data.minFilter = this.data.magFilter = THREE.LinearFilter;
     // Distant plain so the world never ends at a visible edge.
     const far = new THREE.Mesh(
       new THREE.RingGeometry(1, 12, 40, 1).rotateX(-Math.PI / 2),

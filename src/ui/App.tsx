@@ -45,6 +45,11 @@ export function App() {
       ) : (
         <>
           {(s.screen === 'play' || s.screen === 'paused') && <Hud game={game} live={s.screen === 'play'} />}
+          {s.arriving && s.screen === 'play' && (
+            <div role="status" className="absolute inset-0 grid place-items-center bg-ink/85 p-6">
+              <p className="sign px-8 py-6 text-center text-2xl font-bold">Riding to {s.arriving}<span lang="bn" className="mt-1 block text-xl font-semibold text-gold">একটু অপেক্ষা করুন</span></p>
+            </div>
+          )}
           {s.screen === 'menu' && <Menu game={game} />}
           {s.screen === 'modes' && <Modes game={game} />}
           {s.screen === 'garage' && <Garage game={game} />}

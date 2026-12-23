@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { makeBox } from '../core/Collision.ts';
 import { newSample } from '../core/Path.ts';
 import type { Buildings } from './buildings.ts';
-import { OSM_AREAS, OSM_BUILDINGS } from './osmData.ts';
+import { OSM_AREAS } from './osmData.ts';
 
 type V3 = [number, number, number];
 const o = newSample();
@@ -157,12 +157,16 @@ export function station(B: Buildings) {
 }
 
 /** Long verandah block: schools, colleges, offices, hospital wings. */
-export function institution(B: Buildings, f: { x: number; z: number; w: number; d: number; rot: number }, floors: number, wall: number, trim: number, sign?: string) {
+export function institution(B: Buildings, f: { x: number; z: number; w: number; d: number; rot: number }, floors: number, wall: number, trim: number, sign?: string, signMat = 'lit') {
   const { b } = B;
   const { w, d } = f;
   B.place(f.x, f.z, w, d, f.rot, floors * 3.4 + 1);
   const fh = 3.35;
   const body = d - 2.2;
+  const lvl = b.lvl;
+  const near = () => (b.lvl = lvl === 'A' ? 'A' : 'N');
+  const both = () => (b.lvl = lvl === 'A' ? 'A' : 'B');
+  both();
   b.box('plaster', 0, -0.4, 0, w + 0.6, 0.9, d + 0.6, 0xb8b1a0);
   b.box('plaster', 0, 0.5, -1.1, w, floors * fh, body, wall);
   const n = Math.max(2, Math.round(w / 3.6));
@@ -171,11 +175,16 @@ export function institution(B: Buildings, f: { x: number; z: number; w: number; 
   for (let k = 0; k < floors; k++) {
     const y = 0.5 + k * fh;
     b.box('plaster', 0, y + fh - 0.25, 0, w + 0.5, 0.28, d + 0.4, trim, 0.25, false);
+    near();
     if (k) b.box('plaster', 0, y, d / 2 - 0.12, w, 0.85, 0.12, wall);
     for (let i = 0; i < n; i++) {
       const cx = -w / 2 + bay * (i + 0.5);
       if (i % 3 === 1) B.img('blueDoor', cx, y, fz + 0.03, 1.05, 2.15);
-      else B.img('window', cx, y + 0.85, fz + 0.03, 1.5, 1.35, B.rng.chance(0.3) ? 'windowLit' : 'atlas');
+      else {
+        both();
+        B.img('window', cx, y + 0.85, fz + 0.03, 1.5, 1.35, B.rng.chance(0.3) ? 'windowLit' : 'atlas');
+        near();
+      }
       b.box('plaster', cx + bay / 2 - 0.15, y, d / 2 - 0.15, 0.3, fh, 0.3, trim);
     }
     // Rear windows
@@ -185,16 +194,19 @@ export function institution(B: Buildings, f: { x: number; z: number; w: number; 
       const cx = -w / 2 + bay * (i + 0.5);
       b.quad('atlas', [cx + 0.75, y + 0.9, bz], [cx - 0.75, y + 0.9, bz], [cx - 0.75, y + 2.2, bz], [cx + 0.75, y + 2.2, bz], 0xffffff, u);
     }
+    both();
   }
   const top = 0.5 + floors * fh;
   b.quad('plaster', [-w / 2, top + 0.05, d / 2], [w / 2, top + 0.05, d / 2], [w / 2, top + 0.05, -d / 2], [-w / 2, top + 0.05, -d / 2], 0xb9b3a4, [0, 0, w / 4, d / 4]);
   for (const [px, pz, pw, pd] of [[0, d / 2 - 0.1, w, 0.2], [0, -d / 2 + 0.1, w, 0.2], [w / 2 - 0.1, 0, 0.2, d], [-w / 2 + 0.1, 0, 0.2, d]]) b.box('plaster', px, top, pz, pw, 0.75, pd, wall);
+  near();
   b.cyl('plain', w * 0.3, top + 0.1, -d * 0.2, 0.75, 0.75, 1.5, 12, 0x23282b);
   if (sign) {
     const sw = Math.min(w * 0.7, 9.5);
     b.box('plain', 0, top + 0.5, d / 2 - 0.1, sw + 0.3, sw / 5.6 + 0.3, 0.1, 0x33383a);
-    B.img(sign, 0, top + 0.65, d / 2 + 0.02, sw, sw / 5.6, 'lit');
+    B.img(sign, 0, top + 0.65, d / 2 + 0.02, sw, sw / 5.6, signMat);
   }
+  b.lvl = lvl;
 }
 
 /** Boundary wall around a mapped ground, with a gated opening towards the road. */
@@ -343,7 +355,7 @@ export function landmarks(B: Buildings) {
   const m = facing(B, OSM_AREAS.mosque);
   B.mosque(m.x, m.z, m.rot, true);
   // The village mosque at Gondamara stands on its own mapped footprint.
-  const g = facing(B, OSM_BUILDINGS.find((k) => k[5] === 315573030)!);
+  const g = facing(B, OSM_AREAS.gondamara);
   B.mosque(g.x, g.z, g.rot, false);
   const h = facing(B, OSM_AREAS.hospital);
   const [hx, hz] = world(h, 0, -h.d * 0.16);
@@ -362,6 +374,7 @@ export function landmarks(B: Buildings) {
 export function shed(B: Buildings, f: { x: number; z: number; w: number; d: number; rot: number }) {
   const { b, rng } = B;
   B.place(f.x, f.z, f.w, f.d, f.rot, 8);
+  b.lvl = 'B';
   const wall = rng.pick([0xd9d2be, 0xcfd6d0, 0xe2d4b8]);
   b.box('plaster', 0, -0.3, 0, f.w, 1.5, f.d, 0xb9b0a0);
   b.box('tin', 0, 1.2, 0, f.w, 4.2, f.d, wall, 0.6);
@@ -369,6 +382,7 @@ export function shed(B: Buildings, f: { x: number; z: number; w: number; d: numb
   const sd = f.d / n;
   const roof = rng.pick([0x9fb4bd, 0xc98a6c, 0x8fb7a6, 0xb9c0c2]);
   for (let i = 0; i < n; i++) B.gable(f.w, sd - 0.4, 5.4, Math.min(2.8, sd * 0.2), 0.3, roof, 'tin', wall, -f.d / 2 + sd * (i + 0.5));
+  b.lvl = 'N';
   const bays = Math.max(1, Math.round(f.w / 9));
   for (let i = 0; i < bays; i++) B.img(rng.pick(['shutterA', 'shutterB', 'shutterC', 'shutterD']), -f.w / 2 + (f.w / bays) * (i + 0.5), 0, f.d / 2 + 0.04, 3.8, 3.8);
 }

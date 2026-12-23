@@ -114,7 +114,7 @@ export class PathIndex<T> {
     this.cell = cell;
   }
   key(cx: number, cz: number) {
-    return (cx + 512) * 4096 + (cz + 512);
+    return (cx + 4096) * 8192 + (cz + 4096);
   }
   add(path: Path, ref: T) {
     for (let i = 0; i < path.count; i++) {
@@ -201,7 +201,12 @@ export function intersectPaths(a: Path, b: Path) {
     for (let j = 0; j < b.count - 1; j++) {
       const bx = b.px[j];
       const bz = b.pz[j];
-      if (Math.abs(bx - ax) > 14 || Math.abs(bz - az) > 14) continue;
+      const gap = Math.max(Math.abs(bx - ax), Math.abs(bz - az)) - 14;
+      if (gap > 0) {
+        // Points are b.step apart, so everything before this distance is covered can be passed over.
+        j += Math.max(0, Math.floor(gap / b.step) - 1);
+        continue;
+      }
       const qx = b.px[j + 1] - bx;
       const qz = b.pz[j + 1] - bz;
       const den = rx * qz - rz * qx;

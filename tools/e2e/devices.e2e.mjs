@@ -19,6 +19,7 @@ for (const [name, dev, landscape] of [['phone-landscape', 'iphone', true], ['pho
     if (out) await page.shot(`${out}/${name}-${s}.png`);
   }
   await page.ev(`__game.go('menu'); __game.play('traffic'); 0`);
+  await page.until('__game.settled()', 30000);
   await page.until(`__game.missions.state === 'run' && document.querySelectorAll('[data-touch]').length === 6`, 15000);
   const r = JSON.parse(await page.ev(small));
   check(`${name}: riding controls fit`, !r.bad.length, r.bad.join('; '));

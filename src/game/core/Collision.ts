@@ -61,18 +61,22 @@ export function boxesOverlap(a: Box, b: Box, pad = 0): boolean {
   return true;
 }
 
+const key = (i: number, j: number) => (i + 4096) * 8192 + j + 4096;
+
 /** Static colliders in a uniform grid. */
 export class ColliderGrid {
   cell = 14;
   map = new Map<number, Box[]>();
-  all: Box[] = [];
+  all = new Set<Box>();
+  /** Grids of things that stand here already but belong to someone else: asked by `free`, never listed by `near`. */
+  others: ColliderGrid[] = [];
 
   add(b: Box): Box {
-    this.all.push(b);
+    this.all.add(b);
     const { cell } = this;
     for (let i = Math.floor((b.x - b.r) / cell); i <= Math.floor((b.x + b.r) / cell); i++) {
       for (let j = Math.floor((b.z - b.r) / cell); j <= Math.floor((b.z + b.r) / cell); j++) {
-        const k = (i + 512) * 2048 + j + 512;
+        const k = key(i, j);
         const a = this.map.get(k);
         if (a) a.push(b);
         else this.map.set(k, [b]);
@@ -81,9 +85,24 @@ export class ColliderGrid {
     return b;
   }
 
+  remove(b: Box) {
+    if (!this.all.delete(b)) return;
+    const { cell } = this;
+    for (let i = Math.floor((b.x - b.r) / cell); i <= Math.floor((b.x + b.r) / cell); i++) {
+      for (let j = Math.floor((b.z - b.r) / cell); j <= Math.floor((b.z + b.r) / cell); j++) {
+        const k = key(i, j);
+        const a = this.map.get(k);
+        if (!a) continue;
+        const n = a.indexOf(b);
+        if (n >= 0) a.splice(n, 1);
+        if (!a.length) this.map.delete(k);
+      }
+    }
+  }
+
   /** Boxes that may touch a small circle around the point. */
   near(x: number, z: number): readonly Box[] {
-    return this.map.get((Math.floor(x / this.cell) + 512) * 2048 + Math.floor(z / this.cell) + 512) ?? NONE;
+    return this.map.get(key(Math.floor(x / this.cell), Math.floor(z / this.cell))) ?? NONE;
   }
 
   /** Open ground that belongs to a landmark: a pitch, a yard, a courtyard. Nothing else may be built or planted there. */
@@ -98,7 +117,7 @@ export class ColliderGrid {
         for (const o of this.near((i + 0.5) * cell, (j + 0.5) * cell)) if (boxesOverlap(b, o, pad)) return false;
       }
     }
-    return true;
+    return this.others.every((g) => g.free(b, pad, ignoreReserved));
   }
 
   /** Is a point inside something at least `y` tall? Used by the camera. */

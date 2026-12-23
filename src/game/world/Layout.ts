@@ -2,6 +2,9 @@ import { Path, PathIndex, spline, intersectPaths, newSample, type Near, type XZ 
 import { smoothstep } from '../core/math.ts';
 import { NODES, SIGNALS, EDGES, ROAD_TYPES, RAILS, TRAINS, WATERWAYS, zoneAt, type RoadType } from './mapData.ts';
 
+/** Rivers have proper bridges; canals and ditches are crossed by low culverts. */
+export const isRiver = (w: { hw: number }) => w.hw > 8;
+
 export interface Node { id: string; x: number; z: number; edges: Edge[]; exit: boolean; signal: boolean; R: number; arms: { e: Edge; ang: number }[] }
 export interface Water { id: string; hw: number; bank: number; path: Path }
 export interface Bridge { edge: Edge; water: Water; s: number; half: number; h: number; ramp: number; room: number; x: number; z: number }
@@ -96,8 +99,10 @@ export class Layout {
       n.arms = arms;
     }
     for (const e of this.edges) {
+      const near = beside(e.path, this.railIndex);
+      const wet = beside(e.path, this.waterIndex);
       // Tracks lying side by side share one set of gates.
-      const hits = this.rails.flatMap((r) => intersectPaths(e.path, r.path)).sort((u, v) => u.sa - v.sa);
+      const hits = this.rails.filter((r) => near.has(r)).flatMap((r) => intersectPaths(e.path, r.path)).sort((u, v) => u.sa - v.sa);
       const groups: (typeof hits)[] = [];
       for (const h of hits) {
         const g = groups.at(-1);
@@ -115,9 +120,10 @@ export class Layout {
         this.crossings.push(k);
       }
       for (const w of this.waters) {
+        if (!wet.has(w)) continue;
         for (const c of intersectPaths(e.path, w.path)) {
           const half = (w.hw + w.bank) / Math.max(0.5, c.sin);
-          const big = w.id === 'dakatia';
+          const big = isRiver(w);
           let room = Math.min(c.sa - e.a.R, e.path.length - e.b.R - c.sa) - half - 2;
           for (const k of e.crossings) room = Math.min(room, Math.abs(k.s - c.sa) - half - k.clear - 2);
           // Where a junction or railway is close the deck stays low, as a culvert would.
@@ -140,7 +146,7 @@ export class Layout {
     for (const r of this.rails) {
       for (const w of this.waters) {
         for (const c of intersectPaths(r.path, w.path)) {
-          this.railBridges.push({ rail: r, s: c.sa, half: (w.hw + w.bank) / Math.max(0.5, c.sin), x: c.x, z: c.z, big: w.id === 'dakatia' });
+          this.railBridges.push({ rail: r, s: c.sa, half: (w.hw + w.bank) / Math.max(0.5, c.sin), x: c.x, z: c.z, big: isRiver(w) });
         }
       }
     }
@@ -150,18 +156,12 @@ export class Layout {
     this.trainRoutes = Object.entries(TRAINS).map(([id, pts]) => {
       const path = spline(pts, 3);
       const crossings: { c: Crossing; s: number }[] = [];
+      const index = new PathIndex<null>(40);
+      index.add(path, null);
       for (const c of this.crossings) {
-        let best = c.half / Math.max(0.5, c.sin) + 5;
-        let s = -1;
-        for (let i = 0; i < path.count; i++) {
-          const d = Math.hypot(path.px[i] - c.x, path.pz[i] - c.z);
-          if (d < best) {
-            best = d;
-            s = i * path.step;
-          }
-        }
-        if (s >= 0) {
-          crossings.push({ c, s });
+        const hit = index.nearest(c.x, c.z, c.half / Math.max(0.5, c.sin) + 5);
+        if (hit) {
+          crossings.push({ c, s: hit.s });
           c.gated = true;
         }
       }
@@ -199,10 +199,12 @@ export class Layout {
         this.lanes.push(lane);
       }
     }
+    const leaving = new Map<Node, Track[]>();
+    for (const l of this.lanes) leaving.set(l.from, [...(leaving.get(l.from) ?? []), l]);
     for (const lane of this.lanes) {
       const end = lane.path.at(lane.path.length);
-      for (const out of this.lanes) {
-        if (out.from !== lane.to || out.edge === lane.edge) continue;
+      for (const out of leaving.get(lane.to) ?? []) {
+        if (out.edge === lane.edge) continue;
         const start = out.path.at(0);
         const d = Math.hypot(start.x - end.x, start.z - end.z);
         const k = d * 0.42;
@@ -253,16 +255,16 @@ export class Layout {
     return null;
   }
 
-  /** Nodes on the shortest through road from a to b. */
   /** Shortest way by road. `from`: the junction we arrived from, so that a route never doubles back on itself. */
   nodePath(a: Node, b: Node, from?: Node): Node[] {
     const dist = new Map<Node, number>([[a, 0]]);
     const prev = new Map<Node, Node>();
     const done = new Set<Node>();
-    for (;;) {
-      let u: Node | null = null;
-      for (const [n, d] of dist) if (!done.has(n) && (!u || d < dist.get(u)!)) u = n;
-      if (!u || u === b) break;
+    const open = new Heap<Node>();
+    open.push(a, 0);
+    for (let u = open.pop(); u; u = open.pop()) {
+      if (done.has(u)) continue;
+      if (u === b) break;
       done.add(u);
       for (const e of u.edges) {
         if (e.type === 'lane') continue;
@@ -273,6 +275,7 @@ export class Layout {
         if (d < (dist.get(v) ?? Infinity)) {
           dist.set(v, d);
           prev.set(v, u);
+          open.push(v, d);
         }
       }
     }
@@ -318,32 +321,91 @@ export class Layout {
     const dist = new Map<Node, number>([[A.ref.a, A.s], [A.ref.b, A.path.length - A.s]]);
     const prev = new Map<Node, { u: Node; e: Edge }>();
     const done = new Set<Node>();
-    for (;;) {
-      let u: Node | null = null;
-      for (const [n, d] of dist) if (!done.has(n) && (!u || d < dist.get(u)!)) u = n;
-      if (!u) break;
+    const open = new Heap<Node>();
+    dist.forEach((d, n) => open.push(n, d));
+    let left = 2;
+    for (let u = open.pop(); u && left; u = open.pop()) {
+      if (done.has(u)) continue;
       done.add(u);
+      if (u === B.ref.a || u === B.ref.b) left--;
       for (const e of u.edges) {
         const v = e.a === u ? e.b : e.a;
         const d = dist.get(u)! + e.path.length;
         if (d < (dist.get(v) ?? Infinity)) {
           dist.set(v, d);
           prev.set(v, { u, e });
+          open.push(v, d);
         }
       }
     }
-    const da = dist.get(B.ref.a)! + B.s;
-    const db = dist.get(B.ref.b)! + B.path.length - B.s;
+    const da = (dist.get(B.ref.a) ?? Infinity) + B.s;
+    const db = (dist.get(B.ref.b) ?? Infinity) + B.path.length - B.s;
+    if (!Number.isFinite(Math.min(best, da, db))) return [{ x: x0, z: z0 }, { x: x1, z: z1 }];
     if (best <= Math.min(da, db)) return seg(A.ref, A.s, B.s);
     let n = da < db ? B.ref.a : B.ref.b;
     const tail = seg(B.ref, da < db ? 0 : B.path.length, B.s);
-    const mid: { x: number; z: number }[] = [];
+    const mid: { x: number; z: number }[][] = [];
     while (prev.has(n)) {
       const { u, e } = prev.get(n)!;
-      mid.unshift(...(e.a === u ? seg(e, 0, e.path.length) : seg(e, e.path.length, 0)));
+      mid.push(e.a === u ? seg(e, 0, e.path.length) : seg(e, e.path.length, 0));
       n = u;
     }
-    return [...seg(A.ref, A.s, n === A.ref.a ? 0 : A.path.length), ...mid, ...tail];
+    return [...seg(A.ref, A.s, n === A.ref.a ? 0 : A.path.length), ...mid.reverse().flat(), ...tail];
   }
 }
 const tmp = newSample();
+
+/** Which of the indexed lines come close to this one. */
+function beside<T>(p: Path, index: PathIndex<T>): Set<T> {
+  const out = new Set<T>();
+  let last = NaN;
+  const c = index.cell;
+  for (let i = 0; i < p.count; i++) {
+    const x = Math.floor(p.px[i] / c);
+    const z = Math.floor(p.pz[i] / c);
+    const k = index.key(x, z);
+    if (k === last) continue;
+    last = k;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const e of index.map.get(index.key(x + a, z + b)) ?? []) out.add(e.ref);
+  }
+  return out;
+}
+
+class Heap<T> {
+  private v: T[] = [];
+  private k: number[] = [];
+  push(v: T, k: number) {
+    let i = this.v.length;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (this.k[p] <= k) break;
+      this.v[i] = this.v[p];
+      this.k[i] = this.k[p];
+      i = p;
+    }
+    this.v[i] = v;
+    this.k[i] = k;
+  }
+  pop(): T | null {
+    if (!this.v.length) return null;
+    const top = this.v[0];
+    const v = this.v.pop()!;
+    const k = this.k.pop()!;
+    const n = this.v.length;
+    if (n) {
+      let i = 0;
+      for (;;) {
+        let c = i * 2 + 1;
+        if (c >= n) break;
+        if (c + 1 < n && this.k[c + 1] < this.k[c]) c++;
+        if (this.k[c] >= k) break;
+        this.v[i] = this.v[c];
+        this.k[i] = this.k[c];
+        i = c;
+      }
+      this.v[i] = v;
+      this.k[i] = k;
+    }
+    return top;
+  }
+}

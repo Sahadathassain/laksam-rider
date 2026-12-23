@@ -14,6 +14,35 @@ export const PRESETS: Record<TimeOfDay, Preset> = {
   evening: { el: 22, az: 120, top: 0x0f1c3d, hor: 0x56608a, sun: 0x9db6ff, sunI: 0.55, hemiSky: 0x6f86c4, hemiGround: 0x3a3a48, hemiI: 1.35, fog: 0x3c4668, cloud: 0x59658c, cloudDark: 0x27304d, cover: 0.44, night: 1, exposure: 1.12 },
 };
 
+const DAWN: Preset = { ...PRESETS.sunset, az: 98 };
+/** One full day in seconds, and what the sky does during it: [share of the day, look at its end]. */
+export const DAY = 720;
+const HOURS: [number, Preset][] = [[0.36, PRESETS.day], [0.1, PRESETS.sunset], [0.07, PRESETS.sunset], [0.08, PRESETS.evening], [0.23, PRESETS.evening], [0.06, DAWN], [0.1, PRESETS.day]];
+const START: Record<TimeOfDay, number> = { day: 0, sunset: 0.46, evening: 0.61 };
+const ca = new THREE.Color();
+const cb = new THREE.Color();
+const COLOURS = ['top', 'hor', 'hemiSky', 'hemiGround', 'fog', 'cloud', 'cloudDark'] as const;
+const NUMBERS = ['hemiI', 'cover', 'night', 'exposure'] as const;
+/** The look between two presets. Sun and moon never swap places in the sky: one sets before the other rises. */
+export function mixSky(a: Preset, b: Preset, k: number): Preset {
+  if (a === b || k <= 0) return a;
+  const out = { ...b };
+  for (const c of COLOURS) out[c] = ca.set(a[c]).lerp(cb.set(b[c]), k).getHex();
+  for (const n of NUMBERS) out[n] = a[n] + (b[n] - a[n]) * k;
+  if (a.night > 0.9 === b.night > 0.9) {
+    for (const n of ['el', 'az', 'sunI'] as const) out[n] = a[n] + (b[n] - a[n]) * k;
+    out.sun = ca.set(a.sun).lerp(cb.set(b.sun), k).getHex();
+    return out;
+  }
+  const p = k < 0.5 ? a : b;
+  const h = Math.abs(k - 0.5) * 2;
+  out.el = 3 + (p.el - 3) * h;
+  out.az = p.az;
+  out.sun = p.sun;
+  out.sunI = p.sunI * h;
+  return out;
+}
+
 /** Sky dome, sun, ambient light, fog and rain, driven by one preset. */
 export class Sky {
   scene: THREE.Scene;
@@ -25,6 +54,12 @@ export class Sky {
   rain = 0;
   rainTarget = 0;
   time: TimeOfDay = 'day';
+  /** Where in the day we are, 0 to 1, and whether time passes. */
+  clock = 0;
+  cycle = false;
+  private look: Preset = PRESETS.day;
+  private since = 0;
+  private baked = { night: -1, el: -1 };
   fogFar = 760;
   rainMesh: THREE.LineSegments<THREE.BufferGeometry, THREE.ShaderMaterial>;
   private pmrem: THREE.PMREMGenerator;
@@ -117,8 +152,11 @@ export class Sky {
     return r;
   }
 
-  set(time: TimeOfDay, rain: boolean, instant = false) {
+  set(time: TimeOfDay, rain: boolean, instant = false, cycle = this.cycle) {
+    if (instant || time !== this.time || !cycle) this.clock = START[time];
     this.time = time;
+    this.cycle = cycle;
+    this.look = this.at();
     this.rainTarget = rain ? 1 : 0;
     if (instant) this.rain = this.rainTarget;
     this.apply();
@@ -126,8 +164,21 @@ export class Sky {
     this.onChange();
   }
 
+  /** The look for the current moment. */
+  private at(): Preset {
+    if (!this.cycle) return PRESETS[this.time];
+    let u = this.clock % 1;
+    let from: Preset = PRESETS.day;
+    for (const [len, to] of HOURS) {
+      if (u < len) return mixSky(from, to, u / len);
+      u -= len;
+      from = to;
+    }
+    return PRESETS.day;
+  }
+
   private apply() {
-    const p = PRESETS[this.time];
+    const p = this.look;
     const r = this.rain;
     const u = this.dome.material.uniforms;
     const el = (p.el * Math.PI) / 180;
@@ -164,11 +215,27 @@ export class Sky {
     this.envRT?.dispose();
     this.envRT = rt;
     this.scene.environment = rt.texture;
-    this.scene.environmentIntensity = this.time === 'evening' ? 0.8 : 0.55;
+    this.scene.environmentIntensity = 0.55 + 0.25 * Math.max(0, (this.look.night - 0.45) / 0.55);
+    this.baked = { night: this.look.night, el: this.look.el };
   }
 
   update(dt: number, cam: THREE.Vector3, focus: THREE.Vector3, vel: THREE.Vector3) {
     timeUniform.value += dt;
+    this.since += dt;
+    if (this.cycle) {
+      this.clock = (this.clock + dt / DAY) % 1;
+      if (this.since > 0.2) {
+        this.since = 0;
+        const p = this.at();
+        if (p !== this.look) {
+          this.look = p;
+          this.apply();
+          this.onChange();
+          // Reflections follow in a few steps; redrawing them is too dear for every change.
+          if (Math.abs(p.night - this.baked.night) > 0.14 || Math.abs(p.el - this.baked.el) > 9) this.bakeEnv();
+        }
+      }
+    }
     if (Math.abs(this.rain - this.rainTarget) > 0.002) {
       this.rain = damp(this.rain, this.rainTarget, 0.9, dt);
       this.apply();

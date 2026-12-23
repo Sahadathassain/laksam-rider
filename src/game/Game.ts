@@ -8,10 +8,10 @@ import { Missions } from './modes/Missions.ts';
 import { hud, store, toast, type ModeId, type Quality, type Screen, type Settings } from './store.ts';
 import { Pedestrians } from './traffic/Pedestrians.ts';
 import { Traffic } from './traffic/Traffic.ts';
-import { BIKES, createBike, type BikeModel } from './vehicles/bikes.ts';
+import { BIKES, createBike, type BikeLook, type BikeModel } from './vehicles/bikes.ts';
 import { PlayerBike } from './vehicles/PlayerBike.ts';
 import { GarageSet } from './world/GarageSet.ts';
-import { countFound, SETTLEMENTS, zoneAt } from './world/mapData.ts';
+import { countFound, SETTLEMENTS, unionAt, zoneAt } from './world/mapData.ts';
 import { blinkUniform } from './vehicles/parts.ts';
 import type { TimeOfDay } from './world/Sky.ts';
 import { World } from './world/World.ts';
@@ -60,6 +60,8 @@ export class Game {
   private look = new THREE.Vector3();
   private settle = 0;
   frozen = false;
+  /** Waiting for the world to be built around a new position. */
+  private hold: { x: number; z: number; go: () => void } | null = null;
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: store.get().settings.quality !== 'low', powerPreference: 'high-performance' });
@@ -84,7 +86,7 @@ export class Game {
     const tick = () => new Promise<void>((r) => setTimeout(r, 16));
     // Bangla glyphs must be ready before they are painted onto signs.
     await Promise.all([document.fonts.load('800 40px "Anek Bangla Variable"', 'লাকসাম'), document.fonts.load('800 40px "Anek Bangla Variable"', 'Laksam')]).catch(() => undefined);
-    await this.world.build(this.renderer, async (label, k) => {
+    await this.world.build(this.renderer, { ...HOME, far: Q[store.get().settings.quality].fog }, async (label, k) => {
       store.set({ loading: { label, k } });
       await tick();
     });
@@ -93,8 +95,13 @@ export class Game {
     await tick();
     this.bike = new PlayerBike(w);
     w.scene.add(this.bike.group, this.lamp, this.lamp.target);
-    this.traffic = new Traffic(w.scene, w.layout, w.parked);
+    this.traffic = new Traffic(w.scene, w.layout);
     this.peds = new Pedestrians(w);
+    w.onGather = () => {
+      this.traffic.setParked(w.parked);
+      this.peds.setWalks(w.walks);
+    };
+    w.onGather();
     this.traffic.people = this.peds.crossing;
     this.peds.cars = this.traffic.cars;
     this.missions = new Missions(w.scene, w.layout);
@@ -148,10 +155,31 @@ export class Game {
     this.resize();
     // The driver can compile them side by side if it is asked for all of them before any is needed.
     await Promise.all([this.world.scene, this.garage.scene].map((s) => this.renderer.compileAsync(s, this.camera).catch(() => undefined)));
+    this.warm();
+    await tick();
     this.frame(performance.now());
     store.set({ loading: { label: 'Ready', k: 1 }, screen: 'menu' });
     this.last = performance.now();
     this.renderer.setAnimationLoop((t) => this.frame(t));
+  }
+
+  /** Draw everything once, seen or not: drivers finish their work on a material only at its first use, and that must not happen mid-ride. */
+  private warm() {
+    const gl = this.renderer.getContext();
+    for (const s of [this.world.scene, this.garage.scene]) {
+      const was: [THREE.Object3D, boolean, boolean][] = [];
+      s.traverse((o) => {
+        was.push([o, o.visible, o.frustumCulled]);
+        o.visible = true;
+        o.frustumCulled = false;
+      });
+      this.renderer.render(s, this.camera);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      for (const [o, v, f] of was) {
+        o.visible = v;
+        o.frustumCulled = f;
+      }
+    }
   }
 
   dispose() {
@@ -188,24 +216,70 @@ export class Game {
     const { back } = store.get();
     this.go(back === 'play' ? 'play' : back);
   }
-  play(mode: ModeId) {
+  /** `at` starts a free ride somewhere other than the station. */
+  play(mode: ModeId, at?: { x: number; z: number; name: string }) {
     this.audio.start();
     this.audio.setBike(this.bike.spec);
     this.statics = null;
     const s = this.missions.start(mode);
-    this.bike.teleport(s.x, s.z, s.h);
     this.traffic.target = Math.round(this.density() * MISSION[mode]);
-    this.traffic.clear();
-    this.traffic.fill(s.x, s.z);
-    this.peds.fill(s.x, s.z);
-    this.rig.snap(this.bike);
     this.routeT = 0;
     this.input.look.x = this.input.look.y = 0;
     this.settle = this.t;
     store.set({ mode, screen: 'play', result: null, waypoint: null, toast: null });
+    this.arrive((at && this.kerb(at.x, at.z)) || s, at?.name ?? 'the start');
     this.input.clear();
     this.input.enabled = true;
     if (mode === 'free') toast('Free Ride', `${countFound(store.get().found)} of ${this.world.places.length} places found`);
+  }
+  /** Carry the rider to another part of the map, in Free Ride only. */
+  travel(p: { x: number; z: number; name: string }) {
+    const s = this.kerb(p.x, p.z);
+    if (!s || store.get().mode !== 'free') return;
+    this.setWaypoint(null);
+    store.set({ screen: 'play', back: 'play' });
+    this.input.clear();
+    this.input.enabled = true;
+    this.statics = null;
+    this.arrive(s, p.name);
+  }
+  /** The left side of the road nearest to a point. */
+  private kerb(x: number, z: number) {
+    const r = this.world.layout.road(x, z, 600);
+    if (!r) return null;
+    const { ref: e, path } = r;
+    let s = clamp(r.s, e.a.R + 4, Math.max(e.a.R + 4, path.length - e.b.R - 4));
+    for (let i = 0; i < 12 && (this.world.layout.onBridge(e, s, 6) || e.crossings.some((c) => Math.abs(c.s - s) < c.clear + 6)); i++) s = clamp(s + 8, 4, path.length - 4);
+    const o = path.at(s);
+    return { x: o.x + o.tz * e.hw * 0.55, z: o.z - o.tx * e.hw * 0.55, h: o.heading };
+  }
+  /** Put the rider down, and hold still until the surroundings stand. */
+  private arrive(s: { x: number; z: number; h: number }, name: string) {
+    this.bike.teleport(s.x, s.z, s.h);
+    this.rig.snap(this.bike);
+    this.traffic.clear();
+    this.peds.peds.length = 0;
+    this.hold = {
+      x: s.x,
+      z: s.z,
+      go: () => {
+        this.world.gather(s.x, s.z);
+        this.traffic.fill(s.x, s.z);
+        this.peds.fill(s.x, s.z);
+        this.settle = this.t;
+        if (store.get().arriving) store.set({ arriving: null });
+      },
+    };
+    if (!this.settled()) store.set({ arriving: name });
+  }
+  /** True once nothing is being waited for. */
+  settled() {
+    const h = this.hold;
+    if (!h) return true;
+    if (!this.world.stream.ready(h.x, h.z, 250)) return false;
+    this.hold = null;
+    h.go();
+    return true;
   }
   pause() {
     if (store.get().screen !== 'play') return;
@@ -233,7 +307,7 @@ export class Game {
   }
 
   private toMenuPose() {
-    this.bike.teleport(HOME.x, HOME.z, 2.35);
+    this.arrive({ ...HOME, h: 2.35 }, 'the station');
     this.statics = () => {
       const a = 0.35 + Math.sin(this.t * 0.07) * 0.32;
       const b = this.bike;
@@ -257,18 +331,26 @@ export class Game {
   chooseBike(id: string) {
     const spec = BIKES.find((b) => b.id === id) ?? BIKES[1];
     const { x, z, heading } = this.bike;
-    this.bike.setBike(spec);
+    this.bike.setBike(spec, store.get().settings.looks[spec.id]);
     this.bike.teleport(x, z, heading);
     hud.redline = spec.redline;
     this.audio.setBike(spec);
     if (store.get().bike !== spec.id) store.set({ bike: spec.id });
+  }
+  /** Paint and extras. Shown at once in the garage and on the road. */
+  setLook(id: string, look: BikeLook) {
+    const { settings } = store.get();
+    store.set({ settings: { ...settings, looks: { ...settings.looks, [id]: look } } });
+    this.showId = '';
+    this.showBike(id);
+    if (this.bike.spec.id === id) this.chooseBike(id);
   }
   showBike(id: string) {
     if (this.showId === id) return;
     this.show?.dispose();
     this.garage.stand.clear();
     const spec = BIKES.find((b) => b.id === id)!;
-    this.show = createBike(spec);
+    this.show = createBike(spec, store.get().settings.looks[id]);
     this.show.rider.visible = false;
     this.show.root.rotation.z = 0.13; // on its side stand, which is on the left
     this.show.fork.rotation.y = 0.35;
@@ -305,7 +387,7 @@ export class Game {
       this.traffic.target = Math.round(this.density() * MISSION[mode]);
       this.peds.target = Math.round(q.peds * DENSITY[s.traffic]);
     }
-    if (!old || old.quality !== s.quality || old.time !== s.time || old.rain !== s.rain) this.world.sky.set(s.time, s.rain, !old);
+    if (!old || old.quality !== s.quality || old.time !== s.time || old.cycle !== s.cycle || old.rain !== s.rain) this.world.sky.set(s.time, s.rain, !old, s.cycle);
     this.audio.setVolumes({ master: s.master, engine: s.engine, world: s.world });
     this.rig.reduced = s.reduced;
     if (old && old.adaptive !== s.adaptive) {
@@ -400,13 +482,17 @@ export class Game {
     const playing = s.screen === 'play' || s.screen === 'result';
     const idle = this.statics !== null;
     let dt = playing || idle ? real : 0;
+    if (!this.settled()) {
+      dt = 0;
+      this.world.stream.update(this.bike.x, this.bike.z, (this.world.scene.fog as THREE.Fog).far, 3);
+    }
     if (this.hitstop > 0) {
       this.hitstop -= real;
       dt *= 0.08;
     }
     const b = this.bike;
     const intents = this.input.read();
-    if (playing && !idle) {
+    if (playing && !idle && !this.hold) {
       if (this.missions.locked) {
         intents.throttle = 0;
         intents.steer = 0;
@@ -433,10 +519,10 @@ export class Game {
     this.effects(dt);
     blinkUniform.value = this.t;
     this.camera.getWorldDirection(this.look);
-    this.traffic.draw(this.camera.position, this.look, Math.min(330, this.world.drawDist));
-    this.peds.draw(this.camera.position, this.look);
     this.lampUpdate();
     this.world.update(dt, this.camera, b.group.position, b.vel);
+    this.traffic.draw(this.camera.position, this.look, Math.min(330, this.world.drawDist), idle || this.rig.mode === 2 ? undefined : b.view);
+    this.peds.draw(this.camera.position, this.look);
     this.telemetry(dt, s.screen);
     this.sound(real, intents.horn, playing && !idle);
   }
@@ -520,6 +606,8 @@ export class Game {
       const z = zoneAt(b.x, b.z, 15);
       const r = this.world.layout.road(b.x, b.z, 12);
       hud.zone = r?.ref.name || (z ? z.name : r ? 'Village road' : 'Open country');
+      const u = unionAt(b.x, b.z);
+      hud.union = u ? (u.id === 'municipality' ? u.name : `${u.name} Union`) : 'Outside Laksam Upazila';
       hud.speedLimit = r ? r.ref.label : 0;
     }
     if (hud.target) {
@@ -579,7 +667,7 @@ export class Game {
     return {
       calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs?.length ?? 0,
       fps: Math.round(hud.fps), scale: this.scale, pixelRatio: this.renderer.getPixelRatio(),
-      colliders: this.world.colliders.all.length, cars: this.traffic.cars.length, peds: this.peds.peds.length,
+      colliders: this.world.colliders.all.size, chunks: this.world.stream.chunks.size, cars: this.traffic.cars.length, peds: this.peds.peds.length,
       physics: { engine: 'custom', timestep: 1 / 120 },
     };
   }

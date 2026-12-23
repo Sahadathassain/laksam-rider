@@ -10,17 +10,19 @@ export async function open(o = {}, prep) {
   if (prep) await prep(page);
   await page.goto(`${process.env.URL}?debug`, { ready: '!!window.__game' });
   await page.until(`__store.get().screen === 'menu'`, 60000);
+  await page.ev(`__game.setSettings({ cycle: false }); 0`); // one kind of light, so runs can be compared
   return page;
 }
 /** Installed in the page: steps time without rendering, and a rider who uses the real key state. */
 export const BOT = `
 window.stop = () => __game.renderer.setAnimationLoop(null);
-window.step = (s, f) => { for (let t = 0; t < s; t += 1/60) { __game.tick(1/60); if (f && f() === false) return false; } return true; };
-window.ride = (max, vmax, log) => {
+window.settle = async (r = 170) => { const g = __game, b = g.bike, w = g.world, t0 = performance.now(); while (!g.settled() || !w.stream.ready(b.x, b.z, r)) { w.stream.update(b.x, b.z, w.scene.fog.far, 3); if (performance.now() - t0 > 20000) throw new Error('world did not load at ' + b.x + ',' + b.z); await new Promise(k => setTimeout(k, 4)); } w.gather(b.x, b.z); };
+window.step = async (s, f) => { let n = 0; for (let t = 0; t < s; t += 1/60) { if (n++ % 30 === 0) await settle(); __game.tick(1/60); if (f && f() === false) return false; } return true; };
+window.ride = async (max, vmax, log) => {
   const g = __game, b = g.bike, k = g.input.keys, p = g.missions.path; let T = 0, crashes = 0, was = 0, prog = 10, stuckT = 0, mark = 0;
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const old = b.emit; const events = {}; const where = []; b.emit = e => { if (e.type === 'crash' || e.type === 'hit') where.push([e.type, e.tag, Math.round(b.x), Math.round(b.z), Math.round(prog)].join(' ')); const n = e.type + (e.tag ? ':' + e.tag : ''); events[n] = (events[n] || 0) + 1; old(e); };
-  while (T < max && __store.get().screen === 'play') {
+  let n = 0; while (T < max && __store.get().screen === 'play') { if (n++ % 30 === 0) await settle();
     let bd = 1e9, bi = prog; for (let s = prog - 25; s < prog + 60; s += 2) { const o = p.at(Math.max(0, Math.min(p.length, s))); const d = Math.hypot(o.x - b.x, o.z - b.z); if (d < bd) { bd = d; bi = s; } } prog = Math.max(1, bi);
     const v = b.vF, look = 5 + v * 0.55; const o = p.at(Math.min(p.length, prog + look)); let off = 1.5;
     let lim = vmax; const h0 = p.at(prog).heading; for (let d = 8; d < 70; d += 6) { const dh = Math.abs(wrap(p.at(Math.min(p.length, prog + d + 6)).heading - p.at(Math.min(p.length, prog + d - 6)).heading)); const r = 12 / Math.max(dh, 1e-3); const vc = Math.sqrt(6.2 * r); lim = Math.min(lim, Math.sqrt(vc * vc + 2 * 5 * Math.max(0, d - 8))); }

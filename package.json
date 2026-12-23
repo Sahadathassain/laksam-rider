@@ -1,7 +1,7 @@
 {
   "name": "laksam-rider",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "test": "node tests/world.test.ts",
+    "test:chunks": "node tests/chunks.test.ts",
     "test:e2e": "bash tools/e2e/all.sh",
+    "map:build": "node tools/map/build.mjs && node tools/map/buildings.mjs",
     "map:verify": "node tools/map/verify.mjs"
   },
   "dependencies": {

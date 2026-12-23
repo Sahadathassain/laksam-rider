@@ -3,14 +3,38 @@
  * (see osmData.ts and tools/map). This file adds what the game needs on top:
  * lane sizes, places to find, built-up zones and mission routes.
  */
-import { GEO, OSM_EDGES, OSM_NODES, OSM_RAILS, OSM_TRAINS, OSM_WATER } from './osmData.ts';
+import { GEO, OSM_EDGES, OSM_NODES, OSM_RAILS, OSM_TRAINS, OSM_UNIONS, OSM_WATER, type Union } from './osmData.ts';
+import { UNION_PLACES, type Place } from './places.ts';
 
 export { GEO };
-export const HX = GEO.hx;
-export const HZ = GEO.hz;
-/** The player is turned back here; roads carry on a little further into the haze. */
-export const RIDE_X = HX - 40;
-export const RIDE_Z = HZ - 40;
+export type { Place };
+/** The mapped rectangle: west, east, north and south edges in metres. */
+export const { x0: X0, x1: X1, z0: Z0, z1: Z1 } = GEO;
+/** The world is built and streamed in squares of this size. */
+export const CHUNK = 250;
+/** How far past the upazila boundary the player may ride; roads carry on a little further into the haze. */
+export const RIDE_OUT = GEO.buffer - 60;
+export const UNIONS: Union[] = OSM_UNIONS;
+export type { Union };
+const inRing = (x: number, z: number, r: number[][]) => {
+  let c = false;
+  for (let i = 0, k = r.length - 1; i < r.length; k = i++) if (r[i][1] > z !== r[k][1] > z && x < ((r[k][0] - r[i][0]) * (z - r[i][1])) / (r[k][1] - r[i][1]) + r[i][0]) c = !c;
+  return c;
+};
+export const unionAt = (x: number, z: number) => UNIONS.find((u) => inRing(x, z, u.ring)) ?? null;
+/** Metres outside the upazila (0 inside). The square of the first town map counts as inside. */
+export function outsideBy(x: number, z: number) {
+  let d = Math.hypot(Math.max(0, Math.abs(x) - 1200), Math.max(0, Math.abs(z) - 1900));
+  if (!d || unionAt(x, z)) return 0;
+  for (const u of UNIONS) for (let i = 0, k = u.ring.length - 1; i < u.ring.length; k = i++) {
+    const [ax, az] = u.ring[k];
+    const dx = u.ring[i][0] - ax;
+    const dz = u.ring[i][1] - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+    d = Math.min(d, Math.hypot(ax + dx * t - x, az + dz * t - z));
+  }
+  return d;
+}
 export const WATER_LEVEL = -2.0;
 
 /** World metres from latitude and longitude, and back. */
@@ -34,7 +58,7 @@ export const WATERWAYS = OSM_WATER;
  * Built-up areas. The outlines are our approximation: OpenStreetMap has few
  * individual buildings here, so most houses and shops are modelled, not surveyed.
  */
-export interface Zone { id: string; name: string; x: number; z: number; r: number; kind: 'town' | 'village' }
+export interface Zone { id: string; name: string; x: number; z: number; r: number; kind: 'town' | 'village' | 'bazaar' }
 export const SETTLEMENTS: Zone[] = [
   { id: 'town', name: 'Laksam bazaar', x: -40, z: 60, r: 215, kind: 'town' },
   { id: 'dighi', name: 'Jagannath Dighi', x: 80, z: 460, r: 235, kind: 'town' },
@@ -50,6 +74,8 @@ export const SETTLEMENTS: Zone[] = [
   { id: 'northeast', name: 'North-east villages', x: 830, z: -1330, r: 170, kind: 'village' },
   { id: 'farwest', name: 'Western villages', x: -860, z: -300, r: 150, kind: 'village' },
   { id: 'southeast', name: 'Southern villages', x: 860, z: 1050, r: 160, kind: 'village' },
+  // Every named village and market in the unions. The circles only say "this is still the same place" on the display.
+  ...UNION_PLACES.filter((p) => p.kind === 'village' || p.kind === 'market').map((p) => ({ id: p.id, name: p.name, x: p.x, z: p.z, r: Math.max(p.r, p.id === 'mudaffarganj' ? 210 : p.kind === 'market' ? 130 : 200), kind: p.kind === 'market' ? ('bazaar' as const) : ('village' as const) })),
 ];
 /** Collector roads are full streets in town and narrower country roads elsewhere. */
 export const EDGES = OSM_EDGES.map(([a, b, type, ...rest]) => {
@@ -57,13 +83,19 @@ export const EDGES = OSM_EDGES.map(([a, b, type, ...rest]) => {
   const t: RoadType = type === 'collector' ? (SETTLEMENTS.some((s) => s.kind === 'town' && Math.hypot(s.x - m[0], s.z - m[1]) < s.r) ? 'town' : 'rural') : type;
   return [a, b, t, ...rest] as [string, string, RoadType, string, ...number[][]];
 });
-export const zoneAt = (x: number, z: number, pad = 0) => SETTLEMENTS.find((s) => Math.hypot(s.x - x, s.z - z) < s.r + pad);
+const CELL = 250;
+const zones = new Map<number, Zone[]>();
+for (const s of SETTLEMENTS) for (let i = Math.floor((s.x - s.r - 20) / CELL); i <= Math.floor((s.x + s.r + 20) / CELL); i++) for (let j = Math.floor((s.z - s.r - 20) / CELL); j <= Math.floor((s.z + s.r + 20) / CELL); j++) {
+  const k = i * 4096 + j;
+  zones.set(k, [...(zones.get(k) ?? []), s]);
+}
+/** The settlement here, if any. `pad` widens it by up to 20 m. */
+export const zoneAt = (x: number, z: number, pad = 0) => zones.get(Math.floor(x / CELL) * 4096 + Math.floor(z / CELL))?.find((s) => Math.hypot(s.x - x, s.z - z) < s.r + pad);
 
 /**
- * Discoverable places. `osm` names the OpenStreetMap object a position was taken
+ * Discoverable places in the town; places.ts adds those in the unions. `osm` names the OpenStreetMap object a position was taken
  * from; places without it are approximate, and the map screen says so.
  */
-export interface Place { id: string; name: string; bn: string; x: number; z: number; r: number; osm?: string; note: string; kind: 'transport' | 'market' | 'landmark' | 'public' }
 export const PLACES: Place[] = [
   { id: 'station', name: 'Laksam Junction', bn: 'লাকসাম জংশন', x: 330, z: -1479, r: 60, osm: 'way 1205403453', kind: 'transport', note: 'Railway station where the Chandpur and Noakhali lines leave the main line.' },
   { id: 'stadium', name: 'Laksam Stadium', bn: 'লাকসাম স্টেডিয়াম', x: 122, z: -660, r: 75, osm: 'way 315571214', kind: 'public', note: 'The town sports ground.' },
@@ -83,6 +115,7 @@ export const PLACES: Place[] = [
   { id: 'cinema', name: 'Palash Cinema Hall', bn: 'পলাশ সিনেমা হল', x: 183, z: -777, r: 45, osm: 'way 960722299', kind: 'public', note: 'Cinema hall beside the highway, north of the stadium.' },
   { id: 'fatehpurbridge', name: 'Fatehpur Road Bridge', bn: 'ফতেপুর সড়ক সেতু', x: 513, z: 1196, r: 40, osm: 'way 1193711829', kind: 'landmark', note: 'Road bridge east of Fatehpur.' },
   { id: 'railbridge', name: 'Dhaka-Chittagong Railway Bridge', bn: 'ঢাকা-চট্টগ্রাম রেল সেতু', x: 785, z: 347, r: 70, osm: 'way 1205403438', kind: 'landmark', note: 'Where the main line crosses the water, south-east of town.' },
+  ...UNION_PLACES,
 ];
 export const placeById = (id: string) => PLACES.find((p) => p.id === id)!;
 

@@ -54,16 +54,18 @@ export class Traffic {
   private rng = makeRng(4242);
   private batches: ActorBatch[];
   private lite: ActorBatch[];
-  private parked: Placed[];
+  private parked: Placed[] = [];
+  private into = new Map<Node, Track<Car>[]>();
+  private grid = new Map<number, Traffic['spots']>();
   private opposite = new Map<Track<Car>, Track<Car>>();
   private active = new Map<Node, Car[]>();
   private asks = new Map<Node, Car[]>();
   private lanes: Track<Car>[];
-  /** A point every few metres along every lane, so that spawning can look only at the streets around the rider. */
+  /** Points every few metres along the lanes, so that spawning can look only at the streets around the rider. */
   private spots: { lane: Track<Car>; s: number; x: number; z: number; w: number }[] = [];
-  private around = { x: 1e9, z: 1e9, list: [] as Traffic['spots'], sum: [] as number[] };
+  private around = { x: 1e9, z: 1e9, list: [] as Traffic['spots'], sum: [] as number[], room: 0 };
 
-  constructor(scene: THREE.Scene, L: Layout, parked: { id: string; x: number; y: number; z: number; rot: number }[] = []) {
+  constructor(scene: THREE.Scene, L: Layout) {
     this.L = L;
     this.lanes = L.lanes as Track<Car>[];
     const mat = actorMaterial();
@@ -78,23 +80,39 @@ export class Traffic {
       this.lite.push(far);
       return b;
     });
-    this.parked = parked.map((k) => {
-      const type = vehicleById(k.id);
-      return { type, x: k.x, z: k.z, color: new THREE.Color(this.rng.pick(type.colors)), m: new THREE.Matrix4().makeRotationY(k.rot).setPosition(k.x, k.y, k.z) };
-    });
     // Main streets carry most of the traffic; country roads and lanes stay quiet.
     const busy = { highway: 1, town: 1.35, rural: 0.34, lane: 0.12 };
     for (const lane of this.lanes) {
       for (let s = 5; s < lane.path.length - 6; s += 9) {
         lane.path.at(s, o);
-        this.spots.push({ lane, s, x: o.x, z: o.z, w: busy[lane.edge.type] });
+        const k = Math.floor(o.x / 250) * 4096 + Math.floor(o.z / 250);
+        const l = this.grid.get(k) ?? [];
+        l.push({ lane, s, x: o.x, z: o.z, w: busy[lane.edge.type] });
+        this.grid.set(k, l);
       }
     }
-    for (const a of this.lanes) this.opposite.set(a, this.lanes.find((b) => b.edge === a.edge && b.dir !== a.dir)!);
+    const pair = new Map<Edge, Track<Car>>();
+    for (const a of this.lanes) {
+      const b = pair.get(a.edge);
+      if (b) {
+        this.opposite.set(a, b);
+        this.opposite.set(b, a);
+      } else pair.set(a.edge, a);
+      const n = a.to as Node;
+      this.into.set(n, [...(this.into.get(n) ?? []), a]);
+    }
     for (const n of Object.values(L.nodes)) {
       this.active.set(n, []);
       this.asks.set(n, []);
     }
+  }
+
+  /** Vehicles standing at the roadside in the squares around the rider. */
+  setParked(parked: { id: string; x: number; y: number; z: number; rot: number }[]) {
+    this.parked = parked.map((k) => {
+      const type = vehicleById(k.id);
+      return { type, x: k.x, z: k.z, color: new THREE.Color(type.colors[Math.abs(Math.round(k.x * 3 + k.z * 7)) % type.colors.length]), m: new THREE.Matrix4().makeRotationY(k.rot).setPosition(k.x, k.y, k.z) };
+    });
   }
 
   /** Which arms share a green. */
@@ -138,7 +156,7 @@ export class Traffic {
       }
       if (l.u > 4 && l.u < GREEN) {
         const rider = pl && Math.hypot(pl.x - n.x, pl.z - n.z) < 45 ? this.L.road(pl.x, pl.z, 12)?.ref : null;
-        const wanted = n.arms.some(({ e }, k) => phase[k] === l.i && (e === rider || this.lanes.some((t) => t.to === n && t.edge === e && t.cars.some((c) => t.path.length - c.s < 26))));
+        const wanted = n.arms.some(({ e }, k) => phase[k] === l.i && (e === rider || (this.into.get(n) ?? []).some((t) => t.edge === e && t.cars.some((c) => t.path.length - c.s < 26))));
         if (!wanted) l.u = GREEN;
       }
       if (l.u >= GREEN + AMBER + CLEAR) {
@@ -313,12 +331,16 @@ export class Traffic {
     a.list.length = a.sum.length = 0;
     const here = this.L.road(px, pz, 30)?.ref;
     let t = 0;
+    a.room = 6;
+    this.spots = [];
+    for (let i = Math.floor((px - 235) / 250); i <= Math.floor((px + 235) / 250); i++) for (let j = Math.floor((pz - 235) / 250); j <= Math.floor((pz + 235) / 250); j++) this.spots.push(...(this.grid.get(i * 4096 + j) ?? []));
     for (const k of this.spots) {
       const d = Math.hypot(k.x - px, k.z - pz);
       if (d > 235) continue;
       const e = k.lane.edge;
       const mine = here && (e === here ? 1.9 : e.a === here.a || e.a === here.b || e.b === here.a || e.b === here.b ? 1.5 : 1);
       a.list.push(k);
+      a.room += k.w * 0.55;
       a.sum.push((t += k.w * (mine || 1) * (d < 95 ? 1.8 : d < 150 ? 1.3 : 0.9)));
     }
     return a;
@@ -326,8 +348,9 @@ export class Traffic {
 
   private spawn(px: number, pz: number, near: number, cam: THREE.Vector3 | null): boolean {
     const { rng } = this;
-    const { list, sum } = this.nearby(px, pz);
-    if (!list.length) return false;
+    const { list, sum, room } = this.nearby(px, pz);
+    // A single country road never carries as much as a town full of streets.
+    if (!list.length || this.cars.length >= room) return false;
     for (let tries = 0; tries < 24; tries++) {
       const r0 = rng.next() * sum[sum.length - 1];
       let lo = 0;
@@ -351,6 +374,8 @@ export class Traffic {
       const type = ok.find((v) => (r -= v.weight * (rural && (v.slow || v.id === 'cng') ? 1.5 : 1)) <= 0) ?? ok[0];
       if (this.cars.filter((c) => c.type === type).length >= 28) continue;
       if (lane.cars.some((c) => c.type.slow === type.slow && Math.abs(c.s - s) < (c.type.len + type.len) / 2 + 13)) continue;
+      // Nor appear in the path of someone who is out there overtaking.
+      if (this.opposite.get(lane)!.cars.some((c) => (c.over || c.shift < -0.5) && Math.hypot(c.x - o.x, c.z - o.z) < 70)) continue;
       // Never feed a street that is already queueing.
       if (lane.cars.filter((c) => c.v < 1.5).length > 2) continue;
       if (lane.stops.some((k) => Math.abs(k.s - s) < 16)) continue;
@@ -377,15 +402,31 @@ export class Traffic {
   /** Can these two cross the junction together? Only if their paths never come near each other. */
   private clearOf(a: Car, p: Track<Car>, b: Car, q: Track<Car>): boolean {
     if (p.out === q.out) return false;
-    const id = Math.min(p.id, q.id) * 100000 + Math.max(p.id, q.id);
+    // Measured between the lines the two really ride: pedal traffic keeps well to the side of the path.
+    const [u, v] = [p.id * 2 + (a.type.slow ? 1 : 0), q.id * 2 + (b.type.slow ? 1 : 0)];
+    const id = Math.min(u, v) * 100000 + Math.max(u, v);
     let d = this.apart.get(id);
     if (d === undefined) {
       d = 1e9;
-      for (let i = 0; i < p.path.count; i++) for (let j = 0; j < q.path.count; j++) d = Math.min(d, Math.hypot(p.path.px[i] - q.path.px[j], p.path.pz[i] - q.path.pz[j]));
+      const A = this.ridden(p, !!a.type.slow);
+      const B = this.ridden(q, !!b.type.slow);
+      for (let i = 0; i < A.length; i += 2) for (let j = 0; j < B.length; j += 2) d = Math.min(d, Math.hypot(A[i] - B[j], A[i + 1] - B[j + 1]));
       this.apart.set(id, d);
     }
-    // Pedal traffic rides wide of the line, and long vehicles swing.
-    return d > (a.type.wid + b.type.wid) / 2 + 0.9 + (a.type.slow || b.type.slow ? 2.6 : 0) + (a.type.len > 5.5 || b.type.len > 5.5 ? 0.7 : 0);
+    // Long vehicles swing.
+    return d > (a.type.wid + b.type.wid) / 2 + 1 + (a.type.len > 5.5 || b.type.len > 5.5 ? 0.7 : 0);
+  }
+
+  /** The line a vehicle rides through a junction, as x, z pairs. */
+  private ridden(t: Track<Car>, slow: boolean): number[] {
+    const out: number[] = [];
+    for (let i = 0; i < t.path.count; i++) {
+      t.path.at(i * t.path.step, o);
+      const k = i / (t.path.count - 1);
+      const l = slow ? t.inLane!.edge.slow * (1 - k) + t.out!.edge.slow * k : 0;
+      out.push(o.x + o.tz * l, o.z - o.tx * l);
+    }
+    return out;
   }
 
   private exitRoom(c: Car, act: Car[]): boolean {
@@ -399,7 +440,21 @@ export class Traffic {
     return min > used;
   }
 
-  private junctions(dt: number) {
+  /** Would setting off now cut across the rider, going by where they will be in the next two and a half seconds? */
+  private cutsAcross(c: Car, pl: { x: number; z: number; vx: number; vz: number } | null): boolean {
+    if (!pl || Math.hypot(pl.vx, pl.vz) < 1.5 || Math.hypot(pl.x - c.x, pl.z - c.z) > 60) return false;
+    const dx = pl.x - c.x;
+    const dz = pl.z - c.z;
+    const s = Math.sin(c.heading);
+    const k = Math.cos(c.heading);
+    if (dx * s + dz * k < 0 && Math.abs(dx * k - dz * s) < 4 && pl.vx * s + pl.vz * k > 0) return false; // coming up behind: that one waits for us
+    const p = c.next!.path;
+    const reach = c.type.wid / 2 + 1.3;
+    for (let t = 0; t <= 2.5; t += 0.25) for (let i = 0; i < p.count; i += 2) if (Math.hypot(p.px[i] - pl.x - pl.vx * t, p.pz[i] - pl.z - pl.vz * t) < reach) return true;
+    return false;
+  }
+
+  private junctions(dt: number, pl: { x: number; z: number; vx: number; vz: number } | null) {
     for (const [n, list] of this.asks) {
       const act = this.active.get(n)!;
       if (list.length) {
@@ -421,7 +476,7 @@ export class Traffic {
             return k.type.slow === c.type.slow || conn === c.next;
           });
           const room = this.exitRoom(c, act);
-          if (okay && room) {
+          if (okay && room && !this.cutsAcross(c, pl)) {
             c.granted = true;
             c.waiting = 0;
             act.push(c);
@@ -443,12 +498,24 @@ export class Traffic {
       for (let i = 0; i < 2 && this.cars.length < this.target; i++) this.spawn(pl.x, pl.z, 120, look);
     }
     this.runLights(dt, pl);
-    this.junctions(dt);
+    this.junctions(dt, pl);
     for (let i = this.cars.length - 1; i >= 0; i--) this.drive(this.cars[i], dt, pl);
   }
 
   /** Hand this frame's vehicles to the GPU: full models near the camera, light ones further off, nothing behind it. */
-  draw(cam: THREE.Vector3, look: THREE.Vector3, far: number) {
+  draw(cam: THREE.Vector3, look: THREE.Vector3, far: number, rider?: { x: number; z: number }) {
+    /** Is this vehicle standing between the camera and the rider, or around the camera itself? */
+    const hides = (c: Car) => {
+      if (!rider || Math.abs(c.x - cam.x) > 14 || Math.abs(c.z - cam.z) > 14 || cam.y > c.y + c.type.h + 0.5) return false;
+      const s = Math.sin(c.heading);
+      const k = Math.cos(c.heading);
+      for (let t = 0; t < 0.75; t += 0.12) {
+        const dx = cam.x + (rider.x - cam.x) * t - c.x;
+        const dz = cam.z + (rider.z - cam.z) * t - c.z;
+        if (Math.abs(dx * k - dz * s) < c.type.wid / 2 + 0.25 && Math.abs(dx * s + dz * k) < c.type.len / 2 + 0.25) return true;
+      }
+      return false;
+    };
     this.batches.forEach((b) => b.begin());
     this.lite.forEach((b) => b.begin());
     const pick = (x: number, z: number, type: VehicleType) => {
@@ -460,7 +527,7 @@ export class Traffic {
     };
     for (const c of this.cars) {
       const b = pick(c.x, c.z, c.type);
-      if (!b) continue;
+      if (!b || hides(c)) continue;
       e.set(c.pitch, c.heading, c.lean);
       m.compose(p.set(c.x, c.y, c.z), q.setFromEuler(e), ONE);
       b.push(m, c.color, c.roll, c.brake, c.steer, c.signal, c.bp, c.bl, c.heave);
@@ -498,7 +565,13 @@ export class Traffic {
       const op = this.opposite.get(t)!;
       for (const k of op.cars) {
         if (k.shift > -0.3 && c.shift > -0.3) continue;
-        const d = t.path.length - (k.s * t.path.length) / op.path.length - c.s;
+        let d = t.path.length - (k.s * t.path.length) / op.path.length - c.s;
+        // The two lanes differ in length on bends; close up, only the real distance will do.
+        if (Math.abs(d) < 30) {
+          const f = (k.x - c.x) * Math.sin(c.heading) + (k.z - c.z) * Math.cos(c.heading);
+          const far = Math.hypot(k.x - c.x, k.z - c.z);
+          d = far > 9 ? Math.sign(d) * far : f;
+        }
         const mine = t.edge.fast + this.lateral(c);
         const theirs = -(t.edge.fast + this.lateral(k));
         if (d > 0 && Math.abs(mine - theirs) < (c.type.wid + k.type.wid) / 2 + 0.2) see(Math.max(0.01, d - half - k.type.len / 2 - k.v * 0.6), 0);
@@ -552,6 +625,15 @@ export class Traffic {
         if (blocked) see(Math.max(0.01, d + 1.2), 0);
       }
     } else for (const k of t.out!.cars) if (k.type.slow === c.type.slow) see(rest + k.s - half - k.type.len / 2, k.v);
+    // Someone from the same lane taking another way out is on another track, but still in front until the two paths part.
+    const way = t.kind === 'conn' ? t : c.next;
+    if (way && (t.kind === 'conn' || rest < 14)) for (const k of this.active.get(way.from!)!) {
+      if (k === c || k.track === way || k.track.kind !== 'conn' || k.track.inLane !== way.inLane || k.type.slow !== c.type.slow) continue;
+      const dx = k.x - c.x;
+      const dz = k.z - c.z;
+      const f = dx * Math.sin(c.heading) + dz * Math.cos(c.heading);
+      if (f > 0 && Math.abs(dx * Math.cos(c.heading) - dz * Math.sin(c.heading)) < (c.type.wid + k.type.wid) / 2 + 0.3) see(f - half - k.type.len / 2, k.v);
+    }
 
     if (pl) {
       const dx = pl.x - c.x;
@@ -571,8 +653,21 @@ export class Traffic {
           c.faced = 0;
           c.shiftTo = 0;
         }
+        const pv = Math.max(0, pl.vx * hx + pl.vz * hz);
+        // On a bend the rider can be off to one side and still on the line we are about to drive.
+        if (f > 0 && l >= wide && dx * dx + dz * dz < 400) {
+          const lat = this.lateral(c);
+          const on = t.kind === 'conn' ? t.out! : c.next;
+          for (let q = 1; q < 18; q += 1.5) {
+            const past = c.s + q - t.path.length;
+            if (past > 0 && !on) break;
+            (past > 0 ? on!.path : t.path).at(past > 0 ? past : c.s + q, o);
+            if (Math.hypot(o.x + o.tz * lat - pl.x, o.z - o.tx * lat - pl.z) > wide) continue;
+            see(Math.max(0.01, q - half - 1.1), pv);
+            break;
+          }
+        }
         if (f > 0 && l < wide) {
-          const pv = Math.max(0, pl.vx * hx + pl.vz * hz);
           see(f - half - 1.1, pv);
           if (f < half + 9 && pv < 1.5 && c.v < 1.5) {
             c.honk -= dt;

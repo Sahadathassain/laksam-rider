@@ -1,20 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from '../game/Game.ts';
 import { hud, store, useStore } from '../game/store.ts';
-import { countFound, HX, HZ, toGeo, type Place } from '../game/world/mapData.ts';
+import { BUILT } from '../game/world/derived.ts';
+import { countFound, toGeo, UNIONS, X0, X1, Z0, Z1, type Place } from '../game/world/mapData.ts';
 import { Panel } from './kit.tsx';
-import { baseMap, drawRider, drawRoute, KIND, MAP } from './mapDraw.ts';
+import { CLOSE, drawMap, drawRider, drawRoute, drawUnions, KIND, MAP } from './mapDraw.ts';
 
 const FONT = '"Anek Bangla Variable"';
 /** Named first when the whole map is on screen. */
 const MAJOR = new Set(['station', 'bazar', 'dighi', 'health', 'nawabbari', 'college', 'stadium', 'fatehpur', 'parishad']);
+const CX = (X0 + X1) / 2;
+const CZ = (Z0 + Z1) / 2;
+const fitOf = (c: HTMLCanvasElement) => Math.min(c.clientWidth / (X1 - X0), c.clientHeight / (Z1 - Z0));
+const UNION = new Map(UNIONS.map((u) => [u.id as string, u]));
+const unionOf = (p: Place) => p.union ?? 'municipality';
+const fold = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
 export function MapScreen({ game }: { game: Game }) {
   const s = useStore();
   const ref = useRef<HTMLCanvasElement>(null);
   /** Centre in metres and zoom in CSS pixels per metre; 0 means "fit". */
-  const view = useRef({ x: 0, z: 0, k: 0 });
+  const view = useRef({ x: CX, z: CZ, k: 0 });
   const [pick, setPick] = useState<Place | null>(null);
+  const [area, setArea] = useState<string | null>(null);
+  const [find, setFind] = useState('');
   const places = game.world.places;
   const riding = s.back === 'paused' || s.back === 'play';
   const canSet = riding && s.mode === 'free';
@@ -31,20 +40,23 @@ export function MapScreen({ game }: { game: Game }) {
       c.height = Math.round(H * dpr);
     }
     const v = view.current;
-    const fit = Math.min(W / (HX * 2), H / (HZ * 2));
+    const fit = fitOf(c);
     v.k = Math.min(1.6, Math.max(fit, v.k));
     // Keep the area on screen; centre any side with room to spare.
-    const lx = Math.max(0, HX - W / 2 / v.k);
-    const lz = Math.max(0, HZ - H / 2 / v.k);
-    v.x = Math.max(-lx, Math.min(lx, v.x));
-    v.z = Math.max(-lz, Math.min(lz, v.z));
+    const lx = Math.max(0, (X1 - X0) / 2 - W / 2 / v.k);
+    const lz = Math.max(0, (Z1 - Z0) / 2 - H / 2 / v.k);
+    v.x = CX + Math.max(-lx, Math.min(lx, v.x - CX));
+    v.z = CZ + Math.max(-lz, Math.min(lz, v.z - CZ));
     const x = c.getContext('2d')!;
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.fillStyle = MAP.land;
     x.fillRect(0, 0, c.width, c.height);
     x.setTransform(v.k * dpr, 0, 0, v.k * dpr, (W / 2 - v.x * v.k) * dpr, (H / 2 - v.z * v.k) * dpr);
-    x.drawImage(baseMap(game.world), -HX, -HZ, HX * 2, HZ * 2);
     const u = 1 / v.k; // one CSS pixel
+    const ex = { x0: v.x - (W / 2) * u, x1: v.x + (W / 2) * u, z0: v.z - (H / 2) * u, z1: v.z + (H / 2) * u };
+    const inView = (px: number, pz: number) => px > ex.x0 && px < ex.x1 && pz > ex.z0 && pz < ex.z1;
+    drawMap(x, game.world, ex, v.k, () => ref.current && again.current());
+    drawUnions(x, u, area);
     const text = (t: string, px: number, pz: number, size: number, fill: string, edge: string, align: CanvasTextAlign = 'center') => {
       x.font = `700 ${size * u}px ${FONT}`;
       x.textAlign = align;
@@ -63,6 +75,7 @@ export function MapScreen({ game }: { game: Game }) {
       for (const e of [...game.world.layout.edges].sort((a, b) => b.path.length - a.path.length)) {
         if (!e.name || e.path.length * v.k < 60) continue;
         const o = e.path.at(e.path.length / 2);
+        if (!inView(o.x, o.z)) continue;
         const at = seen.get(e.name) ?? [];
         if (at.some((d, i) => i % 2 === 0 && Math.hypot(d - o.x, at[i + 1] - o.z) < 420)) continue;
         seen.set(e.name, [...at, o.x, o.z]);
@@ -80,18 +93,28 @@ export function MapScreen({ game }: { game: Game }) {
     if (goal) drawRoute(x, game.world.layout.route(b.x, b.z, goal.x, goal.z), 5 * u);
     // Names are placed in order of importance and dropped where they would overlap; zooming in brings them back.
     const taken: number[][] = [];
-    const order = [...places].sort((a, b) => Number(b === pick) - Number(a === pick) || Number(!!b.bn && MAJOR.has(b.id)) - Number(!!a.bn && MAJOR.has(a.id)));
+    if (v.k < CLOSE) for (const k of UNIONS) {
+      const box = k.ring.reduce((m, [a, b]) => [Math.min(m[0], a), Math.min(m[1], b), Math.max(m[2], a), Math.max(m[3], b)], [1e9, 1e9, -1e9, -1e9]);
+      const [mx, mz] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+      const label = k.id === 'municipality' ? 'Laksam town' : k.id === 'mudaffarganj' ? 'Mudaffarganj N, S' : k.name;
+      x.font = `700 ${15 * u}px ${FONT}`;
+      const tw = x.measureText(label).width / 2;
+      taken.push([mx - tw, mz - 9 * u, mx + tw, mz + 9 * u]);
+      text(label, mx, mz, 15, k.id === area ? '#ffd24a' : '#fff', '#0a1711');
+    }
+    // From far out only the main places are marked, so the roads stay readable.
+    const order = [...places].filter((p) => inView(p.x, p.z) && (v.k >= 0.14 || p === pick || s.found.includes(p.id) || MAJOR.has(p.id) || p.kind === 'market' || p.kind === 'transport')).sort((a, b) => Number(b === pick) - Number(a === pick) || Number(!!b.bn && MAJOR.has(b.id)) - Number(!!a.bn && MAJOR.has(a.id)));
     for (const p of order) {
       const on = s.found.includes(p.id);
-      const r = (pick === p ? 10 : 7) * u;
+      const r = (pick === p ? 10 : v.k < 0.1 ? 4.5 : 7) * u;
       x.beginPath();
-      if (p.osm) x.arc(p.x, p.z, r, 0, 7);
+      if (p.osm || p.ov) x.arc(p.x, p.z, r, 0, 7);
       else x.rect(p.x - r, p.z - r, r * 2, r * 2);
       x.fillStyle = KIND[p.kind][0];
       x.fill();
       x.lineWidth = 3 * u;
       x.strokeStyle = on ? '#f5b81c' : '#fff';
-      x.setLineDash(p.osm ? [] : [4 * u, 3 * u]);
+      x.setLineDash(p.osm || p.ov ? [] : [4 * u, 3 * u]);
       x.stroke();
       const right = (p.x - v.x) * v.k > W * 0.12;
       x.font = `700 ${14 * u}px ${FONT}`;
@@ -111,7 +134,7 @@ export function MapScreen({ game }: { game: Game }) {
     }
     if (riding) drawRider(x, b.x, b.z, b.heading, 14 * u);
     // Scale bar
-    const bar = [1000, 500, 200, 100].find((m) => m * v.k < W * 0.4) ?? 100;
+    const bar = [5000, 2000, 1000, 500, 200, 100].find((m) => m * v.k < W * 0.4) ?? 100;
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.fillStyle = 'rgba(10,23,17,.75)';
     x.fillRect(8, H - 32, bar * v.k + 16, 24);
@@ -120,8 +143,10 @@ export function MapScreen({ game }: { game: Game }) {
     x.font = `600 12px ${FONT}`;
     x.textAlign = 'left';
     x.textBaseline = 'alphabetic';
-    x.fillText(bar >= 1000 ? '1 km' : `${bar} m`, 16, H - 18);
-  }, [game, places, s.found, w, riding, pick]);
+    x.fillText(bar >= 1000 ? `${bar / 1000} km` : `${bar} m`, 16, H - 18);
+  }, [game, places, s.found, w, riding, pick, area]);
+  const again = useRef(draw);
+  again.current = draw;
 
   useEffect(() => {
     draw();
@@ -136,7 +161,7 @@ export function MapScreen({ game }: { game: Game }) {
     const dx = (px ?? c.clientWidth / 2) - c.clientWidth / 2;
     const dy = (py ?? c.clientHeight / 2) - c.clientHeight / 2;
     const old = v.k;
-    v.k = Math.min(1.6, Math.max(Math.min(c.clientWidth / (HX * 2), c.clientHeight / (HZ * 2)), v.k * f));
+    v.k = Math.min(1.6, Math.max(fitOf(c), v.k * f));
     v.x += dx / old - dx / v.k;
     v.z += dy / old - dy / v.k;
     draw();
@@ -225,7 +250,47 @@ export function MapScreen({ game }: { game: Game }) {
     }
     game.audio.ui('click');
   };
+  const showUnion = (id: string) => {
+    const on = area === id ? null : id;
+    setArea(on);
+    setPick(null);
+    const c = ref.current!;
+    if (!on) view.current = { x: CX, z: CZ, k: 0 };
+    else {
+      const b = UNION.get(id)!.ring.reduce((m, [a, e]) => [Math.min(m[0], a), Math.min(m[1], e), Math.max(m[2], a), Math.max(m[3], e)], [1e9, 1e9, -1e9, -1e9]);
+      view.current = { x: (b[0] + b[2]) / 2, z: (b[1] + b[3]) / 2, k: 0.92 * Math.min(c.clientWidth / (b[2] - b[0]), c.clientHeight / (b[3] - b[1])) };
+    }
+    game.audio.ui('click');
+  };
+  /** Named roads take part in the search too. */
+  const roads = useMemo(() => {
+    const m = new Map<string, { x: number; z: number; len: number }>();
+    for (const e of game.world.layout.edges) {
+      if (!e.name || (m.get(e.name)?.len ?? 0) > e.path.length) continue;
+      const o = e.path.at(e.path.length / 2);
+      m.set(e.name, { x: o.x, z: o.z, len: e.path.length });
+    }
+    return [...m].map(([name, o]) => ({ name, x: o.x, z: o.z }));
+  }, [game]);
+  const words = fold(find).split(' ').filter(Boolean);
+  const hit = (t: string) => {
+    const f = fold(t);
+    return words.every((k) => f.includes(k));
+  };
+  const shown = places.filter((p) => {
+    const u = UNION.get(unionOf(p));
+    return words.length ? hit(`${p.name} ${p.bn} ${KIND[p.kind][1]} ${u?.name} ${u?.bn}`) : !area || unionOf(p) === area;
+  });
+  const roadHits = words.length ? roads.filter((r) => hit(r.name)).slice(0, 8) : [];
+  const goRoad = (r: { name: string; x: number; z: number }) => {
+    setPick(null);
+    Object.assign(view.current, { x: r.x, z: r.z, k: Math.max(0.5, view.current.k) });
+    if (canSet) game.setWaypoint(r);
+    draw();
+  };
+  const startAt = (p: { x: number; z: number; name: string }) => (canSet ? game.travel(p) : game.play('free', p));
   const btn = 'plate grid size-11 place-items-center text-2xl font-bold hover:bg-sign';
+  const open = riding && s.mode !== 'free';
 
   return (
     <Panel title="Map" bn="মানচিত্র" onBack={() => game.closePanel()} wide>
@@ -239,20 +304,41 @@ export function MapScreen({ game }: { game: Game }) {
               {riding && <button className={btn} aria-label="Show my position" onClick={() => { view.current = { x: game.bike.x, z: game.bike.z, k: Math.max(0.5, view.current.k) }; draw(); }}><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="6" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>}
             </div>
           </div>
-          <p className="mt-1.5 text-base text-white/85">Map data © <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a></p>
+          <p className="mt-1.5 text-base leading-snug text-white/85">Map data © <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Buildings: <a className="underline" href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">Overture Maps Foundation</a>, with Google and Microsoft footprints. Boundaries: BBS and OCHA through geoBoundaries.</p>
         </div>
         <div>
-          <p className="text-lg leading-snug">{canSet ? 'Pick a place, or tap the map, to get directions.' : riding ? 'The red line leads to your next checkpoint.' : `${countFound(s.found)} of ${places.length} places found. Ride near one to add it.`}</p>
+          <label className="flex items-center gap-3 rounded-md border-2 border-white/85 bg-black/25 px-3 focus-within:border-gold">
+            <svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 6 6" /></svg>
+            <span className="sr-only">Search places</span>
+            <input type="search" value={find} onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter' && shown[0]) show(shown[0]); }} placeholder="Search a place, road or union" className="min-h-12 w-full bg-transparent text-lg outline-none placeholder:text-white/70" />
+          </label>
+          <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Unions">
+            {UNIONS.map((u) => (
+              <button key={u.id} aria-pressed={area === u.id} onClick={() => showUnion(u.id)} className={`min-h-11 rounded-md border-2 px-2.5 text-base font-semibold ${area === u.id ? 'border-gold bg-gold text-ink' : 'border-white/60 hover:bg-white/15'}`}>{u.id === 'municipality' ? 'Laksam town' : u.name}</button>
+            ))}
+          </div>
+          {area && UNION.has(area) && (
+            <p className="mt-2 text-base leading-snug text-white/90">
+              <span lang="bn" className="font-semibold text-gold">{UNION.get(area)!.bn}</span>. {UNION.get(area)!.roadKm.toFixed(0)} km of road, {(BUILT[area]?.[0] ?? 0).toLocaleString('en')} mapped buildings.
+            </p>
+          )}
+          <p className="mt-2 text-lg leading-snug">{canSet ? 'Pick a place, or tap the map, to get directions.' : riding ? 'The red line leads to your next checkpoint.' : `${countFound(s.found)} of ${places.length} places found. Ride near one to add it.`}</p>
           {canSet && w && <button onClick={() => { store.set({ back: 'play' }); game.go('play'); }} className="mt-3 min-h-12 w-full rounded-md bg-gold text-xl font-bold text-ink hover:bg-[#ffcb3f]">Ride there</button>}
+          {roadHits.length > 0 && (
+            <ul className="mt-3 border-t-2 border-white/85" aria-label="Roads">
+              {roadHits.map((r) => <li key={r.name} className="border-b border-white/30"><button className="flex min-h-11 w-full items-center gap-3 px-2 text-left text-lg font-semibold hover:bg-white/15" onClick={() => goRoad(r)}><span className="h-1.5 w-4 shrink-0 bg-white" aria-hidden="true" />{r.name}</button></li>)}
+            </ul>
+          )}
+          {!shown.length && !roadHits.length && <p className="mt-3 text-lg">Nothing by that name. Try part of it, in English or Bangla.</p>}
           <ul className="mt-3 border-t-2 border-white/85">
-            {places.map((p) => {
+            {shown.map((p) => {
               const on = s.found.includes(p.id);
               const cur = pick === p || w?.name === p.name;
               const [lat, lon] = toGeo(p.x, p.z);
               return (
                 <li key={p.id} className={`border-b border-white/30 ${cur ? 'bg-black/30' : ''}`}>
                   <button className="flex min-h-11 w-full items-center gap-3 px-2 text-left hover:bg-white/15" aria-pressed={cur} onClick={() => show(p)}>
-                    <span className={`size-4 shrink-0 border-[3px] ${p.osm ? 'rounded-full' : ''} ${on ? 'border-gold' : 'border-white'}`} style={{ background: KIND[p.kind][0] }} aria-hidden="true" />
+                    <span className={`size-4 shrink-0 border-[3px] ${p.osm || p.ov ? 'rounded-full' : ''} ${on ? 'border-gold' : 'border-white'}`} style={{ background: KIND[p.kind][0] }} aria-hidden="true" />
                     <span className="text-lg leading-tight font-semibold">{p.name}</span>
                     <span lang="bn" className="ml-auto text-right text-base text-white/85">{p.bn}</span>
                     <span className="sr-only">{on ? 'Found' : 'Not found yet'}</span>
@@ -260,14 +346,15 @@ export function MapScreen({ game }: { game: Game }) {
                   {pick === p && (
                     <div className="px-2 pb-2 pl-9 text-base leading-snug">
                       <p>{p.note}</p>
-                      <p className="text-white/85">{KIND[p.kind][1]}. {p.osm ? 'Position from OpenStreetMap.' : 'Approximate position.'} <span className="tnum">{lat.toFixed(5)}, {lon.toFixed(5)}</span></p>
+                      <p className="text-white/85">{KIND[p.kind][1]}, {UNION.get(unionOf(p))?.name}. {p.osm ? 'Position from OpenStreetMap.' : p.ov ? 'Position from public listings, within some tens of metres.' : 'Approximate position.'} <span className="tnum">{lat.toFixed(5)}, {lon.toFixed(5)}</span></p>
+                      {!open && <button onClick={() => startAt(p)} className="mt-2 min-h-11 rounded-md border-2 border-white/85 px-4 text-lg font-bold hover:bg-white/15">Start here</button>}
                     </div>
                   )}
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3 text-base leading-snug text-white/85">Round markers come from OpenStreetMap. A square, dashed marker is approximate. A gold ring means you have been there. A red cross is a level crossing. Dark shapes are mapped buildings; the other buildings, the animals and the traffic lights are modelled for the game.</p>
+          <p className="mt-3 text-base leading-snug text-white/85">Round markers have a mapped position. A square, dashed marker is approximate. A gold ring means you have been there. A red cross is a level crossing. Dark shapes are real building outlines; how each building looks, the trees, the animals and the traffic lights are modelled for the game.</p>
         </div>
       </div>
     </Panel>

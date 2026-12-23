@@ -40,6 +40,7 @@ await press('Back');
 await press('Play');
 await press('Free Ride');
 check('free ride starts', (await screen()) === 'play');
+await page.until('__game.settled()', 20000);
 await page.ev('__game.traffic.target = 0; __game.traffic.clear(); 0');
 await page.ev('__a = [__game.bike.x, __game.bike.z]; 0');
 await key('w', 'KeyW', 1800);

@@ -1,23 +1,20 @@
-// Checks the game map against the OpenStreetMap extract it was built from, and writes docs/MAP_VERIFICATION.md.
+// Checks the game map against the OpenStreetMap extract and footprints it was built from, and writes docs/MAP_VERIFICATION.md.
 // Usage: npm run map:verify [-- --live]   (--live also asks openstreetmap.org whether each place still exists)
 import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { BUILT, MODEL_PONDS, SITES } from '../../src/game/world/derived.ts';
 import { Layout } from '../../src/game/world/Layout.ts';
-import { fromGeo, GEO, HX, HZ, PLACES, SETTLEMENTS, SIGNALS, toGeo } from '../../src/game/world/mapData.ts';
-import { OSM_BUILDINGS, OSM_PONDS } from '../../src/game/world/osmData.ts';
+import { fromGeo, GEO, outsideBy, PLACES, SIGNALS, toGeo, unionAt, UNIONS } from '../../src/game/world/mapData.ts';
+import { OSM_PONDS } from '../../src/game/world/osmData.ts';
 
 const root = new URL('../../', import.meta.url);
-const node = new Map();
-const way = new Map();
-const rel = new Map();
-let newest = '';
-for (const f of ['sw', 'se', 'nw', 'ne']) {
-  const file = new URL(`tools/map/raw/${f}.json`, root);
-  if (!fs.existsSync(file)) { console.error('No extract found. Run tools/map/fetch.sh first.'); process.exit(2); }
-  for (const e of JSON.parse(fs.readFileSync(file, 'utf8')).elements) {
-    ({ node, way, relation: rel })[e.type].set(e.id, e);
-    if (e.timestamp > newest) newest = e.timestamp;
-  }
-}
+const gz = (f) => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`tools/map/raw/${f}`, root))));
+const X = gz('osm.json.gz');
+const node = new Map(X.nodes.map(([id, lon, lat, tags]) => [id, { id, lon, lat, tags }]));
+const way = new Map(X.ways.map(([id, nodes, tags]) => [id, { id, nodes, tags }]));
+const rel = new Map(X.relations.map(([id, members, tags]) => [id, { id, members, tags }]));
+const footprints = gz('footprints.json.gz').length;
+
 const xy = (id) => { const n = node.get(id); return n && fromGeo(n.lat, n.lon); };
 const line = (w) => w.nodes.map(xy).filter(Boolean);
 const seg = (x, z, a, b) => {
@@ -50,26 +47,26 @@ if (process.argv.includes('--live')) {
     if (!ids.length) continue;
     const r = await fetch(`https://api.openstreetmap.org/api/0.6/${plural}.json?${plural}=${ids}`, { headers: { 'User-Agent': 'map-verify/1.0' } });
     if (!r.ok) { console.log(`live check: ${plural} answered ${r.status}`); continue; }
-    for (const e of (await r.json()).elements) live.set(`${t} ${e.id}`, { ok: e.visible !== false, same: e.version === ({ node, way, relation: rel })[t].get(e.id)?.version });
+    for (const e of (await r.json()).elements) live.set(`${t} ${e.id}`, e.visible !== false);
   }
 }
 
 const bad = [];
-const rows = PLACES.map((p) => {
+const row = (p) => {
   const [lat, lon] = toGeo(p.x, p.z);
   const at = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
-  if (!p.osm) return `| ${p.name} | ${at} | Approximate | none | |`;
-  const d = gap(p);
-  const t = tags(p);
+  if (p.ov) return `| ${p.name} | ${at} | Overture place ${p.ov} | (listing) | within tens of metres |`;
+  if (!p.osm) return `| ${p.name} | ${at} | **Approximate** | none | |`;
+  const d = gap(p), t = tags(p), [k, id] = p.osm.split(' ');
   if (d === null) bad.push(`${p.id}: ${p.osm} is not in the extract`);
   else if (d > 60) bad.push(`${p.id}: ${d.toFixed(0)} m from ${p.osm}`);
-  const l = live.get(p.osm);
-  if (l && !l.ok) bad.push(`${p.id}: ${p.osm} has been deleted from OpenStreetMap`);
-  const [k, id] = p.osm.split(' ');
-  return `| ${p.name} | ${at} | [${p.osm}](https://www.openstreetmap.org/${k}/${id}) | ${t['name:en'] ?? t.name ?? '(unnamed)'} | ${d === null ? '?' : d < 1 ? 'on it' : `${d.toFixed(0)} m`}${l ? (l.same ? '' : ', edited since') : ''} |`;
-});
+  if (live.size && !live.get(p.osm)) bad.push(`${p.id}: ${p.osm} was not found on openstreetmap.org`);
+  return `| ${p.name} | ${at} | [${p.osm}](https://www.openstreetmap.org/${k}/${id}) | ${t['name:en'] ?? t.name ?? '(unnamed)'} | ${d === null ? '?' : d < 1 ? 'on it' : `${d.toFixed(0)} m`} |`;
+};
+const home = (p) => p.union ?? unionAt(p.x, p.z)?.id ?? 'municipality';
+const places = UNIONS.map((u) => `### ${u.name} (${u.bn})\n\n| Place | Latitude, longitude | Source | Name there | Distance |\n| --- | --- | --- | --- | --- |\n${PLACES.filter((p) => home(p) === u.id).map(row).join('\n')}`).join('\n\n');
 
-// How far do the roads and rails that you ride and see stray from the surveyed lines?
+// How far do the roads and rails that you ride and see stray from the mapped lines?
 const L = new Layout();
 const cell = 60;
 const index = (ok) => {
@@ -86,11 +83,12 @@ const index = (ok) => {
 };
 const stat = (label, paths, near) => {
   const d = [];
-  for (const p of paths) for (let i = 0; i < p.count; i += 4) if (Math.abs(p.px[i]) < HX && Math.abs(p.pz[i]) < HZ) d.push(near(p.px[i], p.pz[i]));
+  let km = 0;
+  for (const p of paths) for (let i = 0; i < p.count; i += 4) if (outsideBy(p.px[i], p.pz[i]) === 0) { km += (4 * p.step) / 1000; d.push(near(p.px[i], p.pz[i])); }
   d.sort((a, b) => a - b);
   const q = (f) => d[Math.min(d.length - 1, Math.floor(d.length * f))];
   if (q(0.95) > 20) bad.push(`${label}: 95% within ${q(0.95).toFixed(0)} m only`);
-  return `| ${label} | ${(paths.reduce((s, p) => s + p.length, 0) / 1000).toFixed(1)} km | ${q(0.5).toFixed(1)} m | ${q(0.95).toFixed(1)} m | ${q(1).toFixed(1)} m |`;
+  return `| ${label} | ${km.toFixed(1)} km | ${q(0.5).toFixed(1)} m | ${q(0.95).toFixed(1)} m | ${q(1).toFixed(1)} m |`;
 };
 const road = index((t) => t.highway);
 const lines = [
@@ -99,30 +97,59 @@ const lines = [
   stat('River and canals', L.waters.map((w) => w.path), index((t) => t.waterway || t.natural === 'water' || t.landuse === 'basin')),
 ];
 
-const named = [...way.values(), ...node.values()].filter((e) => { const t = e.tags; if (!t) return false; const p = e.type === 'node' ? xy(e.id) : line(e)[0]; return p && Math.abs(p[0]) < HX && Math.abs(p[1]) < HZ; });
-const count = (f) => named.filter((e) => f(e.tags)).length;
+const sum = (f) => UNIONS.reduce((s, u) => s + f(u), 0);
+const pct = (a, b) => `${((a / b) * 100).toFixed(1)}%`;
+const kept = Object.values(BUILT).reduce((s, b) => s + b[0], 0), known = Object.values(BUILT).reduce((s, b) => s + b[1], 0);
+const cover = UNIONS.map((u) => `| ${u.name} (${u.bn}) | ${u.km2} | ${u.roadKm} of ${u.osmKm} | ${BUILT[u.id][0].toLocaleString('en')} of ${BUILT[u.id][1].toLocaleString('en')} (${pct(...BUILT[u.id])}) | ${PLACES.filter((p) => home(p) === u.id).length} |`);
+const by = (f) => PLACES.filter(f).length;
 const md = `# Map verification
 
 Generated by \`npm run map:verify\`. Do not edit by hand.
 
-**Source:** OpenStreetMap extract, newest object in it edited ${newest.slice(0, 10)}. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). No Google data or screenshots were used.
-${live.size ? `**Live check:** ${[...live.values()].filter((l) => l.ok).length} of ${PLACES.filter((p) => p.osm).length} mapped places still exist on openstreetmap.org.\n` : ''}
-"Verified" here means *agrees with OpenStreetMap*. Nobody has checked these positions on the ground, and OpenStreetMap itself can be wrong or out of date.
+"Verified" here means *agrees with the source data*. Nobody has checked these positions on the ground, and the sources can be wrong, incomplete or out of date.
 
-- Map origin: ${GEO.lat}, ${GEO.lon}. Scale 1:1, ${(HX * 2) / 1000} km by ${(HZ * 2) / 1000} km.
-- One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (\`npm test\` checks this).
+## Sources
+
+| Used for | Source | Licence |
+| --- | --- | --- |
+| Roads, railway, water, named places | OpenStreetMap contributors, fetched ${X.fetched} | [ODbL 1.0](https://www.openstreetmap.org/copyright) |
+| Building footprints (${footprints.toLocaleString('en')}, including a margin round the upazila) | Overture Maps Foundation: OpenStreetMap, Google Open Buildings and Microsoft footprints | ODbL 1.0 |
+| Some named places | Overture Maps places | CDLA-Permissive 2.0 |
+| Union boundaries | Bangladesh Bureau of Statistics and OCHA, through geoBoundaries | CC BY 3.0 IGO |
+| Tulagaon | GeoNames | CC BY 4.0 |
+
+Google Maps was not used: its terms do not allow copying its map content into a game. No screenshots were traced.
+${live.size ? `\n**Live check:** ${[...live.values()].filter(Boolean).length} of ${by((p) => p.osm)} OpenStreetMap places still exist on openstreetmap.org.\n` : ''}
+## Coverage by union
+
+Laksam Upazila is one municipality and eight unions: 1 Bakoi, 2 Mudaffarganj North, 3 Mudaffarganj South, 4 Kandirpar, 5 Gobindapur, 6 Uttarda, 7 Azgara, 8 Laksam East.
+
+| Area | km² | Mapped road that can be ridden, km | Known buildings standing in the game | Named places |
+| --- | --- | --- | --- | --- |
+${cover.join('\n')}
+| **Total** | ${sum((u) => u.km2).toFixed(1)} | ${sum((u) => u.roadKm).toFixed(1)} of ${sum((u) => u.osmKm).toFixed(1)} | ${kept.toLocaleString('en')} of ${known.toLocaleString('en')} (${pct(kept, known)}) | ${PLACES.length} |
+
+What this table does **not** say:
+
+- "Mapped" is what OpenStreetMap contains. Footpaths and tracks that nobody has mapped are missing here too, and more of them are likely in the villages than in town.
+- Most of the missing road length is the second carriageway of the dual highway, which the game draws as one road.
+- The buildings left out were tiny, or stood on a road, in water or on another building.
+- Mudaffarganj North and South are one area in the boundary data, so the line between them is not shown.
+- The Bakoi outline is the older one. It still includes Bakoi North, which is now in Lalmai Upazila.
+- The outlines add up to more than the official 141.74 km², probably for that reason.
+- Villages have many more names than the ${by((p) => p.kind === 'village')} marked. A village is only named where a source gives its position.
 
 ## Places
 
-| Place | Latitude, longitude | OpenStreetMap object | Name there | Distance |
-| --- | --- | --- | --- | --- |
-${rows.join('\n')}
+${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov)} approximate. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
 
-Distance is from the marker to the object's outline or line.
+One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (\`npm test\` checks this).
+
+${places}
 
 ## Roads, railway and water
 
-How far the lines in the game stray from the mapped lines, sampled every few metres.
+How far the lines in the game stray from the mapped lines inside the upazila, sampled every few metres.
 
 | | Length | Median | 95% within | Largest |
 | --- | --- | --- | --- | --- |
@@ -132,23 +159,20 @@ Roads move where a playable width needs room: parallel roads closer than their w
 
 ## What is mapped and what is modelled
 
-| Thing | From OpenStreetMap | Modelled |
+| Thing | From the data | Modelled |
 | --- | --- | --- |
-| Roads, junctions (${Object.keys(L.nodes).length}), ${L.bridges.length} bridges, ${L.crossings.length} level crossings | Position and connection | Width, surface, signs, kerbs, lights |
-| Railway | Track lines, station building, platforms | Trains, timetable, signals, gates |
-| River, canals, named dighi, ${OSM_PONDS.length} ponds | Outline | Depth, steps, boats; small homestead ponds |
-| Buildings | ${OSM_BUILDINGS.length} footprints | Height, colour, use, shop names; every other building |
-| Built-up areas (${SETTLEMENTS.length}) | | Extent and name are our approximation |
+| Roads, junctions (${Object.keys(L.nodes).length}), ${L.bridges.length} bridges, ${L.crossings.length} level crossings | Position and connection | Width, surface, signs, kerbs, lights; bridges where a mapped road meets mapped water |
+| Railway | Track lines, station buildings, platforms | Trains, timetable, signals, gates |
+| River, canals, ${OSM_PONDS.length} ponds | Outline | Depth, steps, boats |
+| ${MODEL_PONDS.length} small homestead ponds | Nothing | All of it: decoration, not real ponds |
+| Buildings | Position, size and direction | Height, material, colour, use, shop names |
+| Named buildings (${SITES.length}) | Position; ${SITES.length - 2} stand on a real footprint | How they look |
+| Village mosques without a name | A real footprint | That this building is the mosque: our choice |
 | Traffic lights (${SIGNALS.length}) | Junctions are real | The lights are a game feature |
-| Trees, crops, animals, people, vehicles | | All of it |
-
-## Not in the data
-
-- **Schools:** ${count((t) => t.amenity === 'school')} are tagged inside the map, so none is marked. The college is mapped.
-- **Mosques:** ${count((t) => t.amenity === 'place_of_worship')} places of worship are mapped, and both stand on their own footprints. Other mosques in the game are scenery and are not marked on the map.
-- **Laksam Bazaar** has no outline or point, so its marker is approximate and is drawn as a dashed square.
+| Trees, crops, animals, people, vehicles, fuel stations, poles | Nothing | All of it |
+| Ground | Nothing | Flat with raised roads and dug water: the area is a flood plain, and no height data was used |
 `;
 fs.writeFileSync(new URL('docs/MAP_VERIFICATION.md', root), md);
-console.log(md.split('\n').filter((l) => l.startsWith('|') || l.startsWith('**') || l.startsWith('- **')).join('\n'));
+console.log(md.split('\n').filter((l) => l.startsWith('|') || l.startsWith('**')).join('\n'));
 if (bad.length) { console.error(`\nPROBLEMS\n${bad.join('\n')}`); process.exit(1); }
 console.log('\nOK');

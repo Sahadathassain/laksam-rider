@@ -4,11 +4,10 @@ import { newSample } from '../core/Path.ts';
 import { ActorBatch, actorMaterial } from '../vehicles/parts.ts';
 import { CLOTH, personGeometry, WALKERS } from '../vehicles/people.ts';
 import { zoneAt } from '../world/mapData.ts';
-import type { Edge, Node } from '../world/Layout.ts';
+import type { Edge } from '../world/Layout.ts';
+import type { Walk } from '../world/Stream.ts';
 import type { World } from '../world/World.ts';
 
-/** x0/x1: where a zebra crossing sits just beyond the start or end of this footpath, if one does. */
-interface Walk { e: Edge; s0: number; s1: number; side: number; x0?: number; x1?: number; twin?: Walk }
 interface Ped { w: Walk; s: number; dir: number; v: number; off: number; shy: number; kind: number; color: THREE.Color; roll: number; x: number; y: number; z: number; h: number; pause: number; cross: { s: number; k: number; from: number; to: Walk } | null }
 /** Which clothes turn up how often. */
 const MIX = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6];
@@ -36,7 +35,7 @@ export class Pedestrians {
   private batches: ActorBatch[];
   private lite: ActorBatch[];
   private spots: { w: Walk; s: number; x: number; z: number; k: number }[] = [];
-  private around = { x: 1e9, z: 1e9, list: [] as Pedestrians['spots'] };
+  private around = { x: 1e9, z: 1e9, list: [] as Pedestrians['spots'], room: 0 };
 
   constructor(world: World) {
     this.world = world;
@@ -52,42 +51,20 @@ export class Pedestrians {
       this.lite.push(far);
       return b;
     });
-    const L = world.layout;
-    const zebra = (n: Node, e: Edge) => n.signal || (e.type === 'town' && n.arms.length > 2 && n.arms.every((k) => k.e.type === 'town' || k.e.type === 'highway'));
-    for (const e of L.edges) {
-      if (e.type === 'lane') continue;
-      for (const side of [1, -1]) {
-        let start = -1;
-        const end = e.path.length - e.b.R - 4;
-        for (let s = e.a.R + 4; s <= end + 3; s += 3) {
-          e.path.at(s, o);
-          const off = (e.hw + 1.45) * side;
-          const x = o.x + o.tz * off;
-          const z = o.z - o.tx * off;
-          const good = s <= end && !!zoneAt(o.x, o.z) && !L.onBridge(e, s, 5) && !e.crossings.some((c) => Math.abs(c.s - s) < c.clear + 5) && !world.colliders.near(x, z).some((b) => b.r > 0.6 && Math.abs((x - b.x) * b.c - (z - b.z) * b.s) < b.hx + 0.35 && Math.abs((x - b.x) * b.s + (z - b.z) * b.c) < b.hz + 0.35);
-          if (good && start < 0) start = s;
-          if (!good && start >= 0) {
-            if (s - start > 18) {
-              const w: Walk = { e, s0: start, s1: s - 3, side };
-              if (w.s0 < e.a.R + 8 && zebra(e.a, e)) w.x0 = e.a.R + 1.9;
-              if (w.s1 > end - 5 && zebra(e.b, e)) w.x1 = e.path.length - e.b.R - 1.9;
-              this.walks.push(w);
-            }
-            start = -1;
-          }
-        }
-      }
-    }
-    for (const w of this.walks) if (w.x0 !== undefined || w.x1 !== undefined) w.twin = this.walks.find((k) => k.e === w.e && k.side !== w.side && ((w.x0 !== undefined && k.x0 !== undefined) || (w.x1 !== undefined && k.x1 !== undefined)));
-    for (const w of this.walks) {
-      if (w.twin?.x0 === undefined) w.x0 = undefined;
-      if (w.twin?.x1 === undefined) w.x1 = undefined;
+  }
+
+  /** The footpaths of the squares around the rider. */
+  setWalks(walks: Walk[]) {
+    this.walks = walks;
+    this.spots = [];
+    this.around.x = 1e9;
+    for (const w of walks) {
       // Shopping streets are crowded; village roads have the odd walker.
       for (let s = w.s0; s < w.s1; s += 6) {
         w.e.path.at(s, o);
         const z = zoneAt(o.x, o.z);
         const core = z?.kind === 'town' && Math.hypot(z.x - o.x, z.z - o.z) < z.r * 0.75;
-        this.spots.push({ w, s, x: o.x, z: o.z, k: core ? (w.e.type === 'rural' ? 0.6 : 1) : z?.kind === 'town' ? 0.55 : 0.3 });
+        this.spots.push({ w, s, x: o.x, z: o.z, k: core ? (w.e.type === 'rural' ? 0.6 : 1) : z?.kind === 'town' ? 0.55 : z?.kind === 'bazaar' ? 0.5 : 0.16 });
       }
     }
   }
@@ -112,11 +89,12 @@ export class Pedestrians {
       const here = this.world.layout.road(px, pz, 30)?.ref;
       const seen = (e: Edge) => here && (e === here || e.a === here.a || e.a === here.b || e.b === here.a || e.b === here.b);
       a.list = [];
-      for (const k of this.spots) if (Math.hypot(k.x - px, k.z - pz) < 160) for (let n = k.w.e === here ? 5 : seen(k.w.e) ? 2 : 1; n > 0; n--) a.list.push(k);
+      a.room = 0;
+      for (const k of this.spots) if (Math.hypot(k.x - px, k.z - pz) < 160 && (a.room += k.k * 0.5)) for (let n = k.w.e === here ? 5 : seen(k.w.e) ? 2 : 1; n > 0; n--) a.list.push(k);
     }
     if (!a.list.length) return;
     // A quiet road stays quiet: the number of people follows how much footpath there is.
-    if (this.peds.length > a.list.length * 0.5) return;
+    if (this.peds.length >= a.room) return;
     for (let i = 0; i < 20; i++) {
       const c = rng.pick(a.list);
       if (!rng.chance(c.k)) continue;

@@ -1,7 +1,8 @@
 import type { Batcher } from '../core/Batcher.ts';
 import { makeBox, type ColliderGrid } from '../core/Collision.ts';
 import { newSample } from '../core/Path.ts';
-import type { Edge, Layout, Node } from './Layout.ts';
+import { isRiver, type Edge, type Layout, type Node } from './Layout.ts';
+import type { Region } from './region.ts';
 
 type V3 = [number, number, number];
 const A = newSample();
@@ -15,7 +16,7 @@ function Q(b: Batcher, mat: string, p: V3, q: V3, r: V3, s: V3, color = 0xffffff
   b.quad(mat, q, p, s, r, color, [uv[2], uv[1], uv[0], uv[3]], n);
 }
 
-function ribbon(b: Batcher, L: Layout, e: Edge) {
+function ribbon(b: Batcher, L: Layout, e: Edge, reg: Region) {
   const s0 = e.a.R;
   const s1 = e.path.length - e.b.R;
   const n = Math.max(2, Math.ceil((s1 - s0) / 4));
@@ -25,7 +26,8 @@ function ribbon(b: Batcher, L: Layout, e: Edge) {
     const u1 = s0 + ((s1 - s0) * (i + 1)) / n;
     e.path.at(u0, A);
     e.path.at(u1, B);
-    Q(b, `road_${e.type === 'lane' ? 'rural' : e.type}`, side(A, -hw), side(A, hw), side(B, hw), side(B, -hw), 0xffffff, [1, u0 / 12, 0, u1 / 12]);
+    if (!reg.has((A.x + B.x) / 2, (A.z + B.z) / 2)) continue;
+    Q(b, `road_${ROAD[e.type]}`, side(A, -hw), side(A, hw), side(B, hw), side(B, -hw), 0xffffff, [1, u0 / 12, 0, u1 / 12]);
     if (e.bridges.some((k) => Math.abs((u0 + u1) / 2 - k.s) < k.half)) continue;
     if (L.walkway(e, u0) && L.walkway(e, u1)) {
       // Kerb painted in alternating blocks, paved footpath, and a covered drain behind it.
@@ -46,6 +48,7 @@ function ribbon(b: Batcher, L: Layout, e: Edge) {
   }
 }
 
+const ROAD = { highway: 'highway', town: 'town', rural: 'rural', lane: 'rural' };
 function junction(b: Batcher, n: Node) {
   const ring: V3[] = [];
   const arms = n.arms.map(({ e }) => {
@@ -89,10 +92,10 @@ function junction(b: Batcher, n: Node) {
   }
 }
 
-function bridges(b: Batcher, L: Layout, col: ColliderGrid) {
-  for (const br of L.bridges) {
+function bridges(b: Batcher, col: ColliderGrid, reg: Region) {
+  for (const br of reg.bridges) {
     const e = br.edge;
-    const big = br.water.id === 'dakatia';
+    const big = isRiver(br.water);
     const s0 = br.s - br.half;
     const n = Math.ceil((br.half * 2) / 3);
     const step = (br.half * 2) / n;
@@ -141,17 +144,17 @@ function bridges(b: Batcher, L: Layout, col: ColliderGrid) {
   }
 }
 
-export function buildRoads(b: Batcher, L: Layout, col: ColliderGrid) {
+export function buildRoads(b: Batcher, L: Layout, col: ColliderGrid, reg: Region) {
   b.at(0, 0, 0);
-  L.edges.forEach((e) => ribbon(b, L, e));
-  Object.values(L.nodes).forEach((n) => junction(b, n));
-  bridges(b, L, col);
+  reg.edges.forEach((e) => ribbon(b, L, e, reg));
+  reg.nodes.forEach((n) => junction(b, n));
+  bridges(b, col, reg);
   b.at(0, 0, 0);
 }
 
-export function buildRails(b: Batcher, L: Layout, col: ColliderGrid) {
+export function buildRails(b: Batcher, L: Layout, col: ColliderGrid, reg: Region) {
   b.at(0, 0, 0);
-  for (const r of L.rails) {
+  for (const r of reg.rails) {
     const spans = L.railBridges.filter((k) => k.rail === r);
     const p = r.path;
     const n = Math.floor(p.length / 4);
@@ -160,6 +163,7 @@ export function buildRails(b: Batcher, L: Layout, col: ColliderGrid) {
       const u1 = (p.length * (i + 1)) / n;
       p.at(u0, A);
       p.at(u1, B);
+      if (!reg.has((A.x + B.x) / 2, (A.z + B.z) / 2)) continue;
       const mid = (u0 + u1) / 2;
       const hit = L.roadIndex.nearest((A.x + B.x) / 2, (A.z + B.z) / 2, 8);
       const nearRoad = !!hit && hit.d < hit.ref.hw + 1;
@@ -178,6 +182,7 @@ export function buildRails(b: Batcher, L: Layout, col: ColliderGrid) {
       }
     }
     for (const k of spans) {
+      if (!reg.has(k.x, k.z)) continue;
       const m = Math.ceil((k.half * 2) / 5);
       for (let i = 0; i < m; i++) {
         p.at(k.s - k.half + (k.half * 2 * i) / m, A);
@@ -207,7 +212,7 @@ export function buildRails(b: Batcher, L: Layout, col: ColliderGrid) {
     }
   }
   // Level-crossing furniture. Barrier arms and lamps are animated by LevelCrossings.
-  for (const c of L.crossings) {
+  for (const c of reg.crossings) {
     if (!c.gated) continue;
     const e = c.edge;
     for (const d of [1, -1]) {
@@ -225,8 +230,11 @@ export function buildRails(b: Batcher, L: Layout, col: ColliderGrid) {
       b.box('plain', 0, 2.3, -0.1, 0.95, 0.4, 0.1, 0x1c1c1c);
       col.add(makeBox(px, pz, 0.6, 0.5, Math.atan2(tx, tz), -1, 3, 'pole'));
     }
-    const gx = c.x + c.tz * (e.hw + 4.6) + c.tx * (c.clear + 2.5);
-    const gz = c.z - c.tx * (e.hw + 4.6) + c.tz * (c.clear + 2.5);
+    // The gatekeeper's hut takes the first of the four corners that is clear of every other road.
+    const spots = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([u, v]) => [c.x + c.tz * (e.hw + 4.6) * u + c.tx * (c.clear + 2.5) * v, c.z - c.tx * (e.hw + 4.6) * u + c.tz * (c.clear + 2.5) * v]);
+    const spot = spots.find(([x, z]) => { const r = L.road(x, z, 12); return !r || r.d > r.ref.hw + 2.2; });
+    if (!spot) continue;
+    const [gx, gz] = spot;
     b.at(gx, -0.2, gz, Math.atan2(c.tx, c.tz));
     b.box('brick', 0, 0, 0, 2.6, 2.5, 2.6, 0xffffff, 0.8);
     b.box('plaster', 0, 2.5, 0, 3.2, 0.16, 3.2, 0xd6d2c6, 0.25, false);

@@ -37,14 +37,39 @@ export class Batcher {
     return this;
   }
 
+  /**
+   * Which version of the chunk the next shapes belong to: 'A' always drawn, 'N' only when near, 'F' only from afar,
+   * 'B' near and, in plain colours, from afar too.
+   */
+  lvl: 'A' | 'N' | 'F' | 'B' = 'A';
+  /** Leave out everything that is only seen close up. */
+  farOnly = false;
+  private two: Bucket | null = null;
+  private tint: THREE.Color | null = null;
   private bucket(mat: string, x: number, z: number) {
-    const k = `${mat}|${Math.floor(x / this.chunk)}|${Math.floor(z / this.chunk)}`;
+    const cell = `${Math.floor(x / this.chunk)}|${Math.floor(z / this.chunk)}`;
+    this.two = null;
+    if (this.lvl === 'B') {
+      const f = FAR[mat] ?? ['plain', 0xffffff];
+      this.two = this.open(`${f[0]}|${cell}|F`);
+      this.tint = toColor(f[1]);
+      if (this.farOnly) return VOID;
+    }
+    if (this.farOnly && this.lvl === 'N') return VOID;
+    return this.open(`${mat}|${cell}|${this.lvl === 'B' ? 'N' : this.lvl}`);
+  }
+  private open(k: string) {
     let b = this.buckets.get(k);
     if (!b) this.buckets.set(k, (b = { f: new Float32Array(512 * F), nor: new Int8Array(512 * 4), n: 0 }));
     return b;
   }
 
   private push(b: Bucket, p: V3, n: V3, u: number, v: number, col: THREE.Color) {
+    if (b !== VOID) this.put(b, p, n, u, v, col.r, col.g, col.b);
+    if (this.two) this.put(this.two, p, n, u, v, col.r * this.tint!.r, col.g * this.tint!.g, col.b * this.tint!.b);
+  }
+
+  private put(b: Bucket, p: V3, n: V3, u: number, v: number, cr: number, cg: number, cb: number) {
     const { c, s } = this;
     if (b.n * F === b.f.length) {
       const f = new Float32Array(b.f.length * 2);
@@ -61,9 +86,9 @@ export class Batcher {
     f[i++] = this.oz - p[0] * s + p[2] * c;
     f[i++] = u;
     f[i++] = v;
-    f[i++] = col.r;
-    f[i++] = col.g;
-    f[i] = col.b;
+    f[i++] = cr;
+    f[i++] = cg;
+    f[i] = cb;
     i = b.n * 4;
     b.nor[i] = (n[0] * c + n[2] * s) * 127;
     b.nor[i + 1] = n[1] * 127;
@@ -148,25 +173,51 @@ export class Batcher {
     this.geo(mat, new THREE.CylinderGeometry(r, r, len, seg, 1, true), m, color);
   }
 
-  build(parent: THREE.Object3D, mats: Record<string, THREE.Material>, noShadow: Set<string>) {
+  /** Everything collected so far as plain arrays, ready to be sent between threads. */
+  take(): Batch[] {
+    const out: Batch[] = [];
     for (const [k, b] of this.buckets) {
-      const mat = k.split('|')[0];
+      if (!b.n) continue;
+      const [mat, , , lvl] = k.split('|');
+      const p = b.f;
+      let [x0, y0, z0, x1, y1, z1] = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+      for (let i = 0; i < b.n * F; i += F) {
+        x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]);
+        y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]);
+        z0 = Math.min(z0, p[i + 2]); z1 = Math.max(z1, p[i + 2]);
+      }
+      out.push({ mat, lvl: lvl as Batch['lvl'], f: b.f.slice(0, b.n * F), nor: b.nor.slice(0, b.n * 4), s: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2] });
+    }
+    this.buckets.clear();
+    return out;
+  }
+}
+
+/** Geometry of one material in one chunk. `s` is its bounding sphere. */
+export interface Batch { mat: string; lvl: 'A' | 'N' | 'F'; f: Float32Array<ArrayBuffer>; nor: Int8Array<ArrayBuffer>; s: number[] }
+const VOID: Bucket = { f: new Float32Array(0), nor: new Int8Array(0), n: 0 };
+/** From afar the wall and roof textures blur into their average colour, so one plain material serves for all of them. */
+const FAR: Record<string, [string, number]> = {
+  plaster: ['plain', 0xeeeae2], brick: ['plain', 0xb0705a], tin: ['plain', 0xd2d6d6], dirt: ['plain', 0xb49a78], paving: ['plain', 0xc8c0b0],
+  atlas: ['atlas', 0xffffff], lit: ['lit', 0xffffff], windowLit: ['lit', 0xffffff], names: ['names', 0xffffff],
+};
+
+export function toMesh(b: Batch, mats: Record<string, THREE.Material>, noShadow: Set<string>) {
+      const { mat } = b;
       if (!mats[mat]) throw new Error(`Unknown material ${mat}`);
       const g = new THREE.BufferGeometry();
-      const f = new THREE.InterleavedBuffer(b.f.slice(0, b.n * F), F);
+      const f = new THREE.InterleavedBuffer(b.f, F);
       g.setAttribute('position', new THREE.InterleavedBufferAttribute(f, 3, 0));
       g.setAttribute('uv', new THREE.InterleavedBufferAttribute(f, 2, 3));
       g.setAttribute('color', new THREE.InterleavedBufferAttribute(f, 3, 5));
-      g.setAttribute('normal', new THREE.BufferAttribute(b.nor.slice(0, b.n * 4), 4, true));
+      g.setAttribute('normal', new THREE.BufferAttribute(b.nor, 4, true));
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(b.s[0], b.s[1], b.s[2]), b.s[3]);
       const m = new THREE.Mesh(g, mats[mat]);
       m.name = mat;
-      m.castShadow = !noShadow.has(mat);
-      m.receiveShadow = true;
+      m.castShadow = b.lvl !== 'F' && !noShadow.has(mat);
+      m.receiveShadow = b.lvl !== 'F';
       m.matrixAutoUpdate = false;
-      parent.add(m);
-    }
-    this.buckets.clear();
-  }
+      return m;
 }
 
 function faceNormal(a: V3, b: V3, c: V3): V3 {

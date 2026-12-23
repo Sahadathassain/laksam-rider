@@ -8,7 +8,7 @@ import type { PlayerBike } from '../vehicles/PlayerBike.ts';
 
 export interface ModeInfo { id: ModeId; name: string; bn: string; text: string; goal: string }
 export const MODES: ModeInfo[] = [
-  { id: 'free', name: 'Free Ride', bn: 'মুক্ত ভ্রমণ', text: 'No clock and no rules. Find twelve real places around Laksam.', goal: '12 places to find' },
+  { id: 'free', name: 'Free Ride', bn: 'মুক্ত ভ্রমণ', text: 'No clock and no rules. Ride all of Laksam Upazila and find its towns, villages and landmarks.', goal: 'Every union to explore' },
   { id: 'checkpoint', name: 'Checkpoint Challenge', bn: 'চেকপয়েন্ট', text: 'From the bypass to the Nawab house at Paschimgaon and back.', goal: 'Gold under 3:20' },
   { id: 'traffic', name: 'Traffic Challenge', bn: 'ট্রাফিক', text: 'Rush hour around Jagannath Dighi. Hits and red lights cost safety points.', goal: 'Gold at 90 safety' },
   { id: 'trial', name: 'Time Trial', bn: 'টাইম ট্রায়াল', text: 'Flat out from the southern highway to the northern edge of town.', goal: 'Finish in 4:00' },

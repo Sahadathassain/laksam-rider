@@ -3,8 +3,7 @@ import type { Game } from '../game/Game.ts';
 import { clock } from '../game/modes/Missions.ts';
 import { hud, store, useStore } from '../game/store.ts';
 import { Arrow } from './kit.tsx';
-import { HX, HZ } from '../game/world/mapData.ts';
-import { baseMap, drawRider, drawRoute, KIND } from './mapDraw.ts';
+import { drawMap, drawRider, drawRoute, KIND } from './mapDraw.ts';
 
 const A0 = -220;
 const SWEEP = 260;
@@ -28,11 +27,10 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
     const $ = (n: string) => el.querySelector<HTMLElement>(`[data-h=${n}]`);
     const needle = el.querySelector<SVGElement>('[data-h=needle]')!;
     const rpm = el.querySelector<SVGPathElement>('[data-h=rpm]')!;
-    const E = { kmh: $('kmh')!, gear: $('gear')!, time: $('time'), cp: $('cp'), safety: $('safety'), zone: $('zone')!, limit: $('limit')!, guide: $('guide')!, arrow: $('arrow')!, dist: $('dist')! };
+    const E = { kmh: $('kmh')!, gear: $('gear')!, time: $('time'), cp: $('cp'), safety: $('safety'), zone: $('zone')!, union: $('union')!, limit: $('limit')!, guide: $('guide')!, arrow: $('arrow')!, dist: $('dist')! };
     const txt = (n: HTMLElement | null, t: string) => {
       if (n && n.textContent !== t) n.textContent = t;
     };
-    const base = baseMap(game.world);
     const c = map.current!;
     const x = c.getContext('2d')!;
     const px = Math.round(c.clientWidth * Math.min(2, devicePixelRatio)) || 200;
@@ -48,6 +46,7 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
       txt(E.kmh, String(Math.round(hud.kmh)));
       txt(E.gear, String(hud.gear));
       txt(E.zone, hud.zone);
+      txt(E.union, hud.union);
       txt(E.limit, hud.speedLimit ? String(hud.speedLimit) : '');
       E.limit.style.visibility = hud.speedLimit ? 'visible' : 'hidden';
       txt(E.time, clock(hud.limit ? Math.max(0, hud.limit - hud.time) : hud.time));
@@ -70,9 +69,10 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
       x.scale(k, k);
       x.rotate(hud.heading - Math.PI);
       x.translate(-hud.x, -hud.z);
-      x.drawImage(base, -HX, -HZ, HX * 2, HZ * 2);
+      drawMap(x, game.world, { x0: hud.x - 230, x1: hud.x + 230, z0: hud.z - 230, z1: hud.z + 230 }, 1, () => undefined);
       drawRoute(x, hud.route, 8);
       for (const p of game.world.places) {
+        if (Math.abs(p.x - hud.x) > 260 || Math.abs(p.z - hud.z) > 260) continue;
         x.beginPath();
         x.arc(p.x, p.z, 9, 0, 7);
         x.fillStyle = KIND[p.kind][0];
@@ -145,6 +145,7 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
         <div className={`absolute left-0 ${touch ? 'top-0 w-28 sm:w-32' : 'bottom-0 w-44 lg:w-52'}`}>
           <canvas ref={map} className="aspect-square w-full rounded-lg shadow-[0_0_0_3px_#0b5a37,0_0_0_5px_#fff,0_8px_24px_rgb(0_0_0/0.4)]" aria-hidden="true" />
           <p data-h="zone" className={`mt-3 text-lg leading-tight font-semibold drop-shadow-[0_1px_3px_rgb(0_0_0/0.9)] ${touch ? 'hidden' : ''}`} />
+          <p data-h="union" className={`text-base leading-tight font-medium text-white/90 drop-shadow-[0_1px_3px_rgb(0_0_0/0.9)] ${touch ? 'mt-3' : ''}`} />
         </div>
 
         <div className={`absolute top-0 left-1/2 -translate-x-1/2 ${touch ? 'portrait:top-46' : ''}`}>

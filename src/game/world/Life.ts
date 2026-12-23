@@ -5,8 +5,9 @@ import { newSample } from '../core/Path.ts';
 import { ActorBatch, actorMaterial, PartKit, profile, T as G } from '../vehicles/parts.ts';
 import { addPassenger } from '../vehicles/people.ts';
 import type { Layout } from './Layout.ts';
-import { HX, HZ, WATER_LEVEL, zoneAt } from './mapData.ts';
-import { pondDist, type Pond, type Terrain } from './Terrain.ts';
+import { WATER_LEVEL, zoneAt } from './mapData.ts';
+import type { Region } from './region.ts';
+import { pondDist, type TerrainModel } from './Terrain.ts';
 
 const W = 0xffffff;
 const tint = { tint: true, matte: true };
@@ -77,7 +78,7 @@ function nouka() {
 }
 
 interface Spot { x: number; y: number; z: number; rot: number; c: THREE.Color; r?: number; p: number }
-interface Herd { near: ActorBatch; far: ActorBatch; spots: Spot[]; reach: number; lod: number; motion: 'graze' | 'float' | 'swim' | 'still' }
+interface Herd { name: keyof Herds; near: ActorBatch; far: ActorBatch; spots: Spot[]; reach: number; lod: number; motion: 'graze' | 'float' | 'swim' | 'still' }
 const COATS = [0x9a6a48, 0x6e4a33, 0xe4dccd, 0x2f2722, 0xb99877, 0xeee9de].map((c) => new THREE.Color(c));
 const o = newSample();
 const m = new THREE.Matrix4();
@@ -88,89 +89,95 @@ const UP = new THREE.Vector3(0, 1, 0);
 const FLOCKS = 4;
 const BIRDS = 13;
 
+/** Seven numbers each: x, y, z, heading, coat, wander radius, phase. */
+export interface Herds { cow: number[]; goat: number[]; egret: number[]; duck: number[]; boat: number[] }
+/** Puts animals and boats into one square of the map. */
+export function populateLife(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region, seed: number): Herds {
+  const rng = makeRng(seed);
+  const spot = (x: number, y: number, z: number, c = 0, r = 0) => [x, y, z, rng.range(0, 6.283), c, r, rng.range(0, 50)];
+
+  const cows: number[] = [];
+  const goats: number[] = [];
+  const egrets: number[] = [];
+  for (const e of reg.edges) {
+    for (let s = e.a.R + 14; s < e.path.length - e.b.R - 14; s += rng.range(16, 44)) {
+      e.path.at(s, o);
+      if (!reg.has(o.x, o.z) || L.onBridge(e, s, 12)) continue;
+      const zone = zoneAt(o.x, o.z);
+      const sd = rng.chance(0.5) ? 1 : -1;
+      const at = (off: number, along = 0) => [o.x + o.tz * off * sd + o.tx * along, o.z - o.tx * off * sd + o.tz * along];
+      if (zone?.kind !== 'town' && rng.chance(0.42)) {
+        const goat = rng.chance(zone ? 0.6 : 0.3);
+        for (let i = 0, n = rng.int(1, 3); i < n; i++) {
+          const [x, z] = at(e.hw + rng.range(4.5, 10), i * rng.range(2.4, 4));
+          const y = T.height(x, z);
+          const r = L.road(x, z, 14);
+          if (!reg.has(x, z, 1) || y < -1.3 || (r && r.d < r.ref.hw + 3) || L.railIndex.nearest(x, z, 6)) continue;
+          const box = makeBox(x, z, goat ? 0.7 : 1.4, goat ? 0.7 : 1.4, 0, y - 1, y + (goat ? 0.9 : 1.5), 'animal');
+          if (!col.free(box, 0.6)) continue;
+          col.add(box);
+          (goat ? goats : cows).push(...spot(x, y - 0.02, z, rng.int(0, COATS.length - 1)));
+        }
+      }
+      if (!zone) {
+        for (let i = 0, n = rng.int(0, 3); i < n; i++) {
+          const [x, z] = at(e.hw + rng.range(14, 60), rng.range(-9, 9));
+          if (T.field(x, z) > 0.8) egrets.push(...spot(x, T.height(x, z), z));
+        }
+      }
+    }
+  }
+  const ducks: number[] = [];
+  for (const d of T.ponds) {
+    if (!reg.has(d.x, d.z) || d.r < 9 || !rng.chance(0.75)) continue;
+    for (let t = 0; t < 14; t++) {
+      const a = rng.range(0, 6.283);
+      const k = rng.range(0, 0.7) * d.r;
+      const x = d.x + Math.sin(a) * k;
+      const z = d.z + Math.cos(a) * k;
+      if (pondDist(d, x, z) > -6) continue;
+      for (let i = 0, n = rng.int(3, 6); i < n; i++) ducks.push(...spot(x + rng.range(-1.6, 1.6), WATER_LEVEL, z + rng.range(-1.6, 1.6), rng.pick([0, 2, 5, 5]), rng.range(0.8, 2.6)));
+      break;
+    }
+  }
+  const boats: number[] = [];
+  for (const w of reg.waters) {
+    if (w.hw < 7) continue;
+    for (let s = 40; s < w.path.length - 40; s += rng.range(70, 150)) {
+      w.path.at(s, o);
+      if (!reg.has(o.x, o.z)) continue;
+      if (L.bridges.some((k) => Math.hypot(k.x - o.x, k.z - o.z) < 26) || L.railIndex.nearest(o.x, o.z, 16)) continue;
+      const moored = rng.chance(0.55);
+      const off = (moored ? Math.max(0, w.hw - 3.2) : rng.range(-0.3, 0.3) * w.hw) * (rng.chance(0.5) ? 1 : -1);
+      const b = spot(o.x + o.tz * off, WATER_LEVEL + 0.12, o.z - o.tx * off, 0, moored ? 0 : 5);
+      b[3] = o.heading + (rng.chance(0.5) ? Math.PI : 0) + rng.range(-0.12, 0.12);
+      boats.push(...b);
+    }
+  }
+  return { cow: cows, goat: goats, egret: egrets, duck: ducks, boat: boats };
+}
+
 /** Animals, boats and birds. All of it is decoration spread by our own rules, not surveyed data. */
 export class Life {
   private herds: Herd[] = [];
   private birds: THREE.InstancedMesh;
   private birdTime = { value: 0 };
 
-  constructor(scene: THREE.Scene, L: Layout, T: Terrain, col: ColliderGrid, ponds: Pond[]) {
-    const rng = makeRng(6061);
+  constructor(scene: THREE.Scene) {
     const mat = actorMaterial(1);
-    const herd = (name: string, g: THREE.BufferGeometry, spots: Spot[], reach: number, lod: number, motion: Herd['motion']) => {
-      if (!spots.length) return;
+    const herd = (name: keyof Herds, g: THREE.BufferGeometry, reach: number, lod: number, motion: Herd['motion']) => {
       const near = new ActorBatch(g, 24, mat);
       const far = new ActorBatch(g.userData.lite as THREE.BufferGeometry, 48, mat, false);
       near.mesh.name = `life_${name}`;
       far.mesh.name = `life_${name}_far`;
       scene.add(near.mesh, far.mesh);
-      this.herds.push({ near, far, spots, reach, lod, motion });
+      this.herds.push({ name, near, far, spots: [], reach, lod, motion });
     };
-    const spot = (x: number, y: number, z: number, c = COATS[0], r?: number): Spot => ({ x, y, z, rot: rng.range(0, 6.283), c, r, p: rng.range(0, 50) });
-
-    const cows: Spot[] = [];
-    const goats: Spot[] = [];
-    const egrets: Spot[] = [];
-    for (const e of L.edges) {
-      for (let s = e.a.R + 14; s < e.path.length - e.b.R - 14; s += rng.range(16, 44)) {
-        e.path.at(s, o);
-        if (Math.abs(o.x) > HX || Math.abs(o.z) > HZ || L.onBridge(e, s, 12)) continue;
-        const zone = zoneAt(o.x, o.z);
-        const sd = rng.chance(0.5) ? 1 : -1;
-        const at = (off: number, along = 0) => [o.x + o.tz * off * sd + o.tx * along, o.z - o.tx * off * sd + o.tz * along];
-        if (zone?.kind !== 'town' && rng.chance(0.42)) {
-          const goat = rng.chance(zone ? 0.6 : 0.3);
-          for (let i = 0, n = rng.int(1, 3); i < n; i++) {
-            const [x, z] = at(e.hw + rng.range(4.5, 10), i * rng.range(2.4, 4));
-            const y = T.height(x, z);
-            const r = L.road(x, z, 14);
-            if (y < -1.3 || (r && r.d < r.ref.hw + 3) || L.railIndex.nearest(x, z, 6)) continue;
-            const box = makeBox(x, z, goat ? 0.7 : 1.4, goat ? 0.7 : 1.4, 0, y - 1, y + (goat ? 0.9 : 1.5), 'animal');
-            if (!col.free(box, 0.6)) continue;
-            col.add(box);
-            (goat ? goats : cows).push(spot(x, y - 0.02, z, rng.pick(COATS)));
-          }
-        }
-        if (!zone) {
-          for (let i = 0, n = rng.int(0, 3); i < n; i++) {
-            const [x, z] = at(e.hw + rng.range(14, 60), rng.range(-9, 9));
-            if (T.field(x, z) > 0.8) egrets.push(spot(x, T.height(x, z), z));
-          }
-        }
-      }
-    }
-    const ducks: Spot[] = [];
-    for (const d of ponds) {
-      if (d.r < 9 || !rng.chance(0.75)) continue;
-      for (let t = 0; t < 14; t++) {
-        const a = rng.range(0, 6.283);
-        const k = rng.range(0, 0.7) * d.r;
-        const x = d.x + Math.sin(a) * k;
-        const z = d.z + Math.cos(a) * k;
-        if (pondDist(d, x, z) > -6) continue;
-        for (let i = 0, n = rng.int(3, 6); i < n; i++) ducks.push(spot(x + rng.range(-1.6, 1.6), WATER_LEVEL, z + rng.range(-1.6, 1.6), COATS[rng.pick([0, 2, 5, 5])], rng.range(0.8, 2.6)));
-        break;
-      }
-    }
-    const boats: Spot[] = [];
-    for (const w of L.waters) {
-      if (w.hw < 7) continue;
-      for (let s = 40; s < w.path.length - 40; s += rng.range(70, 150)) {
-        w.path.at(s, o);
-        if (Math.abs(o.x) > HX || Math.abs(o.z) > HZ) continue;
-        if (L.bridges.some((k) => Math.hypot(k.x - o.x, k.z - o.z) < 26) || L.railIndex.nearest(o.x, o.z, 16)) continue;
-        const moored = rng.chance(0.55);
-        const off = (moored ? Math.max(0, w.hw - 3.2) : rng.range(-0.3, 0.3) * w.hw) * (rng.chance(0.5) ? 1 : -1);
-        const b = spot(o.x + o.tz * off, WATER_LEVEL + 0.12, o.z - o.tx * off, COATS[0], moored ? 0 : 5);
-        b.rot = o.heading + (rng.chance(0.5) ? Math.PI : 0) + rng.range(-0.12, 0.12);
-        boats.push(b);
-      }
-    }
-    herd('cow', grazer(false), cows, 190, 45, 'graze');
-    herd('goat', grazer(true), goats, 110, 30, 'graze');
-    herd('egret', egret(), egrets, 170, 30, 'still');
-    herd('duck', duck(), ducks, 85, 30, 'swim');
-    herd('boat', nouka(), boats, 260, 70, 'float');
+    herd('cow', grazer(false), 190, 45, 'graze');
+    herd('goat', grazer(true), 110, 30, 'graze');
+    herd('egret', egret(), 170, 30, 'still');
+    herd('duck', duck(), 85, 30, 'swim');
+    herd('boat', nouka(), 260, 70, 'float');
 
     // A bird is two wings that beat about its spine; every flock circles its own patch of sky.
     const g = new THREE.BufferGeometry();
@@ -186,6 +193,14 @@ export class Life {
     this.birds.frustumCulled = false;
     this.birds.name = 'life_birds';
     scene.add(this.birds);
+  }
+
+  /** The animals of the squares around the rider. */
+  setSpots(lists: Herds[]) {
+    for (const h of this.herds) {
+      h.spots = [];
+      for (const l of lists) for (let a = l[h.name], i = 0; i < a.length; i += 7) h.spots.push({ x: a[i], y: a[i + 1], z: a[i + 2], rot: a[i + 3], c: COATS[a[i + 4]], r: a[i + 5], p: a[i + 6] });
+    }
   }
 
   update(t: number, cam: THREE.Vector3, look: THREE.Vector3, night: number) {

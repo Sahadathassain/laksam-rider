@@ -46,10 +46,11 @@ export function createMaterials(t: Textures, atlas: Atlas) {
     steel: L({ emissive: 0x1a1a1a }),
     /** Signs, shutters, doors. */
     atlas: L({ map: atlas.texture }),
+    names: L({ map: atlas.names, emissiveMap: atlas.names, emissive: 0xffe0b8, emissiveIntensity: 0 }),
     /** Signs and shop fronts that are lit after dusk. */
     lit: L({ map: atlas.texture, emissiveMap: atlas.texture, emissive: 0xffd9a0, emissiveIntensity: 0 }),
     windowLit: L({ map: atlas.texture, emissive: 0xffb45e, emissiveIntensity: 0 }),
     lamp: L({ emissive: 0xffe0a8, emissiveIntensity: 0 }),
   };
 }
-export const NO_SHADOW = new Set(['road_highway', 'road_town', 'road_rural', 'asphalt', 'paint', 'dirt', 'track', 'paving', 'steel', 'atlas', 'lit', 'windowLit', 'lamp']);
+export const NO_SHADOW = new Set(['road_highway', 'road_town', 'road_rural', 'asphalt', 'paint', 'dirt', 'track', 'paving', 'steel', 'atlas', 'names', 'lit', 'windowLit', 'lamp']);

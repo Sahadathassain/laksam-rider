@@ -3,9 +3,9 @@ import { circleBox, type Box, type Hit } from '../core/Collision.ts';
 import type { Intents } from '../core/Input.ts';
 import { clamp, damp, lerp, wrapAngle } from '../core/math.ts';
 import { newSample } from '../core/Path.ts';
-import { RIDE_X, RIDE_Z, WATER_LEVEL } from '../world/mapData.ts';
+import { outsideBy, RIDE_OUT, WATER_LEVEL } from '../world/mapData.ts';
 import type { Ground, Surface, World } from '../world/World.ts';
-import { createBike, type BikeModel, type BikeSpec } from './bikes.ts';
+import { createBike, type BikeLook, type BikeModel, type BikeSpec } from './bikes.ts';
 
 const STEP = 1 / 120;
 const G = 9.81;
@@ -72,12 +72,12 @@ export class PlayerBike {
     this.group.rotation.order = 'YXZ';
   }
 
-  setBike(spec: BikeSpec) {
+  setBike(spec: BikeSpec, look?: BikeLook) {
     if (this.spec === spec) return;
     this.model?.dispose();
     this.group.clear();
     this.spec = spec;
-    this.model = createBike(spec);
+    this.model = createBike(spec, look);
     this.group.add(this.model.root);
   }
 
@@ -257,9 +257,14 @@ export class PlayerBike {
     this.cool -= dt;
     this.collide(sn, cs);
 
-    if (Math.abs(this.x) > RIDE_X || Math.abs(this.z) > RIDE_Z) {
-      this.x = clamp(this.x, -RIDE_X, RIDE_X);
-      this.z = clamp(this.z, -RIDE_Z, RIDE_Z);
+    const over = outsideBy(this.x, this.z) - RIDE_OUT;
+    if (over > 0) {
+      // Slide back along the boundary instead of stopping dead.
+      const gx = outsideBy(this.x + 1, this.z) - outsideBy(this.x - 1, this.z);
+      const gz = outsideBy(this.x, this.z + 1) - outsideBy(this.x, this.z - 1);
+      const g = Math.hypot(gx, gz) || 1;
+      this.x -= (gx / g) * over;
+      this.z -= (gz / g) * over;
       this.vF *= 0.9;
       if (this.cool <= 0) {
         this.cool = 3;

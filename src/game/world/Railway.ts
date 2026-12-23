@@ -77,6 +77,7 @@ export class Railway {
   private off = new THREE.MeshBasicMaterial({ color: 0x3a0f0b });
   private tint = new THREE.Color(0x1d6a45);
   time = 0;
+  private age = 0;
   onHorn: (x: number, z: number) => void = () => {};
 
   constructor(scene: THREE.Scene, layout: Layout) {
@@ -135,7 +136,9 @@ export class Railway {
   private parked() {
     // Rakes standing in the real yard, on tracks no running train uses.
     let left = 14;
-    for (const r of this.layout.rails) {
+    // The junction's yard first; the lines run on for kilometres beyond it.
+    const yard = [...this.layout.rails].sort((a, b) => Math.hypot(a.path.px[0] - 330, a.path.pz[0] + 1479) - Math.hypot(b.path.px[0] - 330, b.path.pz[0] + 1479));
+    for (const r of yard) {
       if (r.main || r.path.length < 150 || left <= 0) continue;
       const n = Math.min(left, this.rng.int(2, 4));
       for (let i = 0; i < n; i++) {
@@ -190,12 +193,29 @@ export class Railway {
       this.wait -= dt;
       this.boxes.forEach((b) => (b.active = false));
       if (this.wait <= 0) {
-        this.route = this.rng.int(0, this.layout.trainRoutes.length - 1);
-        this.dir = this.rng.chance(0.5) ? 1 : -1;
-        this.s = this.dir > 0 ? 0 : this.layout.trainRoutes[this.route].path.length;
+        // The lines are long, so a train sets off just out of sight of the rider, on a line that passes near.
+        const near = this.layout.trainRoutes.map((t, i) => {
+          let best = { i, d: 1e9, s: 0 };
+          for (let k = 0; k < t.path.count; k += 2) {
+            const d = Math.hypot(t.path.px[k] - px, t.path.pz[k] - pz);
+            if (d < best.d) best = { i, d, s: k * t.path.step };
+          }
+          return best;
+        }).filter((k) => k.d < 700);
+        if (!near.length) this.wait = 5;
+        else {
+          const pick = this.rng.pick(near);
+          this.route = pick.i;
+          this.dir = this.rng.chance(0.5) ? 1 : -1;
+          const end = this.layout.trainRoutes[pick.i].path.length;
+          this.s = Math.max(0, Math.min(end, pick.s - this.dir * 950));
+          this.s += this.dir * (this.dir > 0 ? (this.s > 0 ? 0 : 1) : (this.s < end ? 0 : 1));
+          this.age = 0;
+        }
       }
     } else {
       this.s += this.speed * this.dir * dt;
+      this.age += dt;
       this.roll += this.speed * dt;
       let c = this.s;
       for (let i = 0; i <= this.cars; i++) {
@@ -212,9 +232,13 @@ export class Railway {
         }
         c -= this.dir * (l + GAP);
       }
-      if (this.dir > 0 ? this.s - len > L : this.s + len < 0) this.wait = this.rng.range(30, 60);
+      if ((this.dir > 0 ? this.s - len > L : this.s + len < 0) || (this.nearest.d > 1250 && this.age > 5)) {
+        this.wait = this.rng.range(30, 60);
+        this.boxes.forEach((b) => (b.active = false));
+      }
     }
     this.parkedBoxes.forEach((b) => {
+      if (Math.abs(b.x - px) > 900 || Math.abs(b.z - pz) > 900) return;
       e.set(0, Math.atan2(b.s, b.c), 0);
       m.compose(p.set(b.x, 0.02, b.z), q.setFromEuler(e), ONE);
       this.coach.push(m, this.tint, 0, 0);
