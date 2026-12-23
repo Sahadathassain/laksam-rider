@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-**Live at https://laksam-rider.vercel.app** (Vercel project `laksam-rider`), first deployed 2026-12-24.
+**Live at https://laksam-rider.vercel.app** (Vercel project `laksam-rider`), first deployed 2026-12-24; version 2.0 went live the same day.
 
 ## What gets deployed
 

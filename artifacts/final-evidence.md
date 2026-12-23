@@ -36,6 +36,13 @@ The traffic mission varies between runs. In 28 extra runs with different traffic
 The town costs more than in version 1 (bazaar on medium: 23.9 ms then). The game lowers its resolution by itself when frames take too long.
 Menu ready in 8 to 13 s on this computer.
 
+## Public site, https://laksam-rider.vercel.app
+
+- All browser suites against the public address: 195 passed, 0 failed.
+- Real visit without debug mode, desktop and emulated iPhone: riding, braking, map, touch throttle and audio work; no console errors, no failed files; about 1.4 MB downloaded.
+- Menu ready in about 7 s on this computer.
+- Map tiles are identical to the local ones and load under the content security policy.
+
 ## Not tested
 
 A physical phone, Safari, Firefox, sound by ear or handling with a human rider.
