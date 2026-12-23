@@ -1,0 +1,10 @@
+/node_modules
+/dist
+/artifacts
+/tools
+/tests
+/docs
+/.agents
+/.claude
+/VIDEO_SKILLS_REPORT.md
+/skills-lock.json

@@ -1,0 +1,184 @@
+import * as THREE from 'three';
+
+type V3 = [number, number, number];
+/** Vertices packed as they arrive: position, uv and colour as floats, normals as signed bytes. */
+interface Bucket { f: Float32Array; nor: Int8Array; n: number }
+const F = 8;
+const colors = new Map<number, THREE.Color>();
+const toColor = (hex: number) => {
+  let c = colors.get(hex);
+  if (!c) colors.set(hex, (c = new THREE.Color(hex)));
+  return c;
+};
+
+/**
+ * Collects static geometry and merges it per material per map chunk, so the
+ * whole town renders in a few dozen culled draw calls.
+ * Coordinates are local to the current frame set with `at()`.
+ */
+export class Batcher {
+  chunk: number;
+  buckets = new Map<string, Bucket>();
+  ox = 0;
+  oy = 0;
+  oz = 0;
+  c = 1;
+  s = 0;
+  constructor(chunk = 250) {
+    this.chunk = chunk;
+  }
+
+  at(x: number, y: number, z: number, rot = 0) {
+    this.ox = x;
+    this.oy = y;
+    this.oz = z;
+    this.c = Math.cos(rot);
+    this.s = Math.sin(rot);
+    return this;
+  }
+
+  private bucket(mat: string, x: number, z: number) {
+    const k = `${mat}|${Math.floor(x / this.chunk)}|${Math.floor(z / this.chunk)}`;
+    let b = this.buckets.get(k);
+    if (!b) this.buckets.set(k, (b = { f: new Float32Array(512 * F), nor: new Int8Array(512 * 4), n: 0 }));
+    return b;
+  }
+
+  private push(b: Bucket, p: V3, n: V3, u: number, v: number, col: THREE.Color) {
+    const { c, s } = this;
+    if (b.n * F === b.f.length) {
+      const f = new Float32Array(b.f.length * 2);
+      const nor = new Int8Array(b.nor.length * 2);
+      f.set(b.f);
+      nor.set(b.nor);
+      b.f = f;
+      b.nor = nor;
+    }
+    const { f } = b;
+    let i = b.n * F;
+    f[i++] = this.ox + p[0] * c + p[2] * s;
+    f[i++] = this.oy + p[1];
+    f[i++] = this.oz - p[0] * s + p[2] * c;
+    f[i++] = u;
+    f[i++] = v;
+    f[i++] = col.r;
+    f[i++] = col.g;
+    f[i] = col.b;
+    i = b.n * 4;
+    b.nor[i] = (n[0] * c + n[2] * s) * 127;
+    b.nor[i + 1] = n[1] * 127;
+    b.nor[i + 2] = (-n[0] * s + n[2] * c) * 127;
+    b.n++;
+  }
+
+  /** Counter-clockwise quad. `uv` = [u0, v0, u1, v1] with a at (u0,v0), c at (u1,v1). */
+  quad(mat: string, a: V3, b: V3, c: V3, d: V3, color = 0xffffff, uv: number[] = [0, 0, 1, 1], normal?: V3) {
+    const k = this.bucket(mat, this.ox + a[0] * this.c + a[2] * this.s, this.oz - a[0] * this.s + a[2] * this.c);
+    const n = normal ?? faceNormal(a, b, d);
+    const col = toColor(color);
+    this.push(k, a, n, uv[0], uv[1], col);
+    this.push(k, b, n, uv[2], uv[1], col);
+    this.push(k, c, n, uv[2], uv[3], col);
+    this.push(k, a, n, uv[0], uv[1], col);
+    this.push(k, c, n, uv[2], uv[3], col);
+    this.push(k, d, n, uv[0], uv[3], col);
+  }
+
+  tri(mat: string, a: V3, b: V3, c: V3, color = 0xffffff, scale = 0.25) {
+    const k = this.bucket(mat, this.ox + a[0] * this.c + a[2] * this.s, this.oz - a[0] * this.s + a[2] * this.c);
+    const n = faceNormal(a, b, c);
+    const col = toColor(color);
+    for (const p of [a, b, c]) this.push(k, p, n, (Math.abs(n[1]) > 0.7 ? p[0] : p[0] + p[2]) * scale, (Math.abs(n[1]) > 0.7 ? p[2] : p[1]) * scale, col);
+  }
+
+  /** Box with its base at y. UVs are in metres multiplied by `scale`. */
+  box(mat: string, x: number, y: number, z: number, w: number, h: number, d: number, color = 0xffffff, scale = 0.25, noBottom = true) {
+    const x0 = x - w / 2;
+    const x1 = x + w / 2;
+    const z0 = z - d / 2;
+    const z1 = z + d / 2;
+    const y1 = y + h;
+    const W = w * scale;
+    const H = h * scale;
+    const D = d * scale;
+    const o = (x + z) * 0.37;
+    this.quad(mat, [x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1], color, [o, 0, o + W, H]);
+    this.quad(mat, [x1, y, z0], [x0, y, z0], [x0, y1, z0], [x1, y1, z0], color, [o, 0, o + W, H]);
+    this.quad(mat, [x1, y, z1], [x1, y, z0], [x1, y1, z0], [x1, y1, z1], color, [o, 0, o + D, H]);
+    this.quad(mat, [x0, y, z0], [x0, y, z1], [x0, y1, z1], [x0, y1, z0], color, [o, 0, o + D, H]);
+    this.quad(mat, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], color, [o, 0, o + W, D]);
+    if (!noBottom) this.quad(mat, [x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], color, [o, 0, o + W, D]);
+  }
+
+  /** Any indexed or plain geometry, transformed by `m` inside the current frame. */
+  geo(mat: string, g: THREE.BufferGeometry, m: THREE.Matrix4 | null, color = 0xffffff) {
+    const src = g.index ? g.toNonIndexed() : g;
+    const p = src.getAttribute('position');
+    const n = src.getAttribute('normal');
+    const uv = src.getAttribute('uv');
+    const e = m ? m.elements : null;
+    const b = this.bucket(mat, this.ox + (e ? e[12] * this.c + e[14] * this.s : 0), this.oz + (e ? -e[12] * this.s + e[14] * this.c : 0));
+    const nm = m ? new THREE.Matrix3().getNormalMatrix(m) : null;
+    const v = new THREE.Vector3();
+    const w = new THREE.Vector3();
+    const col = toColor(color);
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      w.fromBufferAttribute(n, i);
+      if (m) {
+        v.applyMatrix4(m);
+        w.applyMatrix3(nm!).normalize();
+      }
+      this.push(b, [v.x, v.y, v.z], [w.x, w.y, w.z], uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0, col);
+    }
+  }
+
+  cyl(mat: string, x: number, y: number, z: number, rTop: number, rBot: number, h: number, seg = 8, color = 0xffffff) {
+    const g = new THREE.CylinderGeometry(rTop, rBot, h, seg, 1, false);
+    this.geo(mat, g, new THREE.Matrix4().makeTranslation(x, y + h / 2, z), color);
+  }
+
+  /** Thin round bar between two points. */
+  bar(mat: string, a: V3, b: V3, r: number, color = 0xffffff, seg = 5) {
+    const A = new THREE.Vector3(...a);
+    const B = new THREE.Vector3(...b);
+    const len = A.distanceTo(B);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+    const m = new THREE.Matrix4().compose(A.add(B).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1));
+    this.geo(mat, new THREE.CylinderGeometry(r, r, len, seg, 1, true), m, color);
+  }
+
+  build(parent: THREE.Object3D, mats: Record<string, THREE.Material>, noShadow: Set<string>) {
+    for (const [k, b] of this.buckets) {
+      const mat = k.split('|')[0];
+      if (!mats[mat]) throw new Error(`Unknown material ${mat}`);
+      const g = new THREE.BufferGeometry();
+      const f = new THREE.InterleavedBuffer(b.f.slice(0, b.n * F), F);
+      g.setAttribute('position', new THREE.InterleavedBufferAttribute(f, 3, 0));
+      g.setAttribute('uv', new THREE.InterleavedBufferAttribute(f, 2, 3));
+      g.setAttribute('color', new THREE.InterleavedBufferAttribute(f, 3, 5));
+      g.setAttribute('normal', new THREE.BufferAttribute(b.nor.slice(0, b.n * 4), 4, true));
+      const m = new THREE.Mesh(g, mats[mat]);
+      m.name = mat;
+      m.castShadow = !noShadow.has(mat);
+      m.receiveShadow = true;
+      m.matrixAutoUpdate = false;
+      parent.add(m);
+    }
+    this.buckets.clear();
+  }
+}
+
+function faceNormal(a: V3, b: V3, c: V3): V3 {
+  const ux = b[0] - a[0];
+  const uy = b[1] - a[1];
+  const uz = b[2] - a[2];
+  const vx = c[0] - a[0];
+  const vy = c[1] - a[1];
+  const vz = c[2] - a[2];
+  const x = uy * vz - uz * vy;
+  const y = uz * vx - ux * vz;
+  const z = ux * vy - uy * vx;
+  const l = Math.hypot(x, y, z) || 1;
+  return [x / l, y / l, z / l];
+}

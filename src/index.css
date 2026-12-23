@@ -1,0 +1,61 @@
+@import '@fontsource-variable/anek-bangla/standard.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Anek Bangla Variable', 'Nirmala UI', 'Noto Sans Bengali', system-ui, sans-serif;
+  --color-sign: #0b5a37;
+  --color-sign-deep: #073a25;
+  --color-ink: #0a1711;
+  --color-gold: #f5b81c;
+  --color-verm: #d8402f;
+  --color-chalk: #f4f7f2;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    overflow: hidden;
+    background: var(--color-ink);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@utility narrow { font-stretch: 78%; }
+@utility wide { font-stretch: 118%; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+@utility no-touch { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* Retro-reflective highway sign: green field, white keyline. */
+@utility sign {
+  background: var(--color-sign);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px var(--color-sign), inset 0 0 0 5px rgb(255 255 255 / 0.92), 0 14px 34px rgb(0 0 0 / 0.38);
+}
+@utility plate {
+  background: rgb(7 26 18 / 0.78);
+  border-radius: 8px;
+}
+
+@layer components {
+  .sign-row { position: relative; display: flex; width: 100%; align-items: center; text-align: left; transition: background-color 140ms; }
+  .sign-row:hover, .sign-row:focus-visible { background: rgb(255 255 255 / 0.13); }
+  .sign-row + .sign-row { border-top: 2px solid rgb(255 255 255 / 0.85); }
+}
+
+input[type='range'] { appearance: none; height: 44px; width: 100%; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--color-gold) var(--v), rgb(255 255 255 / 0.25) var(--v)); }
+input[type='range']::-moz-range-track { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.25); }
+input[type='range']::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--color-gold); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 14px; height: 26px; margin-top: -10px; border-radius: 4px; background: #fff; }
+input[type='range']::-moz-range-thumb { width: 14px; height: 26px; border: 0; border-radius: 4px; background: #fff; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(1.7); } }
+.rise { animation: rise 340ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.pop { animation: pop 280ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .rise, .pop { animation: none; } }
