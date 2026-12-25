@@ -52,6 +52,18 @@ function clash(b) {
 }
 // Large and surveyed outlines get their ground first.
 list.sort((a, b) => (b.s === 'O') - (a.s === 'O') || b.w * b.d - a.w * a.d);
+/** Buildings known by photograph: the outlines they stand on, joined into one. They get their ground before all others. */
+const FRONTS = { agtower: [[485.1, 382.9], [498.2, 383.6]], pilotmarket: [[155, 315]], collegeblock: [[-781, 1479]] };
+for (const [id, at] of Object.entries(FRONTS)) {
+  const own = at.map(([x, z]) => list.reduce((u, v) => (Math.hypot(v.x - x, v.z - z) < Math.hypot(u.x - x, u.z - z) ? v : u)));
+  own.forEach((b, i) => { if (Math.hypot(b.x - at[i][0], b.z - at[i][1]) > 8) throw new Error(`no outline for ${id}`); });
+  const b = { ...own[0], front: id }; if (own[1]) { b.w += own[1].w; b.d = Math.min(b.d, own[1].d); b.x = (b.x + own[1].x) / 2; b.z = (b.z + own[1].z) / 2; }
+  if (id === 'collegeblock') { [b.w, b.d] = [b.d, b.w]; b.rot += Math.PI / 2; }
+  // All three look north, to the road or the playground.
+  if (Math.cos(b.rot) > 0) b.rot += Math.PI;
+  b.rot = Math.atan2(Math.sin(b.rot), Math.cos(b.rot));
+  list = [b, ...list.filter((k) => !own.includes(k))];
+}
 const grid = new ColliderGrid(), out = []; let pushed = 0, shrunk = 0; const moves = [];
 for (const b of list) {
   const x0 = b.x, z0 = b.z, small = () => Math.min(b.w, b.d) < 1.8; let bad = clash(b), why = 'road';
@@ -60,6 +72,7 @@ for (const b of list) {
     if (bad.lack < 7 && Math.hypot(b.x + bad.x * bad.lack - x0, b.z + bad.z * bad.lack - z0) < 7) { b.x += bad.x * (bad.lack + 0.1); b.z += bad.z * (bad.lack + 0.1); } else { b.w *= 0.85; b.d *= 0.85; }
     if (small()) break; bad = clash(b);
   }
+  if (b.front) say(b.front, 'after roads', [b.x, b.z, b.w, b.d].map((v) => v.toFixed(1)).join(), bad?.kind ?? 'clear', [...col.all].filter((k) => boxesOverlap(makeBox(b.x, b.z, b.w + 0.6, b.d + 0.6, b.rot), k)).map((k) => [k.x, k.z, k.hx ?? k.w, k.hz ?? k.d].map((v) => (+v).toFixed(1)).join()).join(' | '));
   if (bad || small()) { drop[why]++; continue; }
   let ok = false, w0 = b.w;
   for (let i = 0; i < 14 && !small(); i++) { const box = makeBox(b.x, b.z, b.w, b.d, b.rot); why = !col.free(box, 0.3) ? 'landmark' : !grid.free(box, 0.1) ? 'overlap' : ''; if (!why) { ok = true; break; } b.w *= 0.87; b.d *= 0.87; }
@@ -78,7 +91,7 @@ function face(b, tx, tz) { const want = Math.atan2(tx - b.x, tz - b.z); let best
 const rng = makeRng(515);
 for (const b of out) {
   const r = L.road(b.x, b.z, 130), zone = zoneAt(b.x, b.z, 15), town = zone?.kind === 'town', bazaar = zone?.kind === 'bazaar', A = b.w * b.d;
-  if (r) { r.path.at(r.s, o); face(b, o.x, o.z); }
+  if (r && !b.front) { r.path.at(r.s, o); face(b, o.x, o.z); }
   const front = r && r.d < r.ref.hw + 7 + b.d / 2, lo = Math.min(b.w, b.d), hi = Math.max(b.w, b.d);
   if (b.cls === 'mosque') { b.kind = K.mosque; b.v = 0; }
   else if (lo > 19) { b.kind = K.shed; b.v = 0; }
@@ -95,19 +108,23 @@ for (const s of SETTLEMENTS) { const c = near(s.x, s.z, Math.min(s.r, 230)); if 
 // --- Places whose village is known but not the plot ---------------------------------------------
 // They were asked for by name or appear in a photograph. Each stands on a mapped outline of fitting shape in its village.
 // The outline is our choice; the place keeps its "village" status on the map.
-const CHOSEN = { gobindapurhs: [-965, 2844, 'high'], gps46: [-842, 3060, 'primary'], betihatimosque: [-4132, 3624, 'mosque'], betihatimadrasa: [-4241, 3382, 'madrasa'], nfbn: [-448, 1166, 'high'], baraigongirls: [-1931, -3872, 'high'], gobindapurup: [-1314, 1707, 'office'], kaliapurdarbar: [-6036, 3558, 'mosque'] };
+const CHOSEN = { gobindapurhs: [-965, 2844, 'high'], betihatimosque: [-4132, 3624, 'mosque'], betihatimadrasa: [-4241, 3382, 'madrasa'], nfbn: [-448, 1166, 'high'], baraigongirls: [-1931, -3872, 'high'], gobindapurup: [-1314, 1707, 'office'], kaliapurdarbar: [-6036, 3558, 'mosque'] };
 
 // --- Named buildings -----------------------------------------------------------------------
 const special = new Set(['station', 'nawabbari', 'health', 'stadium', 'terminal', 'cinema', 'rajghat']), TOWN = new Set(['college', 'parishad']), sites = []; let onReal = 0, made = 0;
+for (const b of out) if (b.front) { onReal++; b.used = true; sites.push([b.front, 'front', +b.x.toFixed(1), +b.z.toFixed(1), +b.w.toFixed(1), +b.d.toFixed(1), +b.rot.toFixed(3), 0]); }
 for (const p of PLACES) {
+  if (FRONTS[p.id]) continue;
   const conf = INFO[p.id]?.conf;
-  if (!(p.union || TOWN.has(p.id)) || special.has(p.id) || !CHOSEN[p.id] && (conf === 'village' || !(p.osm || p.ov || conf === 'approximate'))) continue;
+  if (!(p.union || TOWN.has(p.id)) || special.has(p.id) || !CHOSEN[p.id] && (conf === 'village' || !(p.osm || p.ov || conf === 'approximate' || conf === 'surveyed'))) continue;
   const learn = ['primary', 'high', 'college', 'madrasa'].includes(p.kind);
   const pick = CHOSEN[p.id];
   const kind = pick ? pick[2] : p.id === 'parishad' ? 'parishad' : p.id === 'municipalityhq' ? 'municipality' : learn ? p.kind : p.kind === 'public' || p.kind === 'government' ? 'office' : p.kind === 'worship' ? (/temple/i.test(p.name) ? 'temple' : /mosque|masjid|shrine|darbar/i.test(p.name) ? 'mosque' : null) : p.kind === 'railway' ? 'station' : null;
   if (!kind || p.id === 'playground') continue;
-  const long = !['mosque', 'temple'].includes(kind), c = near(p.x, p.z, p.osm ? 60 : p.ov ? 85 : 120).filter((b) => !b.used && b.w * b.d > (long ? 85 : 60) && Math.min(b.w, b.d) > 5.4 && Math.max(b.w, b.d) < 75);
-  let b = c.sort((u, v) => Math.hypot(u.x - p.x, u.z - p.z) - u.w * u.d * 0.06 - (Math.hypot(v.x - p.x, v.z - p.z) - v.w * v.d * 0.06))[0];
+  const long = !['mosque', 'temple'].includes(kind), c = near(p.x, p.z, p.osm ? 60 : conf === 'surveyed' ? 70 : p.ov ? 85 : 120).filter((b) => !b.used && b.w * b.d > (long ? 85 : 60) && Math.min(b.w, b.d) > 5.4 && Math.max(b.w, b.d) < 75);
+  // A survey point stands at the school itself, so nearness counts for more there than size.
+  const size = conf === 'surveyed' ? 0.02 : 0.06;
+  let b = c.sort((u, v) => Math.hypot(u.x - p.x, u.z - p.z) - u.w * u.d * size - (Math.hypot(v.x - p.x, v.z - p.z) - v.w * v.d * size))[0];
   if (pick) { b = out.filter((k) => !k.used).sort((u, v) => Math.hypot(u.x - pick[0], u.z - pick[1]) - Math.hypot(v.x - pick[0], v.z - pick[1]))[0]; if (Math.hypot(b.x - pick[0], b.z - pick[1]) > 4) throw new Error(`no outline for ${p.id}`); }
   if (b) { onReal++; b.used = true; if (long && b.w < b.d) { [b.w, b.d] = [b.d, b.w]; b.rot += Math.PI / 2; } }
   else {
@@ -122,7 +139,7 @@ for (const p of PLACES) {
 let yards = 0;
 for (const s of sites) {
   const own = CHOSEN[s[0]];
-  if (!own && ['mosque', 'temple', 'station', 'office', 'municipality'].includes(s[1])) continue;
+  if (s[1] === 'front' || !own && ['mosque', 'temple', 'station', 'office', 'municipality'].includes(s[1])) continue;
   const deepest = (rot) => [32, 26, 22, 18, 15, 12, 9.5, 7.5, 6].find((y) => { const g = yardOf(s[2], s[3], s[4], s[5], rot, y), i = { x: g.x + 0.7 * Math.sin(rot), z: g.z + 0.7 * Math.cos(rot), w: g.w, d: g.d - 0.8, rot }, box = makeBox(i.x, i.z, i.w, i.d, rot); return !clash(i) && col.free(box, 0.4) && grid.free(box, 0.3); }) ?? 0;
   if (own && ['mosque', 'office'].includes(s[1])) {
     // The front goes to an open side; a mosque prefers the east, since its back wall faces Makkah.

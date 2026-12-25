@@ -165,7 +165,7 @@ What this table does **not** say:
 
 ## Places
 
-${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov && INFO[p.id]?.conf !== 'village')} approximate, ${by((p) => INFO[p.id]?.conf === 'village')} marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
+${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov && INFO[p.id]?.conf === 'surveyed')} from the government GPS survey of schools, ${by((p) => !p.osm && !p.ov && !['village', 'surveyed'].includes(INFO[p.id]?.conf))} approximate, ${by((p) => INFO[p.id]?.conf === 'village')} marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
 
 One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (\`npm test\` checks this).
 

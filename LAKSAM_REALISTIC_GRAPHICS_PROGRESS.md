@@ -16,7 +16,7 @@ No Google Maps, Street View or satellite picture was used. Street View's terms d
 | Place | What exists | What is known | Level |
 |---|---|---|---|
 | Gobindapur Union High School | Two-storey cream block, brown shutters, dark red plinth, veranda, gate, boundary wall, field, Shaheed Minar | Name, EIIN and village. The look follows a school compound photographed in the same union, which may be another school | **Unconfirmed** |
-| Gobindapur Govt. Primary School | Tin-roofed blue and yellow classroom row, gate, wall, flag | Name and village. It stands 52 m from an unnamed school symbol on the LGED map | **Unconfirmed** |
+| Gobindapur Govt. Primary School | Tin-roofed blue and yellow classroom row, gate, wall, flag | Name and village. Moved about 440 m in December 2026 to the point the government GPS survey gives. The two readings of that survey lie 402 m apart, so the position is not verified | **Unconfirmed** |
 | Betihati Jame Mosque (বেতিহাটি জামে মসজিদ) | One-room mosque, three cusped arches, dome, minaret, ablution slab; it faces east | Number 21 on the union's official list. Betihati is in Gobindapur Union. The portal spells it বেতিহাটি | **Unconfirmed** |
 | Betihati Madrasah | Green and white row with pointed arches, gate, wall, field | On no official list we could find | **Unconfirmed** |
 
@@ -34,6 +34,13 @@ The game says "(its village)" when you reach the first two, the mosque and the m
 | Jagannath temple by the dighi | 1 portal photograph | Low cream hall, arched doorway, green board, dark ribbed spire, bamboo fence | After photographs |
 | Junction station | 5 licensed, 2 portal | Built earlier; new materials and light | After photographs |
 | Bazaar, bypass and other streets | Style from licensed photographs of nearby markets | Shop-houses in four building types: plastered, galleried, tiled, unfinished. Shades, awnings, air conditioners, pipes, roof tanks, painted walls | Style only |
+
+| Nawab Faizunnesa Government College, new block | 2 photographs on the college website | Six storeys, white galleries with bowed heads, brick-red piers, red porch, stair heads. Stands on the only outline of a fitting size beside the playground; that outline is our reading. The photographs show one long side, the other is given the same galleries | After photographs, plot chosen by us |
+| Chauddagram road: AG Tower | 3 photographs in a photo-walk post, November 2026 | White scored portal with steps, bank front, red supermarket entrance, shops. Plot from the published holding number | After photographs, plot chosen by us |
+| Chauddagram road: Pilot School Market | 1 photograph in the same post | Two storeys, grey head sign, red restaurant board edged in green, optician. Plot from the published holding number | After photographs, plot chosen by us |
+| Showrooms in the bazaars | 1 photograph of an orange showroom, plot unknown | A fifth type of shop-house: glass and signs on two floors, gabled stair tower | Style only |
+
+Signs carry our own lettering and show the trade, not brand marks.
 
 ## Phase 2: unions
 

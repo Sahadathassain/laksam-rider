@@ -84,7 +84,7 @@ export class Atlas {
       });
     }
     [...SITES.map(([id]) => id), 'jamemasjid'].forEach((id, i) => {
-      const p = PLACES.find((k) => k.id === id)!;
+      const p = PLACES.find((k) => k.id === (id === 'collegeblock' ? 'college' : id))!;
       const [bg, fg] = id === 'parishad' ? ['#245238', '#ff6a5c'] : [['#0c5c3b', '#ffffff'], ['#103f86', '#ffffff'], ['#7c1f28', '#fff3d0'], ['#f3efe2', '#14507a']][i % 4];
       this.add(`plate_${id}`, 448, 80, (c) => {
         c.fillStyle = bg;
@@ -130,6 +130,14 @@ export class Atlas {
   }
 
   private draw(rng: Rng) {
+    // Signs of the photographed town fronts, in our own lettering.
+    for (const [k, bg, fg, a, b2] of [['bank', '#8aa92f', '#17201a', 'ব্যাংক, লাকসাম শাখা', 'BANK · LAKSAM BRANCH'], ['bank2', '#17191c', '#f2f2f0', 'ব্যাংক', 'LAKSAM BRANCH'], ['bank3', '#55595c', '#16347a', 'ব্যাংক', 'LAKSAM BRANCH'], ['ag', '#b4b7b6', '#4d5254', 'AG TOWER', ''], ['fashion', '#c2622a', '#f3e2cf', 'ফ্যাশন হাউস', 'FASHION & BEAUTY'], ['super', '#c0151c', '#ffffff', 'সুপার শপ', 'SUPERMARKET'], ['hotel', '#b3141c', '#ffffff', 'হোটেল এন্ড রেস্টুরেন্ট', 'RICE · TEA · BIRYANI'], ['optic', '#d9cfcc', '#b3202a', 'অপটিক্যাল', 'EYE CARE']])
+      this.add(`town_${k}`, 254, 52, (c) => {
+        c.fillStyle = bg;
+        c.fillRect(0, 0, 254, 52);
+        this.text(a, 127, b2 ? 21 : 27, b2 ? 28 : 40, 240, fg, 800);
+        if (b2) this.text(b2, 127, 42, 11, 230, fg, 700);
+      });
     SHOPS.forEach(([a, b], i) => {
       const st = SIGN_STYLES[i % SIGN_STYLES.length];
       this.add(`shop${i}`, 508, 104, (c) => {

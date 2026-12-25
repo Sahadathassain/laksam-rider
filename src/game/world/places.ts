@@ -12,6 +12,8 @@ type Row = [id: string, name: string, bn: string, x: number, z: number, r: numbe
 const rows: Record<string, Row[]> = {
   municipality: [
     ['daulatganj', 'Daulatganj Railway Station', 'দৌলতগঞ্জ রেলস্টেশন', -91, 639, 60, 'railway', 'ov:9e66f432', 'Station on the Noakhali line, south of the bazaar.'],
+    ['agtower', 'AG Tower', 'এ জি টাওয়ার', 492, 382, 55, 'landmark', '', 'Shops, banks and a supermarket on the Chauddagram road, east of the bypass.'],
+    ['pilotmarket', 'Pilot School Market', 'পাইলট স্কুল মার্কেট', 155, 315, 45, 'landmark', '', 'Bank, restaurant and shops on the Chauddagram road, beside the Pilot School.'],
     ['thana', 'Laksam Police Station', 'লাকসাম থানা', -122, 192, 50, 'government', 'ov:aaeb92f7', 'The town police station.'],
     ['fire', 'Laksam Fire Station', 'লাকসাম ফায়ার সার্ভিস', 669, 368, 60, 'government', 'ov:64bc28f2', 'Fire service and civil defence, east of the bypass.'],
     ['pilot', 'Laksam Govt. Pilot High School', 'লাকসাম সরকারি পাইলট উচ্চ বিদ্যালয়', 200, 379, 60, 'high', 'ov:8fd8b722', 'High school between the dighi and the bypass.'],
@@ -42,7 +44,7 @@ const rows: Record<string, Row[]> = {
     ['alinowab', 'Ali Nowab School and College', 'আলী নওয়াব স্কুল অ্যান্ড কলেজ', -7805, -3274, 70, 'college', 'ov:b2490e5b', 'High school and college at Mudaffarganj.'],
     ['mudabridge', 'Chandpur Highway Bridge', 'চাঁদপুর মহাসড়ক সেতু', -7906, -3062, 50, 'landmark', 'osm:way 1243452700', 'Highway bridge west of Mudaffarganj.'],
     ['bamonda', 'Bamonda Govt. Primary School', 'বামন্ডা সরকারি প্রাথমিক বিদ্যালয়', -5204, -1985, 80, 'primary', 'osm:way 1355127240', 'Village primary school.'],
-    ['aushpara', 'Aushpara Govt. Primary School', 'আউশপাড়া সরকারি প্রাথমিক বিদ্যালয়', -5960, 158, 260, 'primary', 'ov:197918d9', 'Village primary school north of the Chandpur railway.'],
+    ['aushpara', 'Aushpara Govt. Primary School', 'আউশপাড়া সরকারি প্রাথমিক বিদ্যালয়', -5766, -52, 90, 'primary', '', 'Village primary school north of the Chandpur railway.'],
     ['torabali', 'Torab Ali High School', 'তোরাব আলী হাই স্কুল', -6461, 1071, 80, 'high', 'osm:way 1306721402', 'High school close to the Chandpur railway.'],
     ['railwest', 'Chandpur Railway Bridge', 'চাঁদপুর রেল সেতু', -7694, 842, 100, 'landmark', 'osm:way 355217662', 'Railway bridge on the Chandpur line.'],
     ['chitoshi', 'Chitoshi Station', 'চিতোষী স্টেশন', -9283, 640, 90, 'railway', 'osm:node 2571319154', 'Station on the Chandpur line at the western boundary.'],
@@ -65,7 +67,7 @@ const rows: Record<string, Row[]> = {
     ['bhakadda', 'Bhakadda High School', 'ভাকড্যা উচ্চ বিদ্যালয়', -3678, -407, 80, 'high', 'osm:way 1243452669', 'High school at Bhakadda.'],
     ['bhakaddaprimary', 'Bhakadda Govt. Primary School', 'ভাকড্যা সরকারি প্রাথমিক বিদ্যালয়', -3740, -421, 45, 'primary', 'osm:way 1243452671', 'Primary school at Bhakadda.'],
     ['bhakaddamosque', 'Bainnapara Jame Masjid', 'ভাকড্যা বাইন্নাপাড়া জামে মসজিদ', -3762, -398, 45, 'worship', 'osm:way 1243452676', 'Village mosque at Bhakadda.'],
-    ['kamodda', 'Kamodda', 'কামড্ডা', -4124, -1111, 120, 'village', 'osm:way 1443205611', 'Village north-west of Bhakadda.'],
+    ['kamodda', 'Kamodda', 'কামড্ডা', -4177, -1056, 120, 'village', 'osm:way 1443205611', 'Village north-west of Bhakadda.'],
     ['choto', 'Purna-Jyoti Buddhist Temple', 'পূর্ণজ্যোতি বৌদ্ধ বিহার', -932, -1550, 90, 'worship', 'ov:a0ad9801', 'Buddhist temple at Choto Chandpur.'],
     ['anowara', 'Anowara Momin Dakhil Madrasah', 'আনোয়ারা মোমিন দাখিল মাদ্রাসা', -2961, 917, 90, 'madrasa', 'ov:10675019', 'Madrasah on the way to Keshtola.'],
     ['keshtola', 'Bara Keshtola High School', 'বড় কেশতলা বহুমুখী উচ্চ বিদ্যালয়', -3110, 1640, 90, 'high', 'ov:99be38c7', 'High school at Bara Keshtola.'],

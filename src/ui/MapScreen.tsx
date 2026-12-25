@@ -3,7 +3,7 @@ import type { Game } from '../game/Game.ts';
 import { hud, store, useStore } from '../game/store.ts';
 import { BUILT } from '../game/world/derived.ts';
 import { countFound, toGeo, UNIONS, X0, X1, Z0, Z1, type Place } from '../game/world/mapData.ts';
-import { INFO, UNPLACED, type Conf } from '../game/world/institutions.ts';
+import { CHECK, INFO, UNPLACED, type Conf } from '../game/world/institutions.ts';
 import type { PlaceKind } from '../game/world/places.ts';
 import { Panel } from './kit.tsx';
 import { CLOSE, drawMap, drawPlace, drawRider, drawRoute, drawUnions, FILTERS, ICON, KIND, MAP } from './mapDraw.ts';
@@ -19,12 +19,13 @@ const unionOf = (p: Place) => p.union ?? 'municipality';
 const confOf = (p: Place): Conf => INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate');
 const WHERE: Record<Conf, string> = {
   exact: 'Position from OpenStreetMap.',
+  surveyed: 'Position from a government GPS survey at the school.',
   listed: 'Position from public listings, within some tens of metres.',
   approximate: 'Approximate position.',
   village: 'Exact position not known: the marker shows only its village or compound.',
 };
 function Mark({ kind, conf, on }: { kind: PlaceKind; conf?: Conf; on?: boolean }) {
-  const sure = conf === 'exact' || conf === 'listed';
+  const sure = conf === 'exact' || conf === 'surveyed' || conf === 'listed';
   return (
     <span className={`grid size-7 shrink-0 place-items-center border-2 ${conf === 'approximate' ? 'rounded-[3px]' : 'rounded-full'} ${sure ? '' : 'border-dashed'} ${on ? 'border-gold' : 'border-white'}`} style={{ background: KIND[kind][0] }} aria-hidden="true">
       <svg viewBox="0 0 24 24" className="size-4" fill="#fff" fillRule="evenodd"><path d={ICON[kind]} /></svg>
@@ -383,7 +384,8 @@ export function MapScreen({ game }: { game: Game }) {
                     <div className="px-2 pb-2 pl-9 text-base leading-snug">
                       <p>{p.note}</p>
                       <p className="text-white/85">{KIND[p.kind][1]}, {UNION.get(unionOf(p))?.name}. {INFO[p.id]?.loc && `Village or area: ${INFO[p.id].loc}. `}{!!INFO[p.id]?.est && `Founded ${INFO[p.id].est}. `}{!!INFO[p.id]?.eiin && `EIIN ${INFO[p.id].eiin}. `}</p>
-                      <p className="text-white/85">{WHERE[confOf(p)]}{!!INFO[p.id]?.acc && INFO[p.id].conf !== 'exact' && ` May be off by up to about ${INFO[p.id].acc} m.`} <span className="tnum">{confOf(p) === 'exact' || confOf(p) === 'listed' ? '' : 'About '}{lat.toFixed(confOf(p) === 'village' ? 3 : 5)}, {lon.toFixed(confOf(p) === 'village' ? 3 : 5)}</span></p>
+                      <p className="font-semibold">{CHECK[p.id] ? `Position verified: ${CHECK[p.id]}.` : 'Position not verified yet.'}</p>
+                      <p className="text-white/85">{WHERE[confOf(p)]}{!!INFO[p.id]?.acc && INFO[p.id].conf !== 'exact' && ` May be off by up to about ${INFO[p.id].acc} m.`} <span className="tnum">{['exact', 'surveyed', 'listed'].includes(confOf(p)) ? '' : 'About '}{lat.toFixed(confOf(p) === 'village' ? 3 : 5)}, {lon.toFixed(confOf(p) === 'village' ? 3 : 5)}</span></p>
                       {INFO[p.id]?.note && <p className="text-white/85">{INFO[p.id].note}</p>}
                       {!open && <button onClick={() => startAt(p)} className="mt-2 min-h-11 rounded-md border-2 border-white/85 px-4 text-lg font-bold hover:bg-white/15">Start here</button>}
                     </div>

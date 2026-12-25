@@ -1,4 +1,5 @@
 import type { Buildings } from './buildings.ts';
+import { fascia, glazing } from './townfronts.ts';
 
 type V3 = [number, number, number];
 /** Limewash and emulsion shades read off photographs of Laksam and its unions: faded creams, pinks, greens and bare grey render. */
@@ -9,8 +10,8 @@ const WINDOWS = ['window', 'window', 'windowWood', 'windowGreen', 'windowDark'];
 
 /**
  * Concrete shop-house: open shops or shutters below, rooms above, front to local +z.
- * Four ways of building seen along these streets: plain plastered with sun-shades, a railed gallery across each floor,
- * tiled and glazed newer fronts, and houses whose top floor still waits for its walls.
+ * Five ways of building seen along these streets: plain plastered with sun-shades, a railed gallery across each floor,
+ * tiled and glazed newer fronts, showrooms with glass and a sign band on two floors, and houses whose top floor still waits for its walls.
  */
 export function shopHouse(B: Buildings, x: number, z: number, rot: number, w: number, d: number, floors: number, trade = true) {
   const { b, rng } = B;
@@ -18,8 +19,9 @@ export function shopHouse(B: Buildings, x: number, z: number, rot: number, w: nu
   const f = 3.05;
   const H = g + (floors - 1) * f;
   B.place(x, z, w, d, rot, H + 2);
-  const kind = rng.pick(floors > 1 ? (trade ? ['plain', 'plain', 'gallery', 'gallery', 'tiled', 'raw'] : ['plain', 'gallery', 'gallery', 'raw']) : ['plain', 'plain', 'raw']);
-  const wall = kind === 'raw' && rng.chance(0.4) ? CEMENT : rng.pick(PAINT);
+  const kind = rng.pick(floors > 1 ? (trade ? ['plain', 'plain', 'gallery', 'gallery', 'tiled', 'raw', ...(w > 8 ? ['showroom'] : [])] : ['plain', 'gallery', 'gallery', 'raw']) : ['plain', 'plain', 'raw']);
+  // The showrooms of Daulatganj Bazar are often orange or cream, with brown bands.
+  const wall = kind === 'showroom' ? rng.pick([0xd98a3c, 0xe8c79a, 0xdcd3bc]) : kind === 'raw' && rng.chance(0.4) ? CEMENT : rng.pick(PAINT);
   const trim = rng.pick(BANDS);
   const pane = rng.pick(WINDOWS);
   const fz = d / 2;
@@ -127,6 +129,12 @@ export function shopHouse(B: Buildings, x: number, z: number, rot: number, w: nu
           win(at(i) + 0.75, y + 0.95, 0.85);
         }
       }
+    } else if (kind === 'showroom' && k === 1) {
+      for (let i = 0; i < 2; i++) {
+        glazing(B, (i - 0.5) * (w / 2), y + 0.15, fz + 0.06, w / 2 - 0.5, 1.75, rng.chance(0.5) ? B.atlas.trade[rng.pick(B.atlas.shopSigns)] : undefined);
+        fascia(B, rng.pick(B.atlas.shopSigns), (i - 0.5) * (w / 2), y + 1.95, fz + 0.5, w / 2 - 0.08, 1, trim);
+      }
+      b.box('plain', 0, y, fz + 0.12, 0.5, f, 0.2, trim);
     } else if (kind === 'tiled') {
       // Newer front: glazed tiles, sliding glass, fins between the bays.
       const tile = [0xc9b6a0, 0x9fb0b0, 0xd5cfc2, 0xa88f86][Math.floor(Math.abs(x * 3 + z)) % 4];
@@ -197,6 +205,15 @@ export function shopHouse(B: Buildings, x: number, z: number, rot: number, w: nu
   } else for (const [px, pz, pw, pd] of edge) {
     b.box('plaster', px, H, pz, pw, 0.72, pd, wall);
     b.box('plaster', px, H + 0.72, pz, pw + 0.08, 0.08, pd + 0.08, trim, 0.25, false);
+  }
+  // Stair tower through the roof with its small gabled hat, as on the orange showroom in the bazaar.
+  if (kind === 'showroom') {
+    b.lvl = 'B';
+    b.box('plaster', 0, H, fz - 1.2, 2.9, 1.9, 2.5, wall);
+    b.lvl = 'N';
+    B.img('windowDark', 0, H + 0.5, fz + 0.08, 0.6, 1);
+    for (const s of [-1, 1]) b.quad('tin', s > 0 ? [0, H + 2.9, fz + 0.5] : [-1.9, H + 1.75, fz + 0.5], s > 0 ? [1.9, H + 1.75, fz + 0.5] : [0, H + 2.9, fz + 0.5], s > 0 ? [1.9, H + 1.75, fz - 2.8] : [0, H + 2.9, fz - 2.8], s > 0 ? [0, H + 2.9, fz - 2.8] : [-1.9, H + 1.75, fz - 2.8], 0x6f7468);
+    b.tri('plaster', [-1.45, H + 1.9, fz + 0.06], [1.45, H + 1.9, fz + 0.06], [0, H + 2.8, fz + 0.06], wall);
   }
   if (floors > 1) {
     b.lvl = 'B';

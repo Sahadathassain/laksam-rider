@@ -22,15 +22,15 @@ Laksam Upazila is one municipality and eight unions: 1 Bakoi, 2 Mudaffarganj Nor
 
 | Area | km² | Mapped road, km | In the game | Known buildings standing in the game | Named places |
 | --- | --- | --- | --- | --- | --- |
-| Laksam Municipality (লাকসাম পৌরসভা) | 20 | 109.0 | 99.2% | 15,916 of 16,610 (95.8%) | 57 |
-| Bakoi (বাকই) | 27.8 | 112.3 | 99.7% | 15,404 of 15,747 (97.8%) | 24 |
+| Laksam Municipality (লাকসাম পৌরসভা) | 20 | 109.0 | 99.2% | 15,915 of 16,610 (95.8%) | 61 |
+| Bakoi (বাকই) | 27.8 | 112.3 | 99.7% | 15,404 of 15,747 (97.8%) | 25 |
 | Mudaffarganj North and South (মুদাফফরগঞ্জ উত্তর ও দক্ষিণ) | 27.1 | 66.2 | 99.9% | 13,110 of 13,413 (97.7%) | 35 |
-| Kandirpar (কান্দিরপাড়) | 21.6 | 64.1 | 99.9% | 10,712 of 10,925 (98.1%) | 22 |
-| Gobindapur (গোবিন্দপুর) | 15.1 | 53.0 | 99.7% | 7,222 of 7,454 (96.9%) | 26 |
+| Kandirpar (কান্দিরপাড়) | 21.6 | 64.1 | 99.9% | 10,712 of 10,925 (98.1%) | 23 |
+| Gobindapur (গোবিন্দপুর) | 15.1 | 53.0 | 99.7% | 7,222 of 7,454 (96.9%) | 27 |
 | Uttarda (উত্তরদা) | 14.9 | 47.4 | 99.0% | 5,829 of 5,983 (97.4%) | 21 |
 | Azgara (আজগরা) | 14.8 | 31.7 | 99.9% | 8,097 of 8,217 (98.5%) | 14 |
 | Laksam East (লাকসাম পূর্ব) | 11.2 | 37.3 | 99.7% | 7,438 of 7,568 (98.3%) | 9 |
-| **Total** | 152.5 | 521.1 | 99.6% | 83,728 of 85,917 (97.5%) | 208 |
+| **Total** | 152.5 | 521.1 | 99.6% | 83,727 of 85,917 (97.5%) | 215 |
 
 What this table does **not** say:
 
@@ -45,7 +45,7 @@ What this table does **not** say:
 
 ## Places
 
-72 from OpenStreetMap, 37 from Overture listings, 56 approximate, 43 marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin 23.241503, 91.120112; scale 1:1.
+72 from OpenStreetMap, 36 from Overture listings, 64 from the government GPS survey of schools, 16 approximate, 27 marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin 23.241503, 91.120112; scale 1:1.
 
 One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (`npm test` checks this).
 
@@ -72,6 +72,8 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Fatehpur Road Bridge | 23.23070, 91.12513 | [way 1193711829](https://www.openstreetmap.org/way/1193711829) | ফতেপুর সড়ক | on it |
 | Dhaka-Chittagong Railway Bridge | 23.23837, 91.12779 | [way 1205403438](https://www.openstreetmap.org/way/1205403438) | Dhaka-Chittagong Railway | 1 m |
 | Daulatganj Railway Station | 23.23573, 91.11922 | Overture place 9e66f432 | (listing) | within tens of metres |
+| AG Tower | 23.23805, 91.12492 | **Approximate** | see INSTITUTION_QA.md | |
+| Pilot School Market | 23.23866, 91.12163 | **Approximate** | see INSTITUTION_QA.md | |
 | Laksam Police Station | 23.23977, 91.11892 | Overture place aaeb92f7 | (listing) | within tens of metres |
 | Laksam Fire Station | 23.23818, 91.12665 | Overture place 64bc28f2 | (listing) | within tens of metres |
 | Laksam Govt. Pilot High School | 23.23808, 91.12207 | Overture place 8fd8b722 | (listing) | within tens of metres |
@@ -85,18 +87,20 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Mudaffarganj Road Bridge | 23.26393, 91.11606 | [way 549530718](https://www.openstreetmap.org/way/549530718) | Laksam - Muddafarganj Rd | on it |
 | Cambrian School Laksam | 23.24415, 91.12791 | [way 315572958](https://www.openstreetmap.org/way/315572958) | Cambrian School Laksam | on it |
 | Laksam Atim Khana | 23.24466, 91.12799 | [way 315574093](https://www.openstreetmap.org/way/315574093) | Laksam Atim Khana | on it |
-| Nosratpur Govt. Primary School | 23.25302, 91.11963 | **Approximate** | see INSTITUTION_QA.md | |
-| Komardoga Govt. Primary School | 23.24881, 91.13583 | **Approximate** | see INSTITUTION_QA.md | |
-| Paschimgaon Model Govt. Primary School | 23.23378, 91.10415 | **Village only** | see INSTITUTION_QA.md | |
-| Gazimura Govt. Primary School | 23.22800, 91.11677 | **Approximate** | see INSTITUTION_QA.md | |
-| Batakhali Govt. Primary School | 23.22893, 91.10106 | **Approximate** | see INSTITUTION_QA.md | |
-| Daulatganj Govt. Primary School | 23.23729, 91.12007 | **Village only** | see INSTITUTION_QA.md | |
-| Gunti Govt. Primary School | 23.23672, 91.13975 | **Approximate** | see INSTITUTION_QA.md | |
-| Uttarkul Govt. Primary School | 23.22405, 91.13721 | **Approximate** | see INSTITUTION_QA.md | |
-| Kadra Govt. Primary School | 23.23448, 91.13445 | **Approximate** | see INSTITUTION_QA.md | |
-| Dhamoicha Govt. Primary School | 23.23156, 91.12955 | **Approximate** | see INSTITUTION_QA.md | |
-| Mishri Govt. Primary School | 23.26322, 91.12033 | **Approximate** | see INSTITUTION_QA.md | |
-| North Paschimgaon Govt. Primary School | 23.24061, 91.10499 | **Village only** | see INSTITUTION_QA.md | |
+| Nosratpur Govt. Primary School | 23.25270, 91.11973 | **Approximate** | see INSTITUTION_QA.md | |
+| Railway Govt. Primary School | 23.25815, 91.12663 | **Approximate** | see INSTITUTION_QA.md | |
+| Komardoga Govt. Primary School | 23.24840, 91.13582 | **Approximate** | see INSTITUTION_QA.md | |
+| Paschimgaon Model Govt. Primary School | 23.23055, 91.11753 | **Approximate** | see INSTITUTION_QA.md | |
+| Gazimura Govt. Primary School | 23.22850, 91.11627 | **Approximate** | see INSTITUTION_QA.md | |
+| Batakhali Govt. Primary School | 23.22878, 91.10102 | **Approximate** | see INSTITUTION_QA.md | |
+| Daulatganj Govt. Primary School | 23.23817, 91.12540 | **Approximate** | see INSTITUTION_QA.md | |
+| Gunti Govt. Primary School | 23.23628, 91.13960 | **Approximate** | see INSTITUTION_QA.md | |
+| Uttarkul Govt. Primary School | 23.22362, 91.13698 | **Approximate** | see INSTITUTION_QA.md | |
+| Kadra Govt. Primary School | 23.23410, 91.13435 | **Approximate** | see INSTITUTION_QA.md | |
+| Dhamoicha Govt. Primary School | 23.22908, 91.12918 | **Approximate** | see INSTITUTION_QA.md | |
+| Mishri Govt. Primary School | 23.26402, 91.11812 | **Approximate** | see INSTITUTION_QA.md | |
+| North Paschimgaon Govt. Primary School | 23.24320, 91.11257 | **Approximate** | see INSTITUTION_QA.md | |
+| Laksam Pilot Girls' High School | 23.24153, 91.12115 | **Approximate** | see INSTITUTION_QA.md | |
 | Nawab Faizunnessa and Badrunnessa High School | 23.23097, 91.11573 | **Village only** | see INSTITUTION_QA.md | |
 | A. Malek Institution (Railway High School) | 23.23845, 91.12730 | Overture place dd99687e | (listing) | within tens of metres |
 | Al-Amin Institute | 23.23476, 91.11549 | Overture place 9092b3bc | (listing) | within tens of metres |
@@ -122,16 +126,17 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Kapastala | 23.32309, 91.09671 | [node 12169803400](https://www.openstreetmap.org/node/12169803400) | কাপসতলা | on it |
 | Bhabokpara Bazar | 23.31317, 91.11704 | Overture place 83f54d7e | (listing) | within tens of metres |
 | Mowlobi Bari Pond | 23.31569, 91.08316 | [way 337159769](https://www.openstreetmap.org/way/337159769) | Mowlobi Bari Pond | on it |
-| Nurpur Govt. Primary School | 23.30136, 91.10361 | **Approximate** | see INSTITUTION_QA.md | |
-| Kowar Govt. Primary School | 23.27416, 91.08019 | **Approximate** | see INSTITUTION_QA.md | |
-| Boroi Govt. Primary School | 23.27572, 91.10680 | **Approximate** | see INSTITUTION_QA.md | |
-| Bhabokpara Govt. Primary School | 23.31180, 91.11067 | **Approximate** | see INSTITUTION_QA.md | |
-| Bakoi Govt. Primary School | 23.28427, 91.10288 | **Approximate** | see INSTITUTION_QA.md | |
-| Koitra Govt. Primary School | 23.28735, 91.07774 | **Approximate** | see INSTITUTION_QA.md | |
-| Kapastala Govt. Primary School | 23.31890, 91.09750 | **Approximate** | see INSTITUTION_QA.md | |
-| Ashwadia Govt. Primary School | 23.29308, 91.08704 | **Approximate** | see INSTITUTION_QA.md | |
-| North Gazipur Govt. Primary School | 23.30054, 91.07124 | **Village only** | see INSTITUTION_QA.md | |
-| Koitra Hamidia Govt. Primary School | 23.28713, 91.07952 | **Village only** | see INSTITUTION_QA.md | |
+| Nurpur Govt. Primary School | 23.30123, 91.10420 | **Approximate** | see INSTITUTION_QA.md | |
+| Kowar Govt. Primary School | 23.27422, 91.08060 | **Approximate** | see INSTITUTION_QA.md | |
+| Boroi Govt. Primary School | 23.27552, 91.10713 | **Approximate** | see INSTITUTION_QA.md | |
+| Bhabokpara Govt. Primary School | 23.31163, 91.11133 | **Approximate** | see INSTITUTION_QA.md | |
+| Bakoi Govt. Primary School | 23.28415, 91.10332 | **Approximate** | see INSTITUTION_QA.md | |
+| Koitra Govt. Primary School | 23.28740, 91.07833 | **Approximate** | see INSTITUTION_QA.md | |
+| Kapastala Govt. Primary School | 23.31882, 91.09832 | **Approximate** | see INSTITUTION_QA.md | |
+| Ashwadia Govt. Primary School | 23.29308, 91.08762 | **Approximate** | see INSTITUTION_QA.md | |
+| North Gazipur Govt. Primary School | 23.29625, 91.07142 | **Approximate** | see INSTITUTION_QA.md | |
+| Koitra Hamidia Govt. Primary School | 23.28312, 91.07643 | **Approximate** | see INSTITUTION_QA.md | |
+| Shikaripara Govt. Primary School | 23.30357, 91.11872 | **Approximate** | see INSTITUTION_QA.md | |
 | Ashwadia Ideal High School | 23.29485, 91.08349 | **Village only** | see INSTITUTION_QA.md | |
 | Jyotipal Mahathero Buddhist Orphanage High School | 23.27408, 91.11407 | **Village only** | see INSTITUTION_QA.md | |
 | Boroigaon Girls' High School | 23.27647, 91.10123 | **Village only** | see INSTITUTION_QA.md | |
@@ -150,7 +155,7 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Ali Nowab School and College | 23.27107, 91.04381 | Overture place b2490e5b | (listing) | within tens of metres |
 | Chandpur Highway Bridge | 23.26916, 91.04282 | [way 1243452700](https://www.openstreetmap.org/way/1243452700) | Cumilla - Chandpur Highway | on it |
 | Bamonda Govt. Primary School | 23.25943, 91.06924 | [way 1355127240](https://www.openstreetmap.org/way/1355127240) | বামন্ডা সরকারি প্রাথমিক বিদ্যালয় | on it |
-| Aushpara Govt. Primary School | 23.24008, 91.06185 | Overture place 197918d9 | (listing) | within tens of metres |
+| Aushpara Govt. Primary School | 23.24197, 91.06374 | **Approximate** | see INSTITUTION_QA.md | |
 | Torab Ali High School | 23.23183, 91.05695 | [way 1306721402](https://www.openstreetmap.org/way/1306721402) | Torab Ali High School | on it |
 | Chandpur Railway Bridge | 23.23390, 91.04489 | [way 355217662](https://www.openstreetmap.org/way/355217662) | Chandpur - Laksam Railway | on it |
 | Chitoshi Station | 23.23572, 91.02936 | [node 2571319154](https://www.openstreetmap.org/node/2571319154) | Chitoshi | on it |
@@ -168,16 +173,16 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Mudaffarganj Fazil Degree Madrasah | 23.26938, 91.04463 | Overture place 8607adf9 | (listing) | within tens of metres |
 | Sreeyang Govt. Primary School | 23.21660, 91.05062 | [way 1118499263](https://www.openstreetmap.org/way/1118499263) | Shreeyang Govt. Primary School | on it |
 | Sreeyang Village | 23.21536, 91.05050 | [node 10229618393](https://www.openstreetmap.org/node/10229618393) | Sreeyang | on it |
-| Chikonia Govt. Primary School | 23.26391, 91.04808 | **Approximate** | see INSTITUTION_QA.md | |
-| Fulhara Govt. Primary School | 23.24155, 91.04403 | **Approximate** | see INSTITUTION_QA.md | |
-| Kagoiya Govt. Primary School | 23.23545, 91.05449 | **Village only** | see INSTITUTION_QA.md | |
-| Baurtala Govt. Primary School | 23.27136, 91.06024 | **Approximate** | see INSTITUTION_QA.md | |
-| Pashapur Govt. Primary School | 23.26080, 91.05868 | **Approximate** | see INSTITUTION_QA.md | |
-| Poranpur Govt. Primary School | 23.23287, 91.03687 | **Approximate** | see INSTITUTION_QA.md | |
-| Dhankuia Govt. Primary School | 23.25168, 91.05538 | **Approximate** | see INSTITUTION_QA.md | |
-| West Jagatpur Govt. Primary School | 23.22594, 91.04240 | **Approximate** | see INSTITUTION_QA.md | |
+| Chikonia Govt. Primary School | 23.26417, 91.04857 | **Approximate** | see INSTITUTION_QA.md | |
+| Fulhara Govt. Primary School | 23.24183, 91.04430 | **Approximate** | see INSTITUTION_QA.md | |
+| Kagoiya Govt. Primary School | 23.23432, 91.04600 | **Approximate** | see INSTITUTION_QA.md | |
+| Baurtala Govt. Primary School | 23.27152, 91.06072 | **Approximate** | see INSTITUTION_QA.md | |
+| Pashapur Govt. Primary School | 23.26102, 91.05910 | **Approximate** | see INSTITUTION_QA.md | |
+| Poranpur Govt. Primary School | 23.23322, 91.03710 | **Approximate** | see INSTITUTION_QA.md | |
+| Dhankuia Govt. Primary School | 23.25190, 91.05568 | **Approximate** | see INSTITUTION_QA.md | |
+| West Jagatpur Govt. Primary School | 23.22623, 91.04255 | **Approximate** | see INSTITUTION_QA.md | |
 | Pashapur Women's Dakhil Madrasah | 23.25909, 91.06100 | **Village only** | see INSTITUTION_QA.md | |
-| Kaliapur Alim Madrasah | 23.20731, 91.05699 | **Village only** | see INSTITUTION_QA.md | |
+| Kaliapur Alim Madrasah | 23.20747, 91.05690 | **Approximate** | see INSTITUTION_QA.md | |
 | Aushpara Fazil Madrasah | 23.24507, 91.06557 | **Village only** | see INSTITUTION_QA.md | |
 
 ### Kandirpar (কান্দিরপাড়)
@@ -187,25 +192,26 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Bhakadda High School | 23.24518, 91.08416 | [way 1243452669](https://www.openstreetmap.org/way/1243452669) | Bhakadda High School | on it |
 | Bhakadda Govt. Primary School | 23.24531, 91.08355 | [way 1243452671](https://www.openstreetmap.org/way/1243452671) | ভাকড্যা সরকারি প্রাথমিক বিদ্যালয় | on it |
 | Bainnapara Jame Masjid | 23.24510, 91.08333 | [way 1243452676](https://www.openstreetmap.org/way/1243452676) | ভাকড্যা বাইন্নাপাড়া জামে মসজিদ | on it |
-| Kamodda | 23.25154, 91.07980 | [way 1443205611](https://www.openstreetmap.org/way/1443205611) | Kamodda | on it |
+| Kamodda | 23.25104, 91.07928 | [way 1443205611](https://www.openstreetmap.org/way/1443205611) | Kamodda | on it |
 | Purna-Jyoti Buddhist Temple | 23.25550, 91.11100 | Overture place a0ad9801 | (listing) | within tens of metres |
 | Anowara Momin Dakhil Madrasah | 23.23322, 91.09116 | Overture place 10675019 | (listing) | within tens of metres |
 | Bara Keshtola High School | 23.22669, 91.08971 | Overture place 99be38c7 | (listing) | within tens of metres |
 | Kandirpar Railway Bridge | 23.23105, 91.07246 | [way 1315056007](https://www.openstreetmap.org/way/1315056007) | Chandpur - Laksam Railway | on it |
 | Bhakadda Eidgah | 23.24431, 91.08286 | [way 1243452680](https://www.openstreetmap.org/way/1243452680) | ভাকড্যা ঈদগাহ ময়দান | on it |
 | Mohara Ideal School and College | 23.26669, 91.10000 | Overture place 3e36623a | (listing) | within tens of metres |
-| Kandirpar Govt. Primary School | 23.24369, 91.09740 | **Village only** | see INSTITUTION_QA.md | |
-| Monohorpur Govt. Primary School | 23.25741, 91.10548 | **Approximate** | see INSTITUTION_QA.md | |
-| Singjor Govt. Primary School | 23.22067, 91.08592 | **Approximate** | see INSTITUTION_QA.md | |
-| Chengachal Govt. Primary School | 23.26555, 91.08064 | **Village only** | see INSTITUTION_QA.md | |
-| Salepur Govt. Primary School | 23.22835, 91.07688 | **Approximate** | see INSTITUTION_QA.md | |
-| Chhongaon Govt. Primary School | 23.25122, 91.10057 | **Approximate** | see INSTITUTION_QA.md | |
-| Hamirabag Govt. Primary School | 23.22255, 91.06983 | **Village only** | see INSTITUTION_QA.md | |
-| Chandgaon Govt. Primary School | 23.26867, 91.09159 | **Approximate** | see INSTITUTION_QA.md | |
-| Ashwatala Govt. Primary School | 23.25081, 91.11067 | **Approximate** | see INSTITUTION_QA.md | |
-| Iruain Govt. Primary School | 23.23758, 91.08891 | **Approximate** | see INSTITUTION_QA.md | |
-| Kamodda Govt. Primary School | 23.25433, 91.08013 | **Approximate** | see INSTITUTION_QA.md | |
-| M.A. Bari Dakhil Madrasah | 23.24052, 91.08706 | **Village only** | see INSTITUTION_QA.md | |
+| Kandirpar Govt. Primary School | 23.23648, 91.09865 | **Approximate** | see INSTITUTION_QA.md | |
+| Monohorpur Govt. Primary School | 23.25723, 91.10568 | **Approximate** | see INSTITUTION_QA.md | |
+| Singjor Govt. Primary School | 23.22062, 91.08585 | **Approximate** | see INSTITUTION_QA.md | |
+| Chengachal Govt. Primary School | 23.25908, 91.08445 | **Approximate** | see INSTITUTION_QA.md | |
+| Salepur Govt. Primary School | 23.22942, 91.07693 | **Approximate** | see INSTITUTION_QA.md | |
+| Chhongaon Govt. Primary School | 23.25112, 91.10072 | **Approximate** | see INSTITUTION_QA.md | |
+| Hamirabag Govt. Primary School | 23.21632, 91.06920 | **Approximate** | see INSTITUTION_QA.md | |
+| Chandgaon Govt. Primary School | 23.26863, 91.09195 | **Approximate** | see INSTITUTION_QA.md | |
+| Ashwatala Govt. Primary School | 23.25062, 91.11077 | **Approximate** | see INSTITUTION_QA.md | |
+| Iruain Govt. Primary School | 23.23740, 91.09283 | **Approximate** | see INSTITUTION_QA.md | |
+| Kamodda Govt. Primary School | 23.25433, 91.08037 | **Approximate** | see INSTITUTION_QA.md | |
+| M.A. Bari Dakhil Madrasah | 23.24583, 91.09222 | **Approximate** | see INSTITUTION_QA.md | |
+| Abed Nagar Dakhil Madrasah | 23.26590, 91.09028 | **Approximate** | see INSTITUTION_QA.md | |
 
 ### Gobindapur (গোবিন্দপুর)
 
@@ -225,16 +231,17 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Shatghor Ansaria Madrasah | 23.21570, 91.08044 | [way 1366028470](https://www.openstreetmap.org/way/1366028470) | সাতঘর আনছারীয়া নূরানী হাফেজিয়া মাদ্রাসা ও এতিমখানা | on it |
 | Polkot Dighi | 23.18841, 91.10677 | [way 1225365636](https://www.openstreetmap.org/way/1225365636) | Polkot Dighi | on it |
 | Angaria Choto Dighi | 23.17757, 91.10143 | [way 1044416870](https://www.openstreetmap.org/way/1044416870) | Angaria Choto Digi | on it |
-| Gobindapur Govt. Primary School | 23.21387, 91.11188 | **Village only** | see INSTITUTION_QA.md | |
-| Ichapura East Govt. Primary School | 23.21676, 91.09065 | **Approximate** | see INSTITUTION_QA.md | |
-| Mohammadpur Govt. Primary School | 23.22628, 91.10747 | **Approximate** | see INSTITUTION_QA.md | |
-| Mella Govt. Primary School | 23.17094, 91.09745 | **Approximate** | see INSTITUTION_QA.md | |
-| Gazirpar Govt. Primary School | 23.19383, 91.09519 | **Approximate** | see INSTITUTION_QA.md | |
+| South Chandpur Govt. Primary School | 23.18590, 91.09993 | **Approximate** | see INSTITUTION_QA.md | |
+| Gobindapur Govt. Primary School | 23.21267, 91.10780 | **Approximate** | see INSTITUTION_QA.md | |
+| Ichapura East Govt. Primary School | 23.21668, 91.09052 | **Approximate** | see INSTITUTION_QA.md | |
+| Mohammadpur Govt. Primary School | 23.22658, 91.10670 | **Approximate** | see INSTITUTION_QA.md | |
+| Mella Govt. Primary School | 23.17082, 91.09688 | **Approximate** | see INSTITUTION_QA.md | |
+| Gazirpar Govt. Primary School | 23.19373, 91.09483 | **Approximate** | see INSTITUTION_QA.md | |
 | Gobindapur Union High School | 23.21582, 91.11068 | **Village only** | see INSTITUTION_QA.md | |
 | Ichhapura Central High School | 23.21657, 91.08203 | **Village only** | see INSTITUTION_QA.md | |
 | Mella J.C.C.K. High School | 23.17110, 91.09550 | **Village only** | see INSTITUTION_QA.md | |
 | Narayanpur O.S. Dakhil Madrasah | 23.19053, 91.09540 | [node 6186165430](https://www.openstreetmap.org/node/6186165430) | Narayanpur O.S Dakhil Madrasah | on it |
-| Dogaiya Ashrafia Dakhil Madrasah | 23.18196, 91.09340 | **Approximate** | see INSTITUTION_QA.md | |
+| Dogaiya Ashrafia Dakhil Madrasah | 23.18183, 91.09295 | **Approximate** | see INSTITUTION_QA.md | |
 | Betihati Madrasah | 23.21096, 91.07865 | **Village only** | see INSTITUTION_QA.md | |
 | Gobindapur Union Parishad | 23.22609, 91.10727 | **Village only** | see INSTITUTION_QA.md | |
 
@@ -253,14 +260,14 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Khila Bazar and Station | 23.17044, 91.12919 | [node 6226494132](https://www.openstreetmap.org/node/6226494132) | Khila Bazar | on it |
 | Khila Aziz Ullah High School | 23.17365, 91.12545 | Overture place 849818e2 | (listing) | within tens of metres |
 | Gana Uddog Girls' High School and College | 23.17313, 91.13138 | Overture place 9bf156b6 | (listing) | within tens of metres |
-| Uttarda Govt. Primary School | 23.19806, 91.13784 | **Approximate** | see INSTITUTION_QA.md | |
-| Rajapur North Govt. Primary School | 23.17896, 91.12588 | **Village only** | see INSTITUTION_QA.md | |
-| Atakara Govt. Primary School | 23.19605, 91.11036 | **Approximate** | see INSTITUTION_QA.md | |
-| Naridia Govt. Primary School | 23.17233, 91.10929 | **Approximate** | see INSTITUTION_QA.md | |
-| Batiabhita Govt. Primary School | 23.21676, 91.12760 | **Approximate** | see INSTITUTION_QA.md | |
-| Rampur Govt. Primary School | 23.19600, 91.12251 | **Approximate** | see INSTITUTION_QA.md | |
-| Polaiya Govt. Primary School | 23.17896, 91.12588 | **Village only** | see INSTITUTION_QA.md | |
-| Harakhal Govt. Primary School | 23.18000, 91.14536 | **Approximate** | see INSTITUTION_QA.md | |
+| Uttarda Govt. Primary School | 23.19747, 91.13463 | **Approximate** | see INSTITUTION_QA.md | |
+| Rajapur North Govt. Primary School | 23.17863, 91.12350 | **Approximate** | see INSTITUTION_QA.md | |
+| Atakara Govt. Primary School | 23.19585, 91.10997 | **Approximate** | see INSTITUTION_QA.md | |
+| Naridia Govt. Primary School | 23.17212, 91.10870 | **Approximate** | see INSTITUTION_QA.md | |
+| Batiabhita Govt. Primary School | 23.21643, 91.12732 | **Approximate** | see INSTITUTION_QA.md | |
+| Rampur Govt. Primary School | 23.19567, 91.12205 | **Approximate** | see INSTITUTION_QA.md | |
+| Polaiya Govt. Primary School | 23.17713, 91.13287 | **Approximate** | see INSTITUTION_QA.md | |
+| Harakhal Govt. Primary School | 23.17947, 91.14465 | **Approximate** | see INSTITUTION_QA.md | |
 | Thengarpar Govt. Primary School | 23.20418, 91.12115 | **Village only** | see INSTITUTION_QA.md | |
 | Mojaddedia Barakatia Dakhil Madrasah | 23.17896, 91.12588 | **Village only** | see INSTITUTION_QA.md | |
 
@@ -272,12 +279,12 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Krishnapur Ashrayan | 23.18766, 91.13366 | [way 1217710228](https://www.openstreetmap.org/way/1217710228) | কৃষ্ণপুর আশ্রয়ণ প্রকল্প | on it |
 | Naoti | 23.20113, 91.15955 | **Approximate** | none | |
 | Tulagaon | 23.20018, 91.17700 | **Approximate** | none | |
-| Borobam Govt. Primary School | 23.20850, 91.16749 | **Approximate** | see INSTITUTION_QA.md | |
-| Azgara Govt. Primary School | 23.20817, 91.15024 | **Approximate** | see INSTITUTION_QA.md | |
-| Ashkamta Govt. Primary School | 23.19536, 91.16437 | **Approximate** | see INSTITUTION_QA.md | |
-| Charbaria Govt. Primary School | 23.18740, 91.15640 | **Approximate** | see INSTITUTION_QA.md | |
-| Shuktala Govt. Primary School | 23.21313, 91.15684 | **Approximate** | see INSTITUTION_QA.md | |
-| Krishnapur Govt. Primary School | 23.19261, 91.14401 | **Approximate** | see INSTITUTION_QA.md | |
+| Borobam Govt. Primary School | 23.20783, 91.16700 | **Approximate** | see INSTITUTION_QA.md | |
+| Azgara Govt. Primary School | 23.20762, 91.14982 | **Approximate** | see INSTITUTION_QA.md | |
+| Ashkamta Govt. Primary School | 23.19468, 91.16378 | **Approximate** | see INSTITUTION_QA.md | |
+| Charbaria Govt. Primary School | 23.18678, 91.15575 | **Approximate** | see INSTITUTION_QA.md | |
+| Shuktala Govt. Primary School | 23.21253, 91.15640 | **Approximate** | see INSTITUTION_QA.md | |
+| Krishnapur Govt. Primary School | 23.19210, 91.14342 | **Approximate** | see INSTITUTION_QA.md | |
 | Ghatar Dargabari Govt. Primary School | 23.21829, 91.13304 | **Village only** | see INSTITUTION_QA.md | |
 | Azgara Haji Altap Ali High School and College | 23.21034, 91.15456 | **Village only** | see INSTITUTION_QA.md | |
 | Chilain Alim Madrasah | 23.21331, 91.17394 | **Village only** | see INSTITUTION_QA.md | |
@@ -290,10 +297,10 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Fulgaon Bazar | 23.22616, 91.17781 | [node 12192559852](https://www.openstreetmap.org/node/12192559852) | Fulgao Bazar | on it |
 | Pechra Dakhil Madrasah | 23.23253, 91.17176 | Overture place 7be6d3c2 | (listing) | within tens of metres |
 | Shakera Rajab Ali High School | 23.25122, 91.16303 | Overture place 7c5932bc | (listing) | within tens of metres |
-| Elaich Govt. Primary School | 23.24028, 91.16650 | **Approximate** | see INSTITUTION_QA.md | |
-| Narpati Govt. Primary School | 23.22858, 91.15742 | **Village only** | see INSTITUTION_QA.md | |
-| Dombaria Govt. Primary School | 23.22858, 91.15742 | **Village only** | see INSTITUTION_QA.md | |
-| Fulgaon Govt. Primary School | 23.22721, 91.17865 | **Approximate** | see INSTITUTION_QA.md | |
+| Elaich Govt. Primary School | 23.23960, 91.16628 | **Approximate** | see INSTITUTION_QA.md | |
+| Narpati Govt. Primary School | 23.22607, 91.15767 | **Approximate** | see INSTITUTION_QA.md | |
+| Dombaria Govt. Primary School | 23.24108, 91.15218 | **Approximate** | see INSTITUTION_QA.md | |
+| Fulgaon Govt. Primary School | 23.22640, 91.17827 | **Approximate** | see INSTITUTION_QA.md | |
 | Narpati High School | 23.22858, 91.15742 | **Village only** | see INSTITUTION_QA.md | |
 | Fulgaon Fazil Madrasah | 23.22446, 91.17781 | **Village only** | see INSTITUTION_QA.md | |
 
@@ -321,7 +328,7 @@ Roads move where a playable width needs room: parallel roads closer than their w
 | River, canals, 805 ponds | Outline | Depth, steps, boats |
 | 238 small homestead ponds | Nothing | All of it: decoration, not real ponds |
 | Buildings | Position, size and direction | Height, material, colour, use, shop names |
-| Named buildings (115) | Position; nearly all stand on a real footprint | How they look |
+| Named buildings (138) | Position; nearly all stand on a real footprint | How they look |
 | Village mosques without a name | A real footprint | That this building is the mosque: our choice |
 | Traffic lights (2) | Junctions are real | The lights are a game feature |
 | Trees, crops, animals, people, vehicles, fuel stations, poles | Nothing | All of it |

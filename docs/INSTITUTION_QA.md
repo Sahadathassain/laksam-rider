@@ -2,20 +2,21 @@
 
 Written by `node tools/institutions/build.mjs`. Every count below is counted from `tools/institutions/list.mjs`; nothing is estimated.
 
-| Group | Names verified | Exact | Listed | Approximate | Village only | Not known | With a photo |
-|---|---|---|---|---|---|---|---|
-| Government primary schools | 77 | 6 | 2 | 50 | 16 | 3 | 0 |
-| High schools | 20 | 5 | 4 | 0 | 9 | 2 | 0 |
-| Colleges, and schools with a college | 8 | 3 | 3 | 0 | 2 | 0 | 0 |
-| Madrasahs | 19 | 1 | 4 | 1 | 12 | 1 | 0 |
-| Government buildings | 14 | 3 | 5 | 1 | 2 | 3 | 1 |
-| Stations, markets and landmarks | 27 | 17 | 7 | 2 | 1 | 0 | 5 |
+| Group | Names verified | Exact | Surveyed | Listed | Approximate | Village only | Not known | With a photo |
+|---|---|---|---|---|---|---|---|---|
+| Government primary schools | 77 | 6 | 59 | 1 | 9 | 2 | 0 | 0 |
+| High schools | 20 | 5 | 1 | 4 | 0 | 9 | 1 | 0 |
+| Colleges, and schools with a college | 8 | 3 | 0 | 3 | 0 | 2 | 0 | 0 |
+| Madrasahs | 19 | 1 | 4 | 4 | 0 | 10 | 0 | 0 |
+| Government buildings | 14 | 3 | 0 | 5 | 1 | 2 | 3 | 1 |
+| Stations, markets and landmarks | 29 | 17 | 0 | 7 | 4 | 1 | 0 | 5 |
 
 - **Exact**: a mapped object on OpenStreetMap. 35 in all.
-- **Listed**: a public listing in Overture Maps, usually within tens of metres. 25.
-- **Approximate**: a school symbol on the LGED upazila map (it carries no name) matched to the school named after the village it stands in, or an earlier estimate. 54. Checked against five OpenStreetMap schools, the symbols fell 0 to 87 m off; the map was aligned with those same schools, so the true error may be larger.
-- **Village only**: the marker shows the village or compound. 42. No building is drawn as the school, except for the few whose note says that a plot was chosen for it.
-- **Not known**: name kept and searchable in the game, no marker. 9.
+- **Surveyed**: a GPS reading taken at the school by the Local Government Engineering Department in 2006. 64.
+- **Listed**: a public listing in Overture Maps, usually within tens of metres. 24.
+- **Approximate**: a survey point whose two readings disagree, a published address, or an earlier estimate. 14.
+- **Village only**: the marker shows the village or compound. 26. No building is drawn as the school, except for the few whose note says that a plot was chosen for it.
+- **Not known**: name kept and searchable in the game, no marker. 4.
 
 ## Cross-checks
 
@@ -32,34 +33,15 @@ Openly licensed photographs were found for 6 subjects (33 pictures). **No openly
 
 ## Position not known
 
-- Shikaripara Govt. Primary School (শিকারীপাড়া সরকারি প্রাথমিক বিদ্যালয়), Bakoi. The atlas prints this village code outside the map, so even the village is not placed.
-- South Chandpur Govt. Primary School (দক্ষিণ চাঁদপুর সরকারি প্রাথমিক বিদ্যালয়), Gobindapur. The village is not labelled on the atlas map, so no symbol can be tied to it.
-- Railway Govt. Primary School (রেলওয়ে সরকারি প্রাথমিক বিদ্যালয়), Laksam Municipality. The list gives only the municipality.
-- Laksam Pilot Girls' High School (লাকসাম পাইলট বালিকা উচ্চ বিদ্যালয়), Laksam Municipality. One unnamed LGED high-school symbol stands at the north end of the bazaar; it may be this school or N.F. & B.N.
 - Shahid Abul Khayer High School (শহীদ আবুল খায়ের উচ্চ বিদ্যালয়), Kandirpar. No open source gives its position.
-- Abed Nagar Dakhil Madrasah (আবেদ নগর দাখিল মাদ্রাসা), Kandirpar. No open source gives its position.
 - Upazila Education Office (উপজেলা শিক্ষা অফিস), Laksam Municipality. It is listed on the upazila portal without an address.
 - Upazila Land Office (উপজেলা ভূমি অফিস), Laksam Municipality. No open source gives its position.
 - Municipality Auditorium (পৌর কমিউনিটি সেন্টার কাম অডিটোরিয়াম), Laksam Municipality. Work was inaugurated on 6 December 2019 (press photo, public domain). No open source gives its position.
 
 ## Village only
 
-- North Gazipur Govt. Primary School: Village label 17-969, BBS Small Area Atlas 2017
-- Koitra Hamidia Govt. Primary School: Village label 17-462, BBS Small Area Atlas 2017
-- Kagoiya Govt. Primary School: Village label 63-453, BBS Small Area Atlas 2017
 - Ghatar Dargabari Govt. Primary School: Village label 84-356, BBS Small Area Atlas 2017
-- Narpati Govt. Primary School: Village label 52-324, BBS Small Area Atlas 2017 Two LGED symbols stand in this large mauza; which is Narpati and which Dombaria is not known.
-- Dombaria Govt. Primary School: Village label 52-324, BBS Small Area Atlas 2017 Two LGED symbols stand in this large mauza; which is Narpati and which Dombaria is not known.
-- Rajapur North Govt. Primary School: Village label 87-093, BBS Small Area Atlas 2017 Shares its mauza with Polaiya; two LGED symbols there cannot be told apart.
-- Polaiya Govt. Primary School: Village label 87-093, BBS Small Area Atlas 2017 Shares its mauza with Rajapur North; two LGED symbols there cannot be told apart.
 - Thengarpar Govt. Primary School: Village label 87-919, BBS Small Area Atlas 2017
-- Gobindapur Govt. Primary School: Mapped outline 52 m from an unnamed LGED primary school symbol at Gobindapur; the match is our reading. No photograph was found. The building in the game follows a classroom row photographed in the same union.
-- Kandirpar Govt. Primary School: Village label 77-978, BBS Small Area Atlas 2017 Two LGED symbols lie either side of the village.
-- Chengachal Govt. Primary School: Village label 77-636, BBS Small Area Atlas 2017
-- Hamirabag Govt. Primary School: Village label 77-385, BBS Small Area Atlas 2017
-- Paschimgaon Model Govt. Primary School: Village label 83-225, BBS Small Area Atlas 2017 Several LGED symbols stand in Paschimgaon; which is this school is not known.
-- Daulatganj Govt. Primary School: Village label 83-220, BBS Small Area Atlas 2017
-- North Paschimgaon Govt. Primary School: Village label 83-725, BBS Small Area Atlas 2017
 - Nawab Faizunnessa and Badrunnessa High School: Paschimgaon, where the upazila portal shows its buildings; the plot is our choice. Its look follows photographs on the upazila portal. The plot it stands on in the game is our choice.
 - Ashwadia Ideal High School: Village label 17-950, BBS Small Area Atlas 2017
 - Jyotipal Mahathero Buddhist Orphanage High School: Listing of the Buddhist Education Foundation on Baraigaon Road; the school itself is not mapped.
@@ -76,9 +58,7 @@ Openly licensed photographs were found for 6 subjects (33 pictures). **No openly
 - Mohanpur Alim Madrasah: Village label 17-627, BBS Small Area Atlas 2017
 - Bizra Naziria Fazil Madrasah: Village label 17-164, BBS Small Area Atlas 2017
 - Pashapur Women's Dakhil Madrasah: Village label 63-695, BBS Small Area Atlas 2017
-- Kaliapur Alim Madrasah: LGED madrasah symbol 280 m from Kaliapur village on OpenStreetMap.
 - Aushpara Fazil Madrasah: Village label 63-041, BBS Small Area Atlas 2017
-- M.A. Bari Dakhil Madrasah: Village label 77-414, BBS Small Area Atlas 2017
 - Mojaddedia Barakatia Dakhil Madrasah: Village label 87-093, BBS Small Area Atlas 2017
 - Fulgaon Fazil Madrasah: Village label 52-745, BBS Small Area Atlas 2017
 - Chilain Alim Madrasah: Village label 84-233, BBS Small Area Atlas 2017

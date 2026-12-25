@@ -2,7 +2,7 @@
 
 A 3D open-world motorcycle game for the browser, set in Laksam Upazila, Cumilla, Bangladesh. Play it at https://laksam-rider.vercel.app
 
-The map covers the municipality and all eight unions as one connected world at 1:1 scale: about 600 km of roads, 110,000 building footprints, the railways, the Dakatia, canals and ponds, and 208 named places, among them the schools, colleges and madrasahs on the official list.
+The map covers the municipality and all eight unions as one connected world at 1:1 scale: about 600 km of roads, 110,000 building footprints, the railways, the Dakatia, canals and ponds, and 215 named places, among them the schools, colleges and madrasahs on the official list.
 How buildings look, shop names, trees, people and traffic are modelled. [docs/MAP_VERIFICATION.md](docs/MAP_VERIFICATION.md) lists the coverage of each union, what is real, what is modelled and what is missing.
 
 ## Map credits
@@ -68,7 +68,7 @@ npm run map:build              # rebuild the map from the extracts in tools/map/
 bash tools/map/fetch.sh        # how to download fresh extracts
 ```
 
-Places in `places.ts` name their source: an OpenStreetMap object (`osm:`) or an Overture listing (`ov:`). Schools and offices come from `tools/institutions/list.mjs`; run `npm run data:institutions` after a change, never edit `institutions.ts` by hand. Leave the source empty if the position is a guess; the map then draws it as approximate.
+Places in `places.ts` name their source: an OpenStreetMap object (`osm:`) or an Overture listing (`ov:`). Which positions are verified, and against what, is in `LAKSAM_POSITION_CHECK.md`. Schools and offices come from `tools/institutions/list.mjs`; run `npm run data:institutions` after a change, never edit `institutions.ts` by hand. Leave the source empty if the position is a guess; the map then draws it as approximate.
 
 ## Tests
 

@@ -50,9 +50,9 @@ Colour, floors, roof, features and confidence are recorded per picture in `index
 - **Mudaffarganj: Kaliapur**: 3 kept
 - **Chondipur; which village of that name is not confirmed**: 3 kept
 
-## Seen on government portals, not kept
+## Only looked at, not kept
 
-These 23 photographs were only looked at. They stay under the copyright of the portals, so they are listed by address in `index.json` under `viewOnly` and no copy is stored here.
+These 31 entries were only looked at. They stay under the copyright of the portals, the college, the newspapers and the photographers, so they are listed by address in `index.json` under `viewOnly` and no copy is stored here.
 
 | Place in the game | Where | What it shows |
 |---|---|---|
@@ -79,6 +79,14 @@ These 23 photographs were only looked at. They stay under the copyright of the p
 | baraigongirls | Bakoi: Boroigaon | [two white storeys with blue slab edges](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bakoiup-comilla/2024/12/c0f7efea9115409cba8b48b06c7097cf.jpg) |
 | none | Uttarda | [narrow tarred lane beside a canal](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-uttardaup-comilla/2024/12/008375f5a08041baa293495403d82090.jpg) |
 | none | Uttarda | [brick lane in the monsoon](https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-uttardaup-comilla/2024/12/e44f09f8e6bb4459aea0c27ccd9bc7a5.jpg) |
+| agtower | Laksam town: Daulatganj Bazar, Chauddagram road | [AG Tower front: white scored portal with steps, glazed shops under a green bank sign, red supermarket entrance](https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115) |
+| pilotmarket | Laksam town: Chauddagram road, Pilot School Market | [two-storey concrete block, grey bank sign, red restaurant board with green light](https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115) |
+| none | Laksam town: Daulatganj Bazar | [orange showroom with gabled stair tower and red sign bands; model for the showroom type of shop-house, its plot is not known](https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115) |
+| collegeblock | Laksam town: Nawab Faizunnesa Government College | [six-storey white and red block with central porch; older cream arcaded range](https://nfgc.edu.bd) |
+| none | Mudaffarganj bazaar, May 2026 | [long white two-storey row, green shutters, tin stalls, dirt verge; looked at, not modelled](https://www.bssnews.net/bangla/national/307141) |
+| none | Mudaffarganj bazaar | [bazaar street; looked at, not modelled](https://dailyinqilab.com/bangladesh/news/915542) |
+| none | Mudaffarganj bazaar | [bazaar street; looked at, not modelled](https://www.prothomalo.com/bangladesh/district/sv89mf0a4z) |
+| none | Laksam bypass, July 2026 | [dense glass-fronted clothing shops, tarpaulins, trucks, autorickshaws; looked at, not modelled](https://dailyinqilab.com/bangladesh/news/894396) |
 
 ## Still missing
 

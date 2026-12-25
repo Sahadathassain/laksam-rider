@@ -654,7 +654,7 @@
     }
   ],
   "viewOnly": {
-    "note": "Photographs on government portals, looked at in the browser and not kept, copied or used as textures. All rights stay with the portals. No capture dates are given there.",
+    "note": "Photographs on government portals, a college website, news sites and a photo-walk post, looked at in the browser and not kept, copied or used as textures. All rights stay with their owners. No capture dates are given for the portal pictures.",
     "references": [
       {
         "subject": "chandpuri",
@@ -793,6 +793,54 @@
         "section": "Uttarda",
         "features": "brick lane in the monsoon",
         "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-uttardaup-comilla/2024/12/e44f09f8e6bb4459aea0c27ccd9bc7a5.jpg"
+      },
+      {
+        "subject": "agtower",
+        "section": "Laksam town: Daulatganj Bazar, Chauddagram road",
+        "features": "AG Tower front: white scored portal with steps, glazed shops under a green bank sign, red supermarket entrance",
+        "page": "https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115"
+      },
+      {
+        "subject": "pilotmarket",
+        "section": "Laksam town: Chauddagram road, Pilot School Market",
+        "features": "two-storey concrete block, grey bank sign, red restaurant board with green light",
+        "page": "https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115"
+      },
+      {
+        "subject": null,
+        "section": "Laksam town: Daulatganj Bazar",
+        "features": "orange showroom with gabled stair tower and red sign bands; model for the showroom type of shop-house, its plot is not known",
+        "page": "https://www.localguidesconnect.com/t/my-solo-photo-walk-google-maps-contributions-episode-02-laksam-cumilla/592115"
+      },
+      {
+        "subject": "collegeblock",
+        "section": "Laksam town: Nawab Faizunnesa Government College",
+        "features": "six-storey white and red block with central porch; older cream arcaded range",
+        "page": "https://nfgc.edu.bd"
+      },
+      {
+        "subject": null,
+        "section": "Mudaffarganj bazaar, May 2026",
+        "features": "long white two-storey row, green shutters, tin stalls, dirt verge; looked at, not modelled",
+        "page": "https://www.bssnews.net/bangla/national/307141"
+      },
+      {
+        "subject": null,
+        "section": "Mudaffarganj bazaar",
+        "features": "bazaar street; looked at, not modelled",
+        "page": "https://dailyinqilab.com/bangladesh/news/915542"
+      },
+      {
+        "subject": null,
+        "section": "Mudaffarganj bazaar",
+        "features": "bazaar street; looked at, not modelled",
+        "page": "https://www.prothomalo.com/bangladesh/district/sv89mf0a4z"
+      },
+      {
+        "subject": null,
+        "section": "Laksam bypass, July 2026",
+        "features": "dense glass-fronted clothing shops, tarpaulins, trucks, autorickshaws; looked at, not modelled",
+        "page": "https://dailyinqilab.com/bangladesh/news/894396"
       }
     ]
   }

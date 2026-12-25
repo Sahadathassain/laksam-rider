@@ -11,6 +11,7 @@ import { ghat, institution, landmarks, shed, shelter, vendor } from './landmarks
 import { PLACES, zoneAt } from './mapData.ts';
 import { BANDS, PAINT, shopHouse } from './shophouse.ts';
 import { REAL } from './realsites.ts';
+import { FRONT } from './townfronts.ts';
 import { academy, gateOnly, lookOf, yard } from './schools.ts';
 import { pondDist, type Plot, type TerrainModel } from './Terrain.ts';
 
@@ -425,7 +426,8 @@ export class Buildings {
     const [id, kind, x, z, w, d, rot, depth] = s;
     const f = { x, z, w, d, rot };
     const sign = `plate_${id}`;
-    if (REAL[id]) REAL[id](this, f, depth, sign);
+    if (FRONT[id]) FRONT[id](this, f, sign);
+    else if (REAL[id]) REAL[id](this, f, depth, sign);
     else if (kind === 'mosque') this.mosque(x, z, rot, Math.min(w, d) > 15);
     else if (kind === 'temple') this.temple(f, sign);
     else if (kind === 'station') institution(this, f, 1, 0xf0e0b8, 0xa8412f, sign, 'names');

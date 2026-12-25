@@ -3,6 +3,7 @@
   "coordinates": "WGS 84",
   "locationStatusMeaning": {
     "exact": "Exact: mapped on OpenStreetMap",
+    "surveyed": "Surveyed: GPS reading at the school, government survey of 2006",
     "listed": "Listed: position of a public listing, usually within tens of metres",
     "approximate": "Approximate",
     "village": "Village only: the marker shows the village or compound, not the building",

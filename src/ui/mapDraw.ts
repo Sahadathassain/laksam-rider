@@ -32,7 +32,7 @@ export const FILTERS: PlaceKind[] = ['primary', 'high', 'college', 'madrasa', 'g
 const glyphs = new Map<PlaceKind, Path2D>();
 /** A marker of `r` metres: round and solid for a known position, square for an approximate one, a dashed ring where only the village is known. */
 export function drawPlace(x: CanvasRenderingContext2D, px: number, pz: number, r: number, u: number, kind: PlaceKind, conf: Conf, ring: string) {
-  const sure = conf === 'exact' || conf === 'listed';
+  const sure = conf === 'exact' || conf === 'surveyed' || conf === 'listed';
   x.beginPath();
   if (conf === 'approximate') x.rect(px - r * 0.92, pz - r * 0.92, r * 1.84, r * 1.84);
   else x.arc(px, pz, r, 0, 7);

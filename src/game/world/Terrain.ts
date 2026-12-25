@@ -9,7 +9,8 @@ import type { Layout } from './Layout.ts';
 import type { Textures } from './textures.ts';
 import { OSM_AREAS } from './osmData.ts';
 
-const GROUNDS = [OSM_AREAS.nawab, OSM_AREAS.hospital, OSM_AREAS.stadium];
+// The last one is the college playground, OpenStreetMap way 432344873.
+const GROUNDS = [OSM_AREAS.nawab, OSM_AREAS.hospital, OSM_AREAS.stadium, [-776, 1425, 74, 74, 0]];
 
 /** Real ponds carry their mapped outline; small homestead ponds are modelled ellipses. */
 export interface Pond { x: number; z: number; r: number; sq: number; a: number; name?: string; poly?: number[][] }
