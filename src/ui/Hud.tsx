@@ -3,7 +3,8 @@ import type { Game } from '../game/Game.ts';
 import { clock } from '../game/modes/Missions.ts';
 import { hud, store, useStore } from '../game/store.ts';
 import { Arrow } from './kit.tsx';
-import { drawMap, drawRider, drawRoute, KIND } from './mapDraw.ts';
+import { INFO } from '../game/world/institutions.ts';
+import { drawMap, drawPlace, drawRider, drawRoute } from './mapDraw.ts';
 
 const A0 = -220;
 const SWEEP = 260;
@@ -73,13 +74,12 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
       drawRoute(x, hud.route, 8);
       for (const p of game.world.places) {
         if (Math.abs(p.x - hud.x) > 260 || Math.abs(p.z - hud.z) > 260) continue;
-        x.beginPath();
-        x.arc(p.x, p.z, 9, 0, 7);
-        x.fillStyle = KIND[p.kind][0];
-        x.fill();
-        x.lineWidth = 4;
-        x.strokeStyle = store.get().found.includes(p.id) ? '#f5b81c' : '#fff';
-        x.stroke();
+        // Markers stay upright while the map turns.
+        x.save();
+        x.translate(p.x, p.z);
+        x.rotate(Math.PI - hud.heading);
+        drawPlace(x, 0, 0, 12, 1, p.kind, INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate'), store.get().found.includes(p.id) ? '#f5b81c' : '#fff');
+        x.restore();
       }
       if (hud.target) {
         x.beginPath();

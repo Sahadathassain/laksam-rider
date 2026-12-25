@@ -11,6 +11,7 @@ import { buildProps, buildSignals, planSigns } from './props.ts';
 import { RegionIndex, type Region } from './region.ts';
 import { buildRails, buildRoads } from './roads.ts';
 import { CN, TerrainModel, type Ground } from './Terrain.ts';
+import { yardOf } from './schools.ts';
 import { plant, type Trees } from './Vegetation.ts';
 
 export const TAGS = ['wall', 'pole', 'tree', 'rail', 'platform', 'stall', 'animal', 'vehicle', 'train', 'gate'];
@@ -51,6 +52,7 @@ export class Generator {
   private url: string;
   private tiles = new Map<string, Promise<void>>();
   private homes = new Map<string, PlotB[]>();
+  private yards: Box[] = [];
 
   constructor(atlas: AtlasInfo, url: string, L = new Layout()) {
     this.L = L;
@@ -59,7 +61,14 @@ export class Generator {
     this.atlas = atlas;
     this.url = url;
     this.signs = planSigns(L, atlas.uv);
-    for (const [, , x, z, w, d, rot] of SITES) this.T.plots.add({ x, z, w, d, rot, c: Math.cos(rot), s: Math.sin(rot) }, x, z, Math.hypot(w, d) / 2 + 16);
+    const plot = (x: number, z: number, w: number, d: number, rot: number) => this.T.plots.add({ x, z, w, d, rot, c: Math.cos(rot), s: Math.sin(rot) }, x, z, Math.hypot(w, d) / 2 + 16);
+    for (const [, , x, z, w, d, rot, depth] of SITES) {
+      plot(x, z, w, d, rot);
+      if (!depth) continue;
+      const y = yardOf(x, z, w, d, rot, depth);
+      plot(y.x, y.z, y.w, y.d, rot);
+      this.yards.push(makeBox(y.x, y.z, y.w + 0.6, y.d + 0.6, rot));
+    }
   }
 
   /** Real building footprints come in 2 km files, fetched the first time a square near them is built. */
@@ -129,6 +138,8 @@ export class Generator {
       }
     }
     for (const s of SITES) if (!reg.has(s[2], s[3])) ghosts.add(makeBox(s[2], s[3], s[4], s[5], s[6]));
+    // Trees and stalls keep out of school yards, whichever square those belong to.
+    ghosts.reserved = this.yards.filter((y) => y.x > reg.x0 - y.r && y.x < reg.x1 + y.r && y.z > reg.z0 - y.r && y.z < reg.z1 + y.r);
     buildRoads(b, L, col, reg);
     buildRails(b, L, col, reg);
     const homes = this.homes.get(`${ci}|${cj}`) ?? [];

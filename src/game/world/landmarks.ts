@@ -47,19 +47,44 @@ export function station(B: Buildings) {
   b.box('plaster', 0, -0.3, 0, W, 5.3, D, CREAM);
   b.box('brick', 0, -0.3, 0, W + 0.16, 1.4, D + 0.16, 0xffffff, 0.8);
   b.box('plaster', 0, 5, 0, W + 1.2, 0.4, D + 1.2, RED);
-  const pw = 16;
-  b.box('plaster', 0, 5.4, D / 2 - 0.4, pw, 2.7, 0.8, CREAM);
-  b.tri('plaster', [-pw / 2, 8.1, D / 2], [pw / 2, 8.1, D / 2], [0, 10.2, D / 2], RED);
-  b.tri('plaster', [pw / 2, 8.1, D / 2 - 0.8], [-pw / 2, 8.1, D / 2 - 0.8], [0, 10.2, D / 2 - 0.8], RED);
-  B.img('station', 0, 5.7, D / 2 + 0.05, 13.4, 2, 'lit');
+  // Photos of 2021: a flat concrete canopy on round columns, the blue name board on its edge, two dark arched vaults behind.
+  const pw = 30;
+  const pz = D / 2 + 2.1;
+  b.box('plaster', 0, 4.1, pz, pw, 1.05, 4.6, CREAM, 0.25, false);
+  b.box('plaster', 0, 5.15, pz, pw + 0.5, 0.18, 4.9, 0xb9ae96, 0.25, false);
+  B.img('station', -1, 5.35, pz + 2.35, 12.6, 1.9, 'lit');
+  b.box('plain', -1, 5.3, pz + 2.24, 12.9, 2.05, 0.14, 0x2b3a44);
+  for (const vx of [3.4, 10.6]) {
+    for (const s of [1, -1]) b.geo('plain', new THREE.CircleGeometry(3.3, 18, 0, Math.PI), new THREE.Matrix4().makeRotationY(s > 0 ? 0 : Math.PI).setPosition(vx, 5.4, s * 3.2), 0x2c3338);
+    b.geo('tin', new THREE.CylinderGeometry(3.35, 3.35, 6.4, 18, 1, true, -Math.PI / 2, Math.PI), new THREE.Matrix4().makeRotationX(-Math.PI / 2).setPosition(vx, 5.4, 0), 0x8f979a);
+    for (let i = 1; i < 6; i++) b.bar('plain', [vx, 5.4, 3.24], [vx + 3.3 * Math.cos((i * Math.PI) / 6), 5.4 + 3.3 * Math.sin((i * Math.PI) / 6), 3.24], 0.04, 0x9aa2a6, 4);
+  }
+  // The freedom fighter on his black plinth, and the big screen beside him.
+  {
+    const [sx, sz] = world(st, -9, 11);
+    B.col.add(makeBox(sx, sz, 2, 2, st.rot, -1, 5));
+    b.box('plaster', -9, 0, 11, 2.2, 0.9, 2.2, 0x8d4a3a);
+    b.box('plain', -9, 0.9, 11, 1.25, 3.3, 1.25, 0x1b2024);
+    const white = 0xece7da;
+    b.bar('plaster', [-9.1, 4.2, 11], [-9, 5.15, 11], 0.13, white, 6);
+    b.bar('plaster', [-8.55, 4.35, 10.7], [-8.95, 5.15, 11], 0.13, white, 6);
+    b.cyl('plaster', -9, 5.1, 11, 0.27, 0.2, 0.85, 8, white);
+    b.geo('plaster', new THREE.SphereGeometry(0.19, 8, 6), new THREE.Matrix4().makeTranslation(-9, 6.2, 11), white);
+    b.bar('plaster', [-9.25, 5.8, 11], [-9.45, 5.35, 11.45], 0.07, white, 5);
+    b.bar('plaster', [-8.75, 5.8, 11], [-8.9, 5.35, 11.45], 0.07, white, 5);
+    b.bar('plain', [-9.9, 5.15, 11.5], [-8.4, 5.55, 11.5], 0.045, 0x5a4632, 5);
+    const [tx, tz] = world(st, -16, 10.5);
+    B.col.add(makeBox(tx, tz, 0.8, 0.8, st.rot, -1, 5));
+    b.cyl('plain', -16, 0, 10.5, 0.24, 0.28, 4.2, 10, 0xc9ced0);
+    b.box('plain', -16, 4.2, 10.5, 5.6, 3.3, 0.4, 0x343c42, 0.25, false);
+  }
   for (let i = 0; i < 19; i++) {
     const x = (i - 9) * 3.85;
     b.box('plaster', x + 1.92, 0, D / 2 + 0.12, 0.55, 5, 0.35, RED);
     if (Math.abs(i - 9) < 2) B.img(i === 9 ? 'door' : 'window', x, 0.1, D / 2 + 0.05, 2.3, 3, 'lit');
     else B.img('window', x, 1.4, D / 2 + 0.05, 1.7, 2.2, i % 3 ? 'atlas' : 'windowLit');
   }
-  b.box('tin', 0, 3.7, D / 2 + 1.5, 26, 0.12, 3, 0xb35a42, 0.6, false);
-  for (let i = 0; i < 6; i++) b.cyl('plaster', (i - 2.5) * 4.9, 0, D / 2 + 2.8, 0.16, 0.2, 3.75, 10, RED);
+  for (let i = 0; i < 7; i++) b.cyl('plaster', (i - 3) * 4.6, 0, D / 2 + 3.6, 0.32, 0.36, 4.1, 12, 0xd9ceb4);
   // Paved forecourt with a CNG and rickshaw stand.
   b.quad('asphalt', [-W / 2, 0.16, 13], [W / 2, 0.16, 13], [W / 2, 0.16, D / 2], [-W / 2, 0.16, D / 2], 0xd8d0c0, [0, 0, W * 0.16, 1.4]);
   for (let i = 0; i < 7; i++) {
@@ -315,7 +340,8 @@ function nawabHouse(B: Buildings) {
   const spot = B.find(f.x, f.z, f.w, f.d + 6, f.rot, 1);
   if (spot) [f.x, f.z] = spot;
   B.place(f.x, f.z, f.w, f.d + 2, f.rot, 12);
-  const wall = 0xd99a78;
+  // Photos of 2013 and 2017: salmon-pink plaster, blue shutters, a crest over the middle and a porch at the right.
+  const wall = 0xd98f80;
   const white = 0xf5ead2;
   const W = f.w;
   b.box('plaster', 0, -0.4, 0.6, W + 2, 1.1, 17, 0xb7a68c);
@@ -332,17 +358,20 @@ function nawabHouse(B: Buildings) {
     if (i % 2 === 0) b.cyl('plaster', cx, 10.1, 6.3, 0.05, 0.28, 1.1, 8, white);
   }
   b.box('plaster', 0, 10.1, 6.3, W, 0.5, 0.35, white);
+  b.tri('plaster', [-4.2, 10.6, 6.5], [4.2, 10.6, 6.5], [0, 13, 6.5], wall);
+  b.tri('plaster', [4.2, 10.6, 6.2], [-4.2, 10.6, 6.2], [0, 13, 6.2], wall);
+  b.cyl('plaster', 0, 12.7, 6.35, 0.05, 0.3, 1.3, 8, white);
+  for (let i = 0; i < 13; i++) for (const s of [-1, 1]) b.box('plain', (i - 6) * 3 + s * 0.95, 6.5, 6.6, 0.45, 2.3, 0.06, 0x2f6f9a, 0.25, false);
+  for (const px of [12, 18]) for (const pz of [7.6, 10]) b.box('plaster', px, 0.4, pz, 0.7, 4.3, 0.7, wall);
+  b.box('plaster', 15, 4.6, 8.6, 7.4, 0.5, 4.2, white, 0.25, false);
   for (let i = 0; i < 13; i++) for (const y of [1.7, 6.5]) {
     const cx = (i - 6) * 3;
     b.quad('atlas', [cx + 0.7, y, -6.54], [cx - 0.7, y, -6.54], [cx - 0.7, y + 2.3, -6.54], [cx + 0.7, y + 2.3, -6.54], 0xffffff, B.atlas.uv.window);
     if (y < 2) b.box('plaster', cx + 1.5, 0.7, -6.62, 0.4, 9.2, 0.3, white);
   }
-  for (const px of [-4.4, -1.6, 1.6, 4.4]) b.cyl('plaster', px, 0.7, 9.4, 0.36, 0.42, 4.6, 14, white);
-  b.box('plaster', 0, 5.3, 8, 10.6, 0.6, 3.6, white, 0.25, false);
-  b.tri('plaster', [-5.3, 5.9, 9.8], [5.3, 5.9, 9.8], [0, 7.8, 9.8], wall);
-  B.img('nawab', 0, 5.36, 9.83, 4.6, 0.5, 'lit');
-  const [px, pz] = world(f, 0, 9);
-  B.col.add(makeBox(px, pz, 10, 2.4, f.rot, -3, 6));
+  B.img('nawab', 0, 5.12, 6.95, 4.6, 0.42, 'lit');
+  const [px, pz] = world(f, 15, 8.8);
+  B.col.add(makeBox(px, pz, 7, 3.4, f.rot, -3, 5));
   compound(B, g, 0xd9a98a, 'nawab', 8);
 }
 
@@ -353,7 +382,8 @@ export function landmarks(B: Buildings) {
   stadium(B);
   terminal(B);
   const m = facing(B, OSM_AREAS.mosque);
-  B.mosque(m.x, m.z, m.rot, true);
+  // Photo of 2025: blue-grey walls, red bands, green domes, short corner turrets.
+  B.mosque(m.x, m.z, m.rot, true, 1, { wall: 0x9aa6b8, dome: 0x2f7d46, band: 0xc4475c });
   // The village mosque at Gondamara stands on its own mapped footprint.
   const g = facing(B, OSM_AREAS.gondamara);
   B.mosque(g.x, g.z, g.rot, false);

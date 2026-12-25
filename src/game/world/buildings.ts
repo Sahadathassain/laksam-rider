@@ -9,6 +9,7 @@ import type { Edge, Layout } from './Layout.ts';
 import { zonesIn, type Region } from './region.ts';
 import { ghat, institution, landmarks, shed, shelter, vendor } from './landmarks.ts';
 import { PLACES, zoneAt } from './mapData.ts';
+import { academy, gateOnly, lookOf, yard } from './schools.ts';
 import { pondDist, type Plot, type TerrainModel } from './Terrain.ts';
 
 type V3 = [number, number, number];
@@ -286,14 +287,15 @@ export class Buildings {
     }
   }
 
-  mosque(x: number, z: number, rot: number, big: boolean, k = 1) {
+  mosque(x: number, z: number, rot: number, big: boolean, k = 1, dress?: { wall: number; dome: number; band: number }) {
     const { b } = this;
     const w = (big ? 17 : 11) * k;
     const d = (big ? 15 : 10) * k;
     const h = big ? 6 : 4.4;
     this.place(x, z, w, d + 3, rot, 16);
-    const wall = big ? 0xf4f4ec : 0xe6f0e4;
-    const green = 0x1f7a55;
+    const wall = dress?.wall ?? (big ? 0xf4f4ec : 0xe6f0e4);
+    const green = dress?.band ?? 0x1f7a55;
+    const cap = dress?.dome ?? green;
     if (b.lvl !== 'A') b.lvl = 'B';
     b.box('plaster', 0, -0.4, 1, w + 1.4, 0.9, d + 3.6, 0xbab4a4);
     b.box('plaster', 0, 0.5, 0, w, h, d, wall);
@@ -318,16 +320,19 @@ export class Buildings {
       const pts = [[1, 0], [1.08, 0.22], [1.06, 0.48], [0.88, 0.8], [0.55, 1.08], [0.22, 1.27], [0.06, 1.42], [0.03, 1.75], [0, 1.8]].map(([a, c]) => new THREE.Vector2(a * r, c * r));
       b.geo('plaster', new THREE.LatheGeometry(pts, 18), new THREE.Matrix4().makeTranslation(dx, dy + r * 0.4, dz), color);
     };
-    dome(0, h + 0.8, 0, big ? 3 : 1.9, green);
-    if (big) for (const s of [-1, 1]) dome(s * 5.6, h + 0.8, 0, 1.6, green);
+    // The Nawab's mosque has ten domes in rows; the usual big mosque three.
+    if (dress) for (let i = 0; i < 10; i++) dome(((i % 5) - 2) * 3.1, h + 0.8, i < 5 ? 2.6 : -2.8, i % 5 === 2 ? 1.6 : 1.3, cap);
+    else dome(0, h + 0.8, 0, big ? 3 : 1.9, cap);
+    if (big && !dress) for (const s of [-1, 1]) dome(s * 5.6, h + 0.8, 0, 1.6, cap);
     for (const [sx, sz] of big ? [[-1, 1], [1, 1], [-1, -1], [1, -1]] : [[1, 1]]) {
       const mx = sx * (w / 2 - 0.3);
       const mz = sz * (d / 2 - 0.3);
-      const mh = big && sz > 0 ? 15 : h + 3.6;
+      const mh = dress ? h + 3.2 : big && sz > 0 ? 15 : h + 3.6;
       b.cyl('plaster', mx, 0.4, mz, 0.65, 0.85, mh, 10, wall);
       b.cyl('plaster', mx, mh * 0.72, mz, 1.1, 0.9, 0.35, 10, green);
       b.cyl('plaster', mx, mh, mz, 1.1, 0.9, 0.35, 10, green);
-      dome(mx, mh + 0.35, mz, 0.7, green);
+      dome(mx, mh + 0.35, mz, 0.7, cap);
+      if (dress) b.cyl('plain', mx, mh + 1.5, mz, 0.02, 0.09, 1.3, 6, 0xd8b04a);
     }
     if (b.lvl === 'B') b.lvl = 'N';
   }
@@ -481,15 +486,18 @@ export class Buildings {
 
   /** Named schools, offices, hospitals and places of worship, on a real footprint where one is mapped. */
   private site(s: (typeof SITES)[number]) {
-    const { rng } = this;
-    const [id, kind, x, z, w, d, rot] = s;
+    const [id, kind, x, z, w, d, rot, depth] = s;
     const f = { x, z, w, d, rot };
     const sign = `plate_${id}`;
     if (kind === 'mosque') this.mosque(x, z, rot, Math.min(w, d) > 15);
     else if (kind === 'temple') this.temple(f, sign);
     else if (kind === 'station') institution(this, f, 1, 0xf0e0b8, 0xa8412f, sign, 'names');
-    else if (kind === 'office') institution(this, f, 2, rng.pick([0xf2efe4, 0xdfe8ea]), 0x3f7a8a, sign, 'names');
-    else institution(this, f, Math.min(w, d) > 9 ? 3 : 2, rng.pick([0xf0d98a, 0xe9dcc0, 0xcfe0c4]), rng.pick([0x8a3b45, 0x3f7a61]), sign, 'names');
+    else {
+      const look = lookOf(id, kind, SITES.filter((k) => k[1] === kind).indexOf(s));
+      academy(this, f, look, sign);
+      if (depth) yard(this, f, depth, look, kind, sign);
+      else if (look.steel) gateOnly(this, f, sign);
+    }
   }
 
   /** White-washed shrine: a pillared hall with a ribbed spire behind it. */

@@ -3,8 +3,10 @@ import type { Game } from '../game/Game.ts';
 import { hud, store, useStore } from '../game/store.ts';
 import { BUILT } from '../game/world/derived.ts';
 import { countFound, toGeo, UNIONS, X0, X1, Z0, Z1, type Place } from '../game/world/mapData.ts';
+import { INFO, UNPLACED, type Conf } from '../game/world/institutions.ts';
+import type { PlaceKind } from '../game/world/places.ts';
 import { Panel } from './kit.tsx';
-import { CLOSE, drawMap, drawRider, drawRoute, drawUnions, KIND, MAP } from './mapDraw.ts';
+import { CLOSE, drawMap, drawPlace, drawRider, drawRoute, drawUnions, FILTERS, ICON, KIND, MAP } from './mapDraw.ts';
 
 const FONT = '"Anek Bangla Variable"';
 /** Named first when the whole map is on screen. */
@@ -14,6 +16,21 @@ const CZ = (Z0 + Z1) / 2;
 const fitOf = (c: HTMLCanvasElement) => Math.min(c.clientWidth / (X1 - X0), c.clientHeight / (Z1 - Z0));
 const UNION = new Map(UNIONS.map((u) => [u.id as string, u]));
 const unionOf = (p: Place) => p.union ?? 'municipality';
+const confOf = (p: Place): Conf => INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate');
+const WHERE: Record<Conf, string> = {
+  exact: 'Position from OpenStreetMap.',
+  listed: 'Position from public listings, within some tens of metres.',
+  approximate: 'Approximate position.',
+  village: 'Exact position not known: the marker shows only its village or compound.',
+};
+function Mark({ kind, conf, on }: { kind: PlaceKind; conf?: Conf; on?: boolean }) {
+  const sure = conf === 'exact' || conf === 'listed';
+  return (
+    <span className={`grid size-7 shrink-0 place-items-center border-2 ${conf === 'approximate' ? 'rounded-[3px]' : 'rounded-full'} ${sure ? '' : 'border-dashed'} ${on ? 'border-gold' : 'border-white'}`} style={{ background: KIND[kind][0] }} aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="size-4" fill="#fff" fillRule="evenodd"><path d={ICON[kind]} /></svg>
+    </span>
+  );
+}
 const fold = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
 export function MapScreen({ game }: { game: Game }) {
@@ -24,6 +41,7 @@ export function MapScreen({ game }: { game: Game }) {
   const [pick, setPick] = useState<Place | null>(null);
   const [area, setArea] = useState<string | null>(null);
   const [find, setFind] = useState('');
+  const [only, setOnly] = useState<PlaceKind | null>(null);
   const places = game.world.places;
   const riding = s.back === 'paused' || s.back === 'play';
   const canSet = riding && s.mode === 'free';
@@ -103,26 +121,29 @@ export function MapScreen({ game }: { game: Game }) {
       text(label, mx, mz, 15, k.id === area ? '#ffd24a' : '#fff', '#0a1711');
     }
     // From far out only the main places are marked, so the roads stay readable.
-    const order = [...places].filter((p) => inView(p.x, p.z) && (v.k >= 0.14 || p === pick || s.found.includes(p.id) || MAJOR.has(p.id) || p.kind === 'market' || p.kind === 'transport')).sort((a, b) => Number(b === pick) - Number(a === pick) || Number(!!b.bn && MAJOR.has(b.id)) - Number(!!a.bn && MAJOR.has(a.id)));
+    const order = [...places].filter((p) => inView(p.x, p.z) && (only ? p.kind === only || p === pick : v.k >= 0.14 || p === pick || s.found.includes(p.id) || MAJOR.has(p.id) || p.kind === 'market' || p.kind === 'railway')).sort((a, b) => Number(b === pick) - Number(a === pick) || Number(!!b.bn && MAJOR.has(b.id)) - Number(!!a.bn && MAJOR.has(a.id)));
     for (const p of order) {
       const on = s.found.includes(p.id);
-      const r = (pick === p ? 10 : v.k < 0.1 ? 4.5 : 7) * u;
-      x.beginPath();
-      if (p.osm || p.ov) x.arc(p.x, p.z, r, 0, 7);
-      else x.rect(p.x - r, p.z - r, r * 2, r * 2);
-      x.fillStyle = KIND[p.kind][0];
-      x.fill();
-      x.lineWidth = 3 * u;
-      x.strokeStyle = on ? '#f5b81c' : '#fff';
-      x.setLineDash(p.osm || p.ov ? [] : [4 * u, 3 * u]);
-      x.stroke();
+      const conf = confOf(p);
+      const r = (pick === p ? 14 : v.k < 0.1 ? (only ? 7 : 4.5) : 10) * u;
+      if (pick === p && (conf === 'village' || conf === 'approximate')) {
+        // How far off the marker may be.
+        x.beginPath();
+        x.arc(p.x, p.z, INFO[p.id]?.acc ?? 200, 0, 7);
+        x.fillStyle = 'rgba(255,255,255,.2)';
+        x.fill();
+      }
+      drawPlace(x, p.x, p.z, r, u, p.kind, conf, on ? '#f5b81c' : '#fff');
       const right = (p.x - v.x) * v.k > W * 0.12;
       x.font = `700 ${14 * u}px ${FONT}`;
-      const tw = x.measureText(p.name).width + 20 * u;
-      const box = [right ? p.x - tw : p.x, p.z - 9 * u, right ? p.x : p.x + tw, p.z + 9 * u];
+      const two = pick === p || v.k > 0.45;
+      const tw = Math.max(x.measureText(p.name).width, two ? x.measureText(p.bn).width : 0) + 24 * u;
+      const box = [right ? p.x - tw : p.x, p.z - 9 * u, right ? p.x : p.x + tw, p.z + (two ? 25 : 9) * u];
       if (taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
       taken.push(box);
-      text(p.name, p.x + (right ? -13 : 13) * u, p.z, 14, '#fff', '#0a1711', right ? 'right' : 'left');
+      const tx = p.x + (right ? -1 : 1) * (r + 5 * u);
+      text(p.name, tx, p.z, 14, '#fff', '#0a1711', right ? 'right' : 'left');
+      if (two) text(p.bn, tx, p.z + 16 * u, 13, '#ffd24a', '#0a1711', right ? 'right' : 'left');
     }
     if (goal) {
       x.beginPath();
@@ -144,7 +165,7 @@ export function MapScreen({ game }: { game: Game }) {
     x.textAlign = 'left';
     x.textBaseline = 'alphabetic';
     x.fillText(bar >= 1000 ? `${bar / 1000} km` : `${bar} m`, 16, H - 18);
-  }, [game, places, s.found, w, riding, pick, area]);
+  }, [game, places, s.found, w, riding, pick, area, only]);
   const again = useRef(draw);
   again.current = draw;
 
@@ -168,6 +189,8 @@ export function MapScreen({ game }: { game: Game }) {
   }, [draw]);
 
   // Drag to pan, pinch or wheel to zoom, tap to choose.
+  const now = useRef({ pick, only });
+  now.current = { pick, only };
   useEffect(() => {
     const c = ref.current!;
     const pts = new Map<number, { x: number; y: number }>();
@@ -205,8 +228,11 @@ export function MapScreen({ game }: { game: Game }) {
       const q = at(e);
       const x = v.x + (q.x - c.clientWidth / 2) / v.k;
       const z = v.z + (q.y - c.clientHeight / 2) / v.k;
-      const near = [...places].sort((m, n) => Math.hypot(m.x - x, m.z - z) - Math.hypot(n.x - x, n.z - z))[0];
-      if (Math.hypot(near.x - x, near.z - z) * v.k < 22) {
+      // Several schools can share one village marker: tapping again goes through them.
+      const { pick, only } = now.current;
+      const close = places.filter((m) => (!only || m.kind === only) && Math.hypot(m.x - x, m.z - z) * v.k < 22).sort((m, n) => Math.hypot(m.x - x, m.z - z) - Math.hypot(n.x - x, n.z - z));
+      const near = close[pick && close.includes(pick) ? (close.indexOf(pick) + 1) % close.length : 0];
+      if (near) {
         setPick(near);
         if (canSet) game.setWaypoint({ x: near.x, z: near.z, name: near.name });
         return;
@@ -279,7 +305,12 @@ export function MapScreen({ game }: { game: Game }) {
   };
   const shown = places.filter((p) => {
     const u = UNION.get(unionOf(p));
-    return words.length ? hit(`${p.name} ${p.bn} ${KIND[p.kind][1]} ${u?.name} ${u?.bn}`) : !area || unionOf(p) === area;
+    const i = INFO[p.id];
+    return (!only || p.kind === only) && (words.length ? hit(`${p.name} ${p.bn} ${KIND[p.kind][1]} ${u?.name} ${u?.bn} ${i?.loc ?? ''} ${i?.eiin ?? ''}`) : !area || unionOf(p) === area);
+  });
+  const lost = UNPLACED.filter((p) => {
+    const u = UNION.get(p.union);
+    return (!only || p.kind === only) && (words.length ? hit(`${p.name} ${p.bn} ${KIND[p.kind][1]} ${u?.name} ${u?.bn} ${p.eiin ?? ''}`) : only || area ? !area || p.union === area : false);
   });
   const roadHits = words.length ? roads.filter((r) => hit(r.name)).slice(0, 8) : [];
   const goRoad = (r: { name: string; x: number; z: number }) => {
@@ -317,6 +348,11 @@ export function MapScreen({ game }: { game: Game }) {
               <button key={u.id} aria-pressed={area === u.id} onClick={() => showUnion(u.id)} className={`min-h-11 rounded-md border-2 px-2.5 text-base font-semibold ${area === u.id ? 'border-gold bg-gold text-ink' : 'border-white/60 hover:bg-white/15'}`}>{u.id === 'municipality' ? 'Laksam town' : u.name}</button>
             ))}
           </div>
+          <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Kinds of place">
+            {FILTERS.map((k) => (
+              <button key={k} aria-pressed={only === k} onClick={() => { setOnly(only === k ? null : k); setPick(null); game.audio.ui('click'); }} className={`flex min-h-11 items-center gap-1.5 rounded-md border-2 px-2 text-base font-semibold ${only === k ? 'border-gold bg-gold text-ink' : 'border-white/60 hover:bg-white/15'}`}><Mark kind={k} conf="exact" />{KIND[k][1]}</button>
+            ))}
+          </div>
           {area && UNION.has(area) && (
             <p className="mt-2 text-base leading-snug text-white/90">
               <span lang="bn" className="font-semibold text-gold">{UNION.get(area)!.bn}</span>. {UNION.get(area)!.roadKm.toFixed(0)} km of road, {(BUILT[area]?.[0] ?? 0).toLocaleString('en')} mapped buildings.
@@ -329,7 +365,7 @@ export function MapScreen({ game }: { game: Game }) {
               {roadHits.map((r) => <li key={r.name} className="border-b border-white/30"><button className="flex min-h-11 w-full items-center gap-3 px-2 text-left text-lg font-semibold hover:bg-white/15" onClick={() => goRoad(r)}><span className="h-1.5 w-4 shrink-0 bg-white" aria-hidden="true" />{r.name}</button></li>)}
             </ul>
           )}
-          {!shown.length && !roadHits.length && <p className="mt-3 text-lg">Nothing by that name. Try part of it, in English or Bangla.</p>}
+          {!shown.length && !roadHits.length && !lost.length && <p className="mt-3 text-lg">Nothing by that name. Try part of it, in English or Bangla.</p>}
           <ul className="mt-3 border-t-2 border-white/85">
             {shown.map((p) => {
               const on = s.found.includes(p.id);
@@ -338,7 +374,7 @@ export function MapScreen({ game }: { game: Game }) {
               return (
                 <li key={p.id} className={`border-b border-white/30 ${cur ? 'bg-black/30' : ''}`}>
                   <button className="flex min-h-11 w-full items-center gap-3 px-2 text-left hover:bg-white/15" aria-pressed={cur} onClick={() => show(p)}>
-                    <span className={`size-4 shrink-0 border-[3px] ${p.osm || p.ov ? 'rounded-full' : ''} ${on ? 'border-gold' : 'border-white'}`} style={{ background: KIND[p.kind][0] }} aria-hidden="true" />
+                    <Mark kind={p.kind} conf={confOf(p)} on={on} />
                     <span className="text-lg leading-tight font-semibold">{p.name}</span>
                     <span lang="bn" className="ml-auto text-right text-base text-white/85">{p.bn}</span>
                     <span className="sr-only">{on ? 'Found' : 'Not found yet'}</span>
@@ -346,7 +382,9 @@ export function MapScreen({ game }: { game: Game }) {
                   {pick === p && (
                     <div className="px-2 pb-2 pl-9 text-base leading-snug">
                       <p>{p.note}</p>
-                      <p className="text-white/85">{KIND[p.kind][1]}, {UNION.get(unionOf(p))?.name}. {p.osm ? 'Position from OpenStreetMap.' : p.ov ? 'Position from public listings, within some tens of metres.' : 'Approximate position.'} <span className="tnum">{lat.toFixed(5)}, {lon.toFixed(5)}</span></p>
+                      <p className="text-white/85">{KIND[p.kind][1]}, {UNION.get(unionOf(p))?.name}. {INFO[p.id]?.loc && `Village or area: ${INFO[p.id].loc}. `}{!!INFO[p.id]?.est && `Founded ${INFO[p.id].est}. `}{!!INFO[p.id]?.eiin && `EIIN ${INFO[p.id].eiin}. `}</p>
+                      <p className="text-white/85">{WHERE[confOf(p)]}{!!INFO[p.id]?.acc && INFO[p.id].conf !== 'exact' && ` May be off by up to about ${INFO[p.id].acc} m.`} <span className="tnum">{confOf(p) === 'exact' || confOf(p) === 'listed' ? '' : 'About '}{lat.toFixed(confOf(p) === 'village' ? 3 : 5)}, {lon.toFixed(confOf(p) === 'village' ? 3 : 5)}</span></p>
+                      {INFO[p.id]?.note && <p className="text-white/85">{INFO[p.id].note}</p>}
                       {!open && <button onClick={() => startAt(p)} className="mt-2 min-h-11 rounded-md border-2 border-white/85 px-4 text-lg font-bold hover:bg-white/15">Start here</button>}
                     </div>
                   )}
@@ -354,7 +392,20 @@ export function MapScreen({ game }: { game: Game }) {
               );
             })}
           </ul>
-          <p className="mt-3 text-base leading-snug text-white/85">Round markers have a mapped position. A square, dashed marker is approximate. A gold ring means you have been there. A red cross is a level crossing. Dark shapes are real building outlines; how each building looks, the trees, the animals and the traffic lights are modelled for the game.</p>
+          {lost.length > 0 && (
+            <>
+              <h3 className="mt-4 text-lg font-bold">Position not known</h3>
+              <ul className="mt-1 border-t-2 border-white/85" aria-label="Institutions without a known position">
+                {lost.map((p) => (
+                  <li key={p.id} className="border-b border-white/30 px-2 py-2">
+                    <span className="flex items-center gap-3"><span className="text-lg leading-tight font-semibold">{p.name}</span><span lang="bn" className="ml-auto text-right text-base text-white/85">{p.bn}</span></span>
+                    <span className="block text-base leading-snug text-white/85">{KIND[p.kind][1]}, {UNION.get(p.union)?.name}. {p.eiin && `EIIN ${p.eiin}. `}{p.note} It is not on the map.</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <p className="mt-3 text-base leading-snug text-white/85">Round, solid markers have a mapped position. A square, dashed marker is approximate. A round, dashed marker shows only the village of a school whose exact place is not known, so nothing is built there for it. A gold ring means you have been there. A red cross is a level crossing. Dark shapes are real building outlines; how each building looks, the trees, the animals and the traffic lights are modelled for the game.</p>
         </div>
       </div>
     </Panel>

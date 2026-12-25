@@ -19,7 +19,7 @@ const r = JSON.parse(await page.ev(`(async () => {
     // Draw it too, so the graphics memory in use is real.
     g.renderer.render(g.world.scene, g.camera);
     // The place itself counts as found when the rider reaches the nearest road.
-    const n = g.world.layout.road(p.x, p.z, 600), o = n.ref.path.at(n.s); b.teleport(o.x, o.z, o.heading); await settle(); g.tick(1/60);
+    const n = g.world.layout.road(p.x, p.z, Math.max(600, p.r)), o = n.ref.path.at(n.s); b.teleport(o.x, o.z, o.heading); await settle(); g.tick(1/60);
     out.push({ id: p.id, road: !!road, moved: +moved.toFixed(1), solid: hud0.reduce((a, c) => a + c.boxes.length, 0), found: __store.get().found.includes(p.id) });
     if (out.length % 6 === 0) mem.push([g.world.stream.chunks.size, g.renderer.info.memory.geometries, g.world.colliders.all.size]);
   }

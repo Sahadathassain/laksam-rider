@@ -1,15 +1,61 @@
 import type { World } from '../game/world/World.ts';
 import { TILE, TILES } from '../game/world/derived.ts';
 import { SETTLEMENTS, UNIONS, X0, X1, Z0, Z1 } from '../game/world/mapData.ts';
+import type { Conf } from '../game/world/institutions.ts';
 import type { PlaceKind } from '../game/world/places.ts';
 
 /** Colours shared by the map and its key. */
 export const MAP = { land: '#3f7a45', town: '#8d8a6c', village: '#66894f', water: '#4f9bb0', highway: '#f5b81c', street: '#ffffff', rural: '#dcd9c4', lane: '#a9b48f', rail: '#1b1f22', building: '#5d5a48' };
 /** Marker colour and label for each kind of place, on the map, its list and the minimap. */
 export const KIND: Record<PlaceKind, [string, string]> = {
-  transport: ['#1f5fa8', 'Transport'], market: ['#c0532a', 'Market'], landmark: ['#7b3f8f', 'Landmark'], public: ['#0a7d74', 'Public'],
-  school: ['#8a6d00', 'School'], worship: ['#3d6b1f', 'Worship'], village: ['#59615c', 'Village'],
+  primary: ['#c98500', 'Primary school'], high: ['#b3202a', 'High school'], college: ['#5a2a9c', 'College'], madrasa: ['#0b7a45', 'Madrasah'], government: ['#0a6d8a', 'Government office'], railway: ['#23303a', 'Railway station'],
+  transport: ['#1f5fa8', 'Transport'], market: ['#c0532a', 'Market'], landmark: ['#7b3f8f', 'Landmark'], public: ['#0a7d74', 'Public place'], worship: ['#3d6b1f', 'Worship'], village: ['#59615c', 'Village'],
 };
+
+/** One white glyph per kind on a 24 by 24 grid, filled even-odd; the map draws it on the canvas and the lists as SVG. */
+export const ICON: Record<PlaceKind, string> = {
+  primary: 'M2 5c4-1.6 7-1 9.2 1v13C9 17.4 6 16.8 2 18zM22 5c-4-1.6-7-1-9.2 1v13c2.2-1.6 5.2-2.2 9.2-1z',
+  high: 'M11.2 1h7l-2 2 2 2H12.8v3L22 12v9h-7v-5H9v5H2v-9l9.2-4z',
+  college: 'M12 3 0.5 9 12 15l9-4.7V17h2V9zM5 13.2V17c2 2.2 4.3 3 7 3s5-.8 7-3v-3.8l-7 3.6z',
+  madrasa: 'M12 1c1.5 1 1.5 3 0 4 5 2 7 4.5 7 8h2v9h-6v-3a3 3 0 0 0-6 0v3H3v-9h2c0-3.5 2-6 7-8-1.5-1-1.5-3 0-4z',
+  government: 'M12 2 22 7.5V10H2V7.5zM4 11.5h3V18H4zM10.5 11.5h3V18h-3zM17 11.5h3V18h-3zM2 19.5h20V22H2z',
+  railway: 'M7 2h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3l2.5 4h-3L15 19H9l-1.5 3h-3L7 18a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM7 5v6h10V5zM8 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM16 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',
+  transport: 'M5 3h14a2 2 0 0 1 2 2v13h-2v3h-3v-3H8v3H5v-3H3V5a2 2 0 0 1 2-2zM6 6v6h12V6zM6 14v2h3v-2zM15 14v2h3v-2z',
+  market: 'M4 3h16l2 6a3 3 0 0 1-3 3 3 3 0 0 1-2.3-1 3 3 0 0 1-4.7 0 3 3 0 0 1-4.7 0A3 3 0 0 1 5 12a3 3 0 0 1-3-3zM4 13.5h16V21h-6v-5h-4v5H4z',
+  landmark: 'M12 1.5 15.2 8.6 23 9.4 17.1 14.6 18.8 22.3 12 18.3 5.2 22.3 6.9 14.6 1 9.4 8.8 8.6z',
+  public: 'M4 2h16v20h-6v-5h-4v5H4zM7 5v3h3V5zM14 5v3h3V5zM7 10.5v3h3v-3zM14 10.5v3h3v-3z',
+  worship: 'M12 2c5 3 7 5.5 7 9v11h-4v-4a3 3 0 0 0-6 0v4H5V11c0-3.5 2-6 7-9z',
+  village: 'M12 3 23 12h-3v9h-6v-6h-4v6H4v-9H1z',
+};
+/** Kinds that have a filter button of their own on the map. */
+export const FILTERS: PlaceKind[] = ['primary', 'high', 'college', 'madrasa', 'government', 'railway', 'market', 'landmark'];
+const glyphs = new Map<PlaceKind, Path2D>();
+/** A marker of `r` metres: round and solid for a known position, square for an approximate one, a dashed ring where only the village is known. */
+export function drawPlace(x: CanvasRenderingContext2D, px: number, pz: number, r: number, u: number, kind: PlaceKind, conf: Conf, ring: string) {
+  const sure = conf === 'exact' || conf === 'listed';
+  x.beginPath();
+  if (conf === 'approximate') x.rect(px - r * 0.92, pz - r * 0.92, r * 1.84, r * 1.84);
+  else x.arc(px, pz, r, 0, 7);
+  x.fillStyle = KIND[kind][0];
+  x.globalAlpha = conf === 'village' ? 0.72 : 1;
+  x.fill();
+  x.globalAlpha = 1;
+  x.lineWidth = Math.min(2.6 * u, r * 0.35);
+  x.strokeStyle = ring;
+  x.setLineDash(sure ? [] : [r * 0.5, r * 0.32]);
+  x.stroke();
+  x.setLineDash([]);
+  if (r < 6 * u) return;
+  let g = glyphs.get(kind);
+  if (!g) glyphs.set(kind, (g = new Path2D(ICON[kind])));
+  const k = (r * 1.25) / 24;
+  x.save();
+  x.translate(px - 12 * k, pz - 12 * k);
+  x.scale(k, k);
+  x.fillStyle = '#fff';
+  x.fill(g, 'evenodd');
+  x.restore();
+}
 
 type Line = { count: number; px: ArrayLike<number>; pz: ArrayLike<number> };
 const WIDTH = { highway: 21, town: 14, rural: 9, lane: 5 };

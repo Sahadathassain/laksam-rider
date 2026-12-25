@@ -97,18 +97,18 @@ export const zoneAt = (x: number, z: number, pad = 0) => zones.get(Math.floor(x 
  * from; places without it are approximate, and the map screen says so.
  */
 export const PLACES: Place[] = [
-  { id: 'station', name: 'Laksam Junction', bn: 'লাকসাম জংশন', x: 330, z: -1479, r: 60, osm: 'way 1205403453', kind: 'transport', note: 'Railway station where the Chandpur and Noakhali lines leave the main line.' },
+  { id: 'station', name: 'Laksam Junction', bn: 'লাকসাম জংশন', x: 330, z: -1479, r: 60, osm: 'way 1205403453', kind: 'railway', note: 'Railway station where the Chandpur and Noakhali lines leave the main line.' },
   { id: 'stadium', name: 'Laksam Stadium', bn: 'লাকসাম স্টেডিয়াম', x: 122, z: -660, r: 75, osm: 'way 315571214', kind: 'public', note: 'The town sports ground.' },
   { id: 'dakatia', name: 'North Laksam Dakatia Bridge', bn: 'উত্তর লাকসাম ডাকাতিয়া ব্রিজ', x: -215, z: -218, r: 45, osm: 'way 1303824855', kind: 'landmark', note: 'Road bridge beside the Chandpur railway bridge.' },
   { id: 'bazar', name: 'Laksam Bazaar', bn: 'লাকসাম বাজার', x: -45, z: 10, r: 55, kind: 'market', note: 'Shopping streets west of the Noakhali line. Extent is approximate.' },
   { id: 'bypass', name: 'Laksam Bus Stop, Bypass', bn: 'লাকসাম বাস স্টপ', x: 371, z: 364, r: 45, osm: 'node 11282998667', kind: 'transport', note: 'Where the Chauddagram road meets the Cumilla-Noakhali highway.' },
   { id: 'terminal', name: 'Laksam Bus Terminal', bn: 'লাকসাম বাস টার্মিনাল', x: 354, z: 474, r: 45, osm: 'way 1217710217', kind: 'transport', note: 'Bus terminal on the highway.' },
   { id: 'dighi', name: 'Jagannath Dighi', bn: 'জগন্নাথ দীঘি', x: 88, z: 418, r: 85, osm: 'way 361659749', kind: 'landmark', note: 'The large historic tank in the middle of town.' },
-  { id: 'health', name: 'Upazila Health Complex', bn: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', x: -271, z: 827, r: 85, osm: 'way 660867780', kind: 'public', note: 'The government hospital.' },
-  { id: 'parishad', name: 'Upazila Parishad', bn: 'উপজেলা পরিষদ', x: -497, z: 1034, r: 70, osm: 'relation 18521559', kind: 'public', note: 'Seat of the upazila administration.' },
+  { id: 'health', name: 'Upazila Health Complex', bn: 'উপজেলা স্বাস্থ্য কমপ্লেক্স', x: -271, z: 827, r: 85, osm: 'way 660867780', kind: 'government', note: 'The government hospital.' },
+  { id: 'parishad', name: 'Upazila Parishad', bn: 'উপজেলা পরিষদ', x: -497, z: 1034, r: 70, osm: 'relation 18521559', kind: 'government', note: 'Seat of the upazila administration.' },
   { id: 'fatehpur', name: 'Fatehpur', bn: 'ফতেপুর', x: 268, z: 1138, r: 90, osm: 'node 12167685612', kind: 'market', note: 'South side of town, on Fatehpur Road.' },
   { id: 'nawabbari', name: 'Nawab Faizunnesa House', bn: 'নবাব ফয়জুন্নেছার বাড়ি', x: -681, z: 1297, r: 75, osm: 'way 404534372', kind: 'landmark', note: 'Home of Nawab Faizunnesa, on the Dakatia at Paschimgaon.' },
-  { id: 'college', name: 'Nawab Faizunnesa Govt. College', bn: 'নওয়াব ফয়জুন্নেছা সরকারি কলেজ', x: -792, z: 1409, r: 80, osm: 'node 12167685538', kind: 'public', note: 'Government college beside the river.' },
+  { id: 'college', name: 'Nawab Faizunnesa Govt. College', bn: 'নওয়াব ফয়জুন্নেছা সরকারি কলেজ', x: -792, z: 1409, r: 80, osm: 'node 12167685538', kind: 'college', note: 'Government college beside the river.' },
   { id: 'jamemasjid', name: 'Nawab Faizunnesa Jame Masjid', bn: 'নবাব ফয়জুন্নেছা জামে মসজিদ', x: -712, z: 1317, r: 45, osm: 'way 956367932', kind: 'landmark', note: 'Mosque next to the Nawab house, on College Road.' },
   { id: 'playground', name: 'N.F.G. College Playground', bn: 'কলেজ খেলার মাঠ', x: -776, z: 1419, r: 62, osm: 'way 432344873', kind: 'public', note: 'The open field in front of the government college.' },
   { id: 'gondamara', name: 'Gondamara Mosque', bn: 'গন্ডামারা মসজিদ', x: 881, z: -344, r: 50, osm: 'way 315573030', kind: 'landmark', note: 'Village mosque on Atim Khana Road, east of the main line.' },

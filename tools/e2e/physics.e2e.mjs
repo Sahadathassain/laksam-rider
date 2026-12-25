@@ -7,8 +7,15 @@ const page = await open();
 await page.ev(BOT + 'stop(); __game.play("free"); __game.traffic.target = 0; __game.traffic.clear(); 0');
 const r = JSON.parse(await page.ev(`(async () => {
   const g = __game, b = g.bike, k = g.input.keys, L = g.world.layout, out = { bikes: {} };
-  const long = L.edges.filter(e => e.type === 'highway').sort((a, c) => c.path.length - a.path.length)[0];
-  const put = async (s = 60) => { const o = long.path.at(s); b.teleport(o.x, o.z, o.heading); await settle(); };
+  // The longest straight on the highways: top speed is about the bikes, not about bends in the map.
+  let long, from = 0, best = 0;
+  for (const e of L.edges) if (e.type === 'highway') for (let s0 = 20; s0 < e.path.length - 100; s0 += 20) {
+    let s = s0; const h = e.path.at(s0).heading;
+    while (s < e.path.length - 20 && Math.abs(Math.atan2(Math.sin(e.path.at(s).heading - h), Math.cos(e.path.at(s).heading - h))) < 0.12) s += 5;
+    if (s - s0 > best) { best = s - s0; long = e; from = s0; }
+  }
+  out.straight = Math.round(best);
+  const put = async (s = from) => { const o = long.path.at(s); b.teleport(o.x, o.z, o.heading); await settle(); };
   const hold = () => { const n = L.road(b.x, b.z, 30); const o = n.ref.path.at(Math.min(n.ref.path.length, n.s + 12)); const e = Math.atan2(Math.sin(Math.atan2(o.x - b.x, o.z - b.z) - b.heading), Math.cos(Math.atan2(o.x - b.x, o.z - b.z) - b.heading)); k.left = e > 0.01; k.right = e < -0.01; };
   for (const id of ['dakatia','junction','padma','nawab','haor']) {
     g.chooseBike(id); g.input.clear(); await put(); k.up = true; let t = 0, t60 = 0, top = 0, gears = new Set(); 
@@ -38,6 +45,7 @@ const r = JSON.parse(await page.ev(`(async () => {
   return JSON.stringify(out);
 })()`));
 for (const [id, v] of Object.entries(r.bikes)) check(`${id}: reaches near its rated speed and stops`, v.top > v.rated * 0.9 && v.top <= v.rated * 1.03 && v.gears === v.of && v.bt < 8, JSON.stringify(v));
+console.log(`speed measured on a straight of ${r.straight} m`);
 check('bikes feel different', new Set(Object.values(r.bikes).map((b) => b.t60)).size >= 4);
 check('brake then reverse, and coasts to rest', r.reverse < -1 && Math.abs(r.rest) < 0.05, `${r.reverse}, ${r.rest}`);
 check('left and right steer opposite ways and lean in', r.left.dh > 0.2 && r.right.dh < -0.2 && r.left.lean > 0.1 && r.right.lean < -0.1, JSON.stringify([r.left, r.right]));

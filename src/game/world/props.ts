@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { Batcher } from '../core/Batcher.ts';
+import { INFO } from './institutions.ts';
 import { makeBox, type ColliderGrid } from '../core/Collision.ts';
 import { newSample } from '../core/Path.ts';
 import type { AtlasInfo } from './buildings.ts';
@@ -55,7 +56,9 @@ export function planSigns(L: Layout, uv: AtlasInfo['uv']): Map<string, Sign[]> {
     if (e.b.exit) verge(e, e.path.length - 150, -1, 'welcome', 3.4, 0.86, 2.3, 2.6);
   }
   for (const p of PLACES) {
-    if (p.union && p.kind !== 'village' && p.kind !== 'market' && p.kind !== 'transport') {
+    // No board for a school whose place is only known as a village: it would point at the wrong house.
+    if (INFO[p.id]?.conf === 'village') continue;
+    if (p.union && p.kind !== 'village' && p.kind !== 'market' && p.kind !== 'transport' && p.kind !== 'railway') {
       // A school or hospital is announced on the road that passes it, not at the next junction.
       const r = L.road(p.x, p.z, 150);
       if (r) for (const d of [1, -1]) verge(r.ref, r.s - d * 24, d, `name_${p.id}`, 1.9, 0.7, 1.5, 2.4);

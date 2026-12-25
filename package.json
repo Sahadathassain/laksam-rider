@@ -11,6 +11,7 @@
     "test": "node tests/world.test.ts",
     "test:chunks": "node tests/chunks.test.ts",
     "test:e2e": "bash tools/e2e/all.sh",
+    "data:institutions": "node tools/institutions/build.mjs",
     "map:build": "node tools/map/build.mjs && node tools/map/buildings.mjs",
     "map:verify": "node tools/map/verify.mjs"
   },

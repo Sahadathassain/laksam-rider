@@ -38,6 +38,8 @@ export class Atlas {
   /** A second sheet with the boards of every named place. */
   names!: THREE.CanvasTexture;
   private tall = TALL;
+  /** The name sheet is drawn at three quarters, so that it fits the 4096 pixels every phone can take. */
+  private k = 1;
 
   constructor() {
     this.canvas.width = SIZE;
@@ -46,9 +48,10 @@ export class Atlas {
     this.draw(makeRng(42));
     this.texture = this.finish();
     this.canvas = document.createElement('canvas');
-    // As tall as the boards need: seven to a row, then the plates four to a row, and one spare row.
+    this.k = 0.75;
+    // As tall as the boards need: ten to a row, then the plates six to a row, and one spare row.
     this.canvas.width = SIZE;
-    this.canvas.height = this.tall = Math.ceil((Math.ceil((PLACES.length + 10) / 7) * 100 + Math.ceil(SITES.length / 4) * 84 + 100) / 256) * 256;
+    this.canvas.height = this.tall = Math.ceil((Math.ceil((PLACES.length + 10) / 10) * 76 + Math.ceil(SITES.length / 6) * 64 + 80) / 256) * 256;
     this.ctx = this.canvas.getContext('2d')!;
     this.x = this.y = this.row = 0;
     this.drawNames();
@@ -82,7 +85,7 @@ export class Atlas {
     }
     SITES.forEach(([id], i) => {
       const p = PLACES.find((k) => k.id === id)!;
-      const [bg, fg] = [['#0c5c3b', '#ffffff'], ['#103f86', '#ffffff'], ['#7c1f28', '#fff3d0'], ['#f3efe2', '#14507a']][i % 4];
+      const [bg, fg] = id === 'parishad' ? ['#245238', '#ff6a5c'] : [['#0c5c3b', '#ffffff'], ['#103f86', '#ffffff'], ['#7c1f28', '#fff3d0'], ['#f3efe2', '#14507a']][i % 4];
       this.add(`plate_${id}`, 448, 80, (c) => {
         c.fillStyle = bg;
         c.fillRect(0, 0, 448, 80);
@@ -95,7 +98,8 @@ export class Atlas {
     });
   }
 
-  private add(name: string, w: number, h: number, fn: (c: CanvasRenderingContext2D) => void) {
+  private add(name: string, w0: number, h0: number, fn: (c: CanvasRenderingContext2D) => void) {
+    const [w, h] = [w0 * this.k, h0 * this.k];
     if (this.x + w > SIZE) {
       this.x = 0;
       this.y += this.row + 4;
@@ -105,8 +109,9 @@ export class Atlas {
     const { ctx } = this;
     ctx.save();
     ctx.translate(this.x, this.y);
+    ctx.scale(this.k, this.k);
     ctx.beginPath();
-    ctx.rect(0, 0, w, h);
+    ctx.rect(0, 0, w0, h0);
     ctx.clip();
     fn(ctx);
     ctx.restore();
@@ -421,13 +426,14 @@ export class Atlas {
       c.fillRect(0, 140, 100, 8);
     });
     this.add('station', 1000, 150, (c) => {
-      c.fillStyle = '#f5c51c';
+      // Blue board with yellow lettering, as photographed in 2021.
+      c.fillStyle = '#2f79a6';
       c.fillRect(0, 0, 1000, 150);
-      c.strokeStyle = '#111';
+      c.strokeStyle = '#1d5273';
       c.lineWidth = 8;
       c.strokeRect(8, 8, 984, 134);
-      this.text('লাকসাম জংশন', 270, 80, 84, 440, '#111', 800);
-      this.text('LAKSAM JUNCTION', 740, 80, 60, 460, '#111', 800);
+      this.text('লাকসাম জংশন স্টেশন', 500, 62, 86, 940, '#f3d36b', 800);
+      this.text('বাংলাদেশ রেলওয়ে  ·  LAKSAM JUNCTION', 500, 122, 34, 940, '#f7efd0', 600);
     });
     this.add('school', 620, 100, (c) => {
       c.fillStyle = '#0d5a3a';

@@ -1,0 +1,362 @@
+{
+  "note": "Visual references only. None of these pictures is used as a texture or shipped with the game. Resized to 960 pixels wide.",
+  "references": [
+    {
+      "file": "photos/laksam-upazilla.jpg",
+      "subjects": [
+        "parishad"
+      ],
+      "name": "Upazila Parishad gate",
+      "colour": "dark green steel gate, red lettering; pink walls with white trim",
+      "floors": 1,
+      "roof": "flat",
+      "features": "steel portal reading উপজেলা পরিষদ; long offices with a verandah behind",
+      "confidence": "high",
+      "gps": [
+        23.23221,
+        91.11526
+      ],
+      "gpsSource": "OpenStreetMap position of the subject",
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam-upazilla.JPG",
+      "author": "Saifulhasansifat",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": "2013-03-25",
+      "usedFor": "gate and offices of the Upazila Parishad"
+    },
+    {
+      "file": "photos/nawab-bari.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Nawab Faizunnesa house, front",
+      "colour": "salmon pink, white trim, blue shutters",
+      "floors": 2,
+      "roof": "flat with balustrade",
+      "features": "cusped upper arches, central crest, porch at the right",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab-bari.JPG",
+      "author": "Saifulhasansifat",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": null,
+      "usedFor": "Nawab Bari model"
+    },
+    {
+      "file": "photos/laksam-station.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Laksam Junction, older view",
+      "colour": "cream",
+      "floors": 1,
+      "roof": "flat and tin",
+      "features": "station buildings and platform",
+      "confidence": "medium",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam-station.JPG",
+      "author": "Saifulhasansifat",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": null,
+      "usedFor": "platform sheds"
+    },
+    {
+      "file": "photos/laksham-moishan-bari.jpg",
+      "subjects": [],
+      "name": "Moishan Bari",
+      "colour": "white",
+      "floors": 2,
+      "roof": "flat",
+      "features": "arched front",
+      "confidence": "medium",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksham_Moishan_Bari.jpg",
+      "author": "Sanzid Sayed",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2016-08-11",
+      "usedFor": "not modelled: position not published"
+    },
+    {
+      "file": "photos/nawab-faizunnesa-house-at-laksham-comilla-19-april-2017-01.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Nawab Faizunnesa house, front",
+      "colour": "salmon pink, white trim, blue shutters",
+      "floors": 2,
+      "roof": "flat with balustrade",
+      "features": "cusped upper arches, central crest, porch",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_House_at_Laksham,_Comilla,_19_April_2017_01.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19",
+      "usedFor": "Nawab Bari model"
+    },
+    {
+      "file": "photos/nawab-faizunnesa-house-at-laksham-comilla-19-april-2017-05.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Nawab Faizunnesa house, side",
+      "colour": "salmon pink, white trim, blue shutters",
+      "floors": 2,
+      "roof": "flat",
+      "features": "arcade and shutters",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_House_at_Laksham,_Comilla,_19_April_2017_05.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19",
+      "usedFor": "Nawab Bari model"
+    },
+    {
+      "file": "photos/dakatia-river-at-laksham-comilla-19-april-2017.jpg",
+      "subjects": [
+        "dakatia"
+      ],
+      "name": "Dakatia River",
+      "colour": "",
+      "floors": null,
+      "roof": "",
+      "features": "river, banks and trees",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Dakatia_river_at_Laksham,_Comilla,_19_April_2017.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19",
+      "usedFor": "river banks"
+    },
+    {
+      "file": "photos/nawab-s-brother-s-house-at-laksam-comilla-19-april-2017-02.jpg",
+      "subjects": [],
+      "name": "House of the Nawab's brother",
+      "colour": "pale plaster",
+      "floors": 1,
+      "roof": "tin hip roof",
+      "features": "old zamindar house",
+      "confidence": "medium",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab%27s_brother%27s_house_at_Laksam,_Comilla,_19_April_2017_02.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19",
+      "usedFor": "not modelled: position not published"
+    },
+    {
+      "file": "photos/bagicha-bari-at-laksam-comilla-19-april-2017-01.jpg",
+      "subjects": [],
+      "name": "Bagicha Bari",
+      "colour": "bare brick",
+      "floors": 2,
+      "roof": "ruined",
+      "features": "overgrown brick ruin",
+      "confidence": "medium",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Bagicha_Bari_at_Laksam,_Comilla,_19_April_2017_01.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19",
+      "usedFor": "not modelled: position not published"
+    },
+    {
+      "file": "photos/laksham-comilla.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Train at Laksam Junction",
+      "colour": "",
+      "floors": null,
+      "roof": "",
+      "features": "train and the junction name board",
+      "confidence": "medium",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksham,_Comilla.jpg",
+      "author": "Aashaa",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2018-01-24",
+      "usedFor": "platform"
+    },
+    {
+      "file": "photos/laksam-railway-station-in-2021-01.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Laksam Junction, view 1",
+      "colour": "stained cream plaster, blue name board",
+      "floors": 1,
+      "roof": "flat canopy; arched vaults behind; tin platform sheds",
+      "features": "round columns, statue of a freedom fighter on a black tiled plinth, large screen, rickshaw forecourt",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam_railway_station_in_2021.01.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2021-12-01",
+      "usedFor": "station front, name board, statue and forecourt"
+    },
+    {
+      "file": "photos/laksam-railway-station-in-2021-02.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Laksam Junction, view 2",
+      "colour": "stained cream plaster, blue name board",
+      "floors": 1,
+      "roof": "flat canopy; arched vaults behind; tin platform sheds",
+      "features": "round columns, statue of a freedom fighter on a black tiled plinth, large screen, rickshaw forecourt",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam_railway_station_in_2021.02.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2021-12-01",
+      "usedFor": "station front, name board, statue and forecourt"
+    },
+    {
+      "file": "photos/laksam-railway-station-in-2021-03.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Laksam Junction, view 3",
+      "colour": "stained cream plaster, blue name board",
+      "floors": 1,
+      "roof": "flat canopy; arched vaults behind; tin platform sheds",
+      "features": "round columns, statue of a freedom fighter on a black tiled plinth, large screen, rickshaw forecourt",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam_railway_station_in_2021.03.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2021-12-01",
+      "usedFor": "station front, name board, statue and forecourt"
+    },
+    {
+      "file": "photos/laksam-railway-station-in-2021-04.jpg",
+      "subjects": [
+        "station"
+      ],
+      "name": "Laksam Junction, view 4",
+      "colour": "stained cream plaster, blue name board",
+      "floors": 1,
+      "roof": "flat canopy; arched vaults behind; tin platform sheds",
+      "features": "round columns, statue of a freedom fighter on a black tiled plinth, large screen, rickshaw forecourt",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Laksam_railway_station_in_2021.04.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2021-12-01",
+      "usedFor": "station front, name board, statue and forecourt"
+    },
+    {
+      "file": "photos/kaliapur-darbar.jpg",
+      "subjects": [],
+      "name": "Kaliapur Darbar Sharif",
+      "colour": "",
+      "floors": null,
+      "roof": "",
+      "features": "shrine at Kaliapur",
+      "confidence": "medium",
+      "gps": [
+        23.209337,
+        91.060504
+      ],
+      "gpsSource": "photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaliapur_darbar.jpg",
+      "author": "Zunak abdullah",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2022-02-28",
+      "usedFor": "not modelled"
+    },
+    {
+      "file": "photos/beautiful-nature-muddafarganj-in-2022-01.jpg",
+      "subjects": [],
+      "name": "Countryside at Mudaffarganj",
+      "colour": "",
+      "floors": null,
+      "roof": "",
+      "features": "fields and trees",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_nature_(Muddafarganj)_in_2022.01.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2021-12-01",
+      "usedFor": "village landscape"
+    },
+    {
+      "file": "photos/nawab-faizunnessa-jame-masjid.jpg",
+      "subjects": [
+        "jamemasjid"
+      ],
+      "name": "Nawab Faizunnesa Jame Masjid",
+      "colour": "blue-grey walls, green domes, red and pink bands",
+      "floors": 1,
+      "roof": "ten domes",
+      "features": "corner turrets with gold finials",
+      "confidence": "high",
+      "gps": [
+        23.229386,
+        91.113342
+      ],
+      "gpsSource": "photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnessa_Jame_Masjid.jpg",
+      "author": "Hossain Topu",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2025-06-13",
+      "usedFor": "mosque model"
+    },
+    {
+      "file": "photos/inauguration-of-bangabandhu-pour-community-center-cum-audito.jpg",
+      "subjects": [],
+      "name": "Inauguration of the municipal community centre and auditorium",
+      "colour": "",
+      "floors": null,
+      "roof": "",
+      "features": "shows the plaque and people, not the building",
+      "confidence": "low",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Inauguration_of_Bangabandhu_Pour_Community_Center_cum_Auditorium_Laksam_Comilla_2019-12-06_(PID-0035565).jpg",
+      "author": "Press Information Department",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "captured": "6 December",
+      "usedFor": "evidence that the building was begun; no model"
+    }
+  ]
+}

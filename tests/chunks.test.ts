@@ -72,6 +72,6 @@ if (!part) {
     const n = PLACES.filter((p) => (p.union ?? 'municipality') === u.id);
     check(`${u.name}: roads, buildings and places`, u.roadKm > 20 && BUILT[u.id][0] / BUILT[u.id][1] > 0.95 && u.roadKm / u.osmKm > 0.92 && n.length > 2, `${u.roadKm.toFixed(1)} of ${u.osmKm.toFixed(1)} km mapped road, ${BUILT[u.id][0]} of ${BUILT[u.id][1]} footprints, ${n.length} places`);
   }
-  check('named buildings stand', SITES.length > 30, SITES.length);
+  check('named buildings stand', SITES.length > 100, SITES.length);
 }
 process.exit(fails ? 1 : 0);

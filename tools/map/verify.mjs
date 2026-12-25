@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { BUILT, MODEL_PONDS, SITES } from '../../src/game/world/derived.ts';
+import { INFO } from '../../src/game/world/institutions.ts';
 import { Layout } from '../../src/game/world/Layout.ts';
 import { fromGeo, GEO, outsideBy, PLACES, SIGNALS, toGeo, unionAt, UNIONS } from '../../src/game/world/mapData.ts';
 import { OSM_PONDS } from '../../src/game/world/osmData.ts';
@@ -56,7 +57,7 @@ const row = (p) => {
   const [lat, lon] = toGeo(p.x, p.z);
   const at = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
   if (p.ov) return `| ${p.name} | ${at} | Overture place ${p.ov} | (listing) | within tens of metres |`;
-  if (!p.osm) return `| ${p.name} | ${at} | **Approximate** | none | |`;
+  if (!p.osm) return `| ${p.name} | ${at} | **${INFO[p.id]?.conf === 'village' ? 'Village only' : 'Approximate'}** | ${INFO[p.id] ? 'see INSTITUTION_QA.md' : 'none'} | |`;
   const d = gap(p), t = tags(p), [k, id] = p.osm.split(' ');
   if (d === null) bad.push(`${p.id}: ${p.osm} is not in the extract`);
   else if (d > 60) bad.push(`${p.id}: ${d.toFixed(0)} m from ${p.osm}`);
@@ -164,7 +165,7 @@ What this table does **not** say:
 
 ## Places
 
-${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov)} approximate. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
+${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov && INFO[p.id]?.conf !== 'village')} approximate, ${by((p) => INFO[p.id]?.conf === 'village')} marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
 
 One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (\`npm test\` checks this).
 
@@ -189,7 +190,7 @@ Roads move where a playable width needs room: parallel roads closer than their w
 | River, canals, ${OSM_PONDS.length} ponds | Outline | Depth, steps, boats |
 | ${MODEL_PONDS.length} small homestead ponds | Nothing | All of it: decoration, not real ponds |
 | Buildings | Position, size and direction | Height, material, colour, use, shop names |
-| Named buildings (${SITES.length}) | Position; ${SITES.length - 2} stand on a real footprint | How they look |
+| Named buildings (${SITES.length}) | Position; nearly all stand on a real footprint | How they look |
 | Village mosques without a name | A real footprint | That this building is the mosque: our choice |
 | Traffic lights (${SIGNALS.length}) | Junctions are real | The lights are a game feature |
 | Trees, crops, animals, people, vehicles, fuel stations, poles | Nothing | All of it |

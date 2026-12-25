@@ -12,6 +12,7 @@ import { BIKES, createBike, type BikeLook, type BikeModel } from './vehicles/bik
 import { PlayerBike } from './vehicles/PlayerBike.ts';
 import { GarageSet } from './world/GarageSet.ts';
 import { countFound, SETTLEMENTS, unionAt, zoneAt } from './world/mapData.ts';
+import { INFO } from './world/institutions.ts';
 import { blinkUniform } from './vehicles/parts.ts';
 import type { TimeOfDay } from './world/Sky.ts';
 import { World } from './world/World.ts';
@@ -588,7 +589,7 @@ export class Game {
         if (Math.hypot(p.x - b.x, p.z - b.z) > p.r || s.found.includes(p.id)) continue;
         const found = [...s.found, p.id];
         store.set({ found });
-        toast(p.name, `${p.bn} · ${countFound(found)} of ${this.world.places.length} found`, 'good');
+        toast(INFO[p.id]?.conf === 'village' ? `${p.name} (its village)` : p.name, `${p.bn} · ${countFound(found)} of ${this.world.places.length} found`, 'good');
         this.audio.ui('find');
         break;
       }
