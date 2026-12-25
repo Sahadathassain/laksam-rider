@@ -97,10 +97,32 @@ const lines = [
   stat('River and canals', L.waters.map((w) => w.path), index((t) => t.waterway || t.natural === 'water' || t.landuse === 'basin')),
 ];
 
+// Share of every mapped road for vehicles that has a rideable road on it. Two carriageways drawn as one road both count.
+const got = {}, all = {}, holes = {};
+for (const w of way.values()) {
+  if (!/^(trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track)(_link)?$/.test(w.tags.highway ?? '')) continue;
+  const l = line(w);
+  for (let i = 1; i < l.length; i++) {
+    const [a, b] = [l[i - 1], l[i]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(d / 8));
+    for (let k = 0; k < n; k++) {
+      const x = a[0] + ((b[0] - a[0]) * (k + 0.5)) / n, z = a[1] + ((b[1] - a[1]) * (k + 0.5)) / n, u = unionAt(x, z)?.id;
+      if (!u) continue;
+      all[u] = (all[u] ?? 0) + d / n;
+      const r = L.road(x, z, 20);
+      if (r) got[u] = (got[u] ?? 0) + d / n;
+      else holes[w.id] = (holes[w.id] ?? 0) + d / n;
+      if (/^(trunk|primary)$/.test(w.tags.highway) && !r) bad.push(`highway missing at ${x.toFixed(0)},${z.toFixed(0)}`);
+    }
+  }
+}
+console.log('longest mapped roads without a road in the game:', Object.entries(holes).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, m]) => `way ${id} ${m.toFixed(0)} m`).join(', '));
+const share = (u) => `${((all[u] ?? 0) / 1000).toFixed(1)} | ${((100 * (got[u] ?? 0)) / all[u]).toFixed(1)}%`;
+const total = (o) => Object.values(o).reduce((s, v) => s + v, 0);
+
 const sum = (f) => UNIONS.reduce((s, u) => s + f(u), 0);
 const pct = (a, b) => `${((a / b) * 100).toFixed(1)}%`;
 const kept = Object.values(BUILT).reduce((s, b) => s + b[0], 0), known = Object.values(BUILT).reduce((s, b) => s + b[1], 0);
-const cover = UNIONS.map((u) => `| ${u.name} (${u.bn}) | ${u.km2} | ${u.roadKm} of ${u.osmKm} | ${BUILT[u.id][0].toLocaleString('en')} of ${BUILT[u.id][1].toLocaleString('en')} (${pct(...BUILT[u.id])}) | ${PLACES.filter((p) => home(p) === u.id).length} |`);
+const cover = UNIONS.map((u) => `| ${u.name} (${u.bn}) | ${u.km2} | ${share(u.id)} | ${BUILT[u.id][0].toLocaleString('en')} of ${BUILT[u.id][1].toLocaleString('en')} (${pct(...BUILT[u.id])}) | ${PLACES.filter((p) => home(p) === u.id).length} |`);
 const by = (f) => PLACES.filter(f).length;
 const md = `# Map verification
 
@@ -124,16 +146,17 @@ ${live.size ? `\n**Live check:** ${[...live.values()].filter(Boolean).length} of
 
 Laksam Upazila is one municipality and eight unions: 1 Bakoi, 2 Mudaffarganj North, 3 Mudaffarganj South, 4 Kandirpar, 5 Gobindapur, 6 Uttarda, 7 Azgara, 8 Laksam East.
 
-| Area | km² | Mapped road that can be ridden, km | Known buildings standing in the game | Named places |
-| --- | --- | --- | --- | --- |
+| Area | km² | Mapped road, km | In the game | Known buildings standing in the game | Named places |
+| --- | --- | --- | --- | --- | --- |
 ${cover.join('\n')}
-| **Total** | ${sum((u) => u.km2).toFixed(1)} | ${sum((u) => u.roadKm).toFixed(1)} of ${sum((u) => u.osmKm).toFixed(1)} | ${kept.toLocaleString('en')} of ${known.toLocaleString('en')} (${pct(kept, known)}) | ${PLACES.length} |
+| **Total** | ${sum((u) => u.km2).toFixed(1)} | ${(total(all) / 1000).toFixed(1)} | ${((100 * total(got)) / total(all)).toFixed(1)}% | ${kept.toLocaleString('en')} of ${known.toLocaleString('en')} (${pct(kept, known)}) | ${PLACES.length} |
 
 What this table does **not** say:
 
 - "Mapped" is what OpenStreetMap contains. Footpaths and tracks that nobody has mapped are missing here too, and more of them are likely in the villages than in town.
-- Most of the missing road length is the second carriageway of the dual highway, which the game draws as one road.
-- The buildings left out were tiny, or stood on a road, in water or on another building.
+- Mapped road means every class a vehicle can use, counted along each carriageway. "In the game" means a road that can be ridden runs within 20 m. The dual highway is drawn as one road.
+- The few roads left out are very short yard entrances, or pieces that OpenStreetMap does not connect to any other road. No connecting road was invented for them.
+- The buildings left out stand on a road, in water or on another building in the source data. Many are the same house recorded twice.
 - Mudaffarganj North and South are one area in the boundary data, so the line between them is not shown.
 - The Bakoi outline is the older one. It still includes Bakoi North, which is now in Lalmai Upazila.
 - The outlines add up to more than the official 141.74 km², probably for that reason.

@@ -30,7 +30,7 @@ let list = F.map(([lon, lat, w, d, rot, s, cls, fl]) => { const [x, z] = toXZ(lo
 for (const b of list) { const u = (b.u = unionAt([b.x, b.z])?.id ?? 'edge'); total[u] = (total[u] ?? 0) + 1; }
 say(`${list.length} footprints on the map`);
 const n0 = list.length;
-list = list.filter((b) => { if (Math.min(b.w, b.d) < 2.6 || b.w * b.d < 11) { drop.small++; return false; } b.w = Math.min(b.w, 90); b.d = Math.min(b.d, 90); return true; });
+list = list.filter((b) => { if (Math.min(b.w, b.d) < 1.8 || b.w * b.d < 4.5) { drop.small++; return false; } b.w = Math.min(b.w, 90); b.d = Math.min(b.d, 90); return true; });
 
 const o = { x: 0, y: 0, z: 0, tx: 0, tz: 1, heading: 0 };
 /** Worst conflict of this outline with road, rail or water, as a push vector; null when it stands clear. */
@@ -52,15 +52,15 @@ function clash(b) {
 list.sort((a, b) => (b.s === 'O') - (a.s === 'O') || b.w * b.d - a.w * a.d);
 const grid = new ColliderGrid(), out = []; let pushed = 0, shrunk = 0; const moves = [];
 for (const b of list) {
-  const x0 = b.x, z0 = b.z, small = () => Math.min(b.w, b.d) < 2.6; let bad = clash(b), why = 'road';
-  for (let i = 0; i < 7 && bad; i++) {
+  const x0 = b.x, z0 = b.z, small = () => Math.min(b.w, b.d) < 1.8; let bad = clash(b), why = 'road';
+  for (let i = 0; i < 14 && bad; i++) {
     why = bad.kind;
     if (bad.lack < 7 && Math.hypot(b.x + bad.x * bad.lack - x0, b.z + bad.z * bad.lack - z0) < 7) { b.x += bad.x * (bad.lack + 0.1); b.z += bad.z * (bad.lack + 0.1); } else { b.w *= 0.85; b.d *= 0.85; }
     if (small()) break; bad = clash(b);
   }
   if (bad || small()) { drop[why]++; continue; }
   let ok = false, w0 = b.w;
-  for (let i = 0; i < 6 && !small(); i++) { const box = makeBox(b.x, b.z, b.w, b.d, b.rot); why = !col.free(box, 0.3) ? 'landmark' : !grid.free(box, 0.1) ? 'overlap' : ''; if (!why) { ok = true; break; } b.w *= 0.87; b.d *= 0.87; }
+  for (let i = 0; i < 14 && !small(); i++) { const box = makeBox(b.x, b.z, b.w, b.d, b.rot); why = !col.free(box, 0.3) ? 'landmark' : !grid.free(box, 0.1) ? 'overlap' : ''; if (!why) { ok = true; break; } b.w *= 0.87; b.d *= 0.87; }
   if (!ok) { drop[why]++; continue; }
   if (b.w < w0) shrunk++;
   const m = Math.hypot(b.x - x0, b.z - z0); if (m > 0.05) { pushed++; moves.push(m); }

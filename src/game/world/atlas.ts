@@ -46,7 +46,9 @@ export class Atlas {
     this.draw(makeRng(42));
     this.texture = this.finish();
     this.canvas = document.createElement('canvas');
-    this.canvas.width = this.canvas.height = this.tall = SIZE;
+    // As tall as the boards need: seven to a row, then the plates four to a row, and one spare row.
+    this.canvas.width = SIZE;
+    this.canvas.height = this.tall = Math.ceil((Math.ceil((PLACES.length + 10) / 7) * 100 + Math.ceil(SITES.length / 4) * 84 + 100) / 256) * 256;
     this.ctx = this.canvas.getContext('2d')!;
     this.x = this.y = this.row = 0;
     this.drawNames();

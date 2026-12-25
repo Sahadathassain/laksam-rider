@@ -70,7 +70,7 @@ console.log(`floats per square: near ${(tris / mine.length / 1000).toFixed(0)}k 
 if (!part) {
   for (const u of UNIONS) {
     const n = PLACES.filter((p) => (p.union ?? 'municipality') === u.id);
-    check(`${u.name}: roads, buildings and places`, u.roadKm > 20 && BUILT[u.id][0] / BUILT[u.id][1] > 0.9 && n.length > 2, `${u.roadKm.toFixed(1)} of ${u.osmKm.toFixed(1)} km mapped road, ${BUILT[u.id][0]} of ${BUILT[u.id][1]} footprints, ${n.length} places`);
+    check(`${u.name}: roads, buildings and places`, u.roadKm > 20 && BUILT[u.id][0] / BUILT[u.id][1] > 0.95 && u.roadKm / u.osmKm > 0.92 && n.length > 2, `${u.roadKm.toFixed(1)} of ${u.osmKm.toFixed(1)} km mapped road, ${BUILT[u.id][0]} of ${BUILT[u.id][1]} footprints, ${n.length} places`);
   }
   check('named buildings stand', SITES.length > 30, SITES.length);
 }

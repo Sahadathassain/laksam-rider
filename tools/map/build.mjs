@@ -123,7 +123,8 @@ for (const w of roadWays) {
       if (c.p.length < 2) continue;
       const a = c.cut0 ? node(`x${seq++}`, c.p[0], true) : node(`${ns[0]}`, c.p[0]);
       const b = c.cut1 ? node(`x${seq++}`, c.p.at(-1), true) : node(`${ns.at(-1)}`, c.p.at(-1));
-      addE({ a, b, r: RANK[w.tags.highway], p: c.p.map((q) => [...q]), name: w.tags['name:en'] ?? w.tags.name ?? '' });
+      const all = pts(w);
+      addE({ a, b, r: RANK[w.tags.highway], back: w.tags.oneway === 'yes' && all.at(-1)[1] < all[0][1], p: c.p.map((q) => [...q]), name: w.tags['name:en'] ?? w.tags.name ?? '' });
     }
   };
   for (const n of w.nodes) { if (!xy(n)) continue; run.push(n); if (run.length > 1 && use.get(n) > 1) { flush(run); run = [n]; } }
@@ -136,12 +137,12 @@ const before = [...E].reduce((s, e) => s + len(e.p), 0);
 say(`${E.size} raw edges, ${(before / 1000).toFixed(1)} km`);
 
 /** Road ends drawn a few metres short of the road they plainly join are connected to it. */
-function weld(R) {
+function weld(R, only = null, onto = null) {
   let c = 0;
   const g = new SegGrid(60); for (const e of E) g.add(e.p, e);
   for (const n of [...G.values()]) {
-    if (n.exit || n.e.size !== 1) continue; const own = adj(n)[0];
-    const h = g.near(n.p, R, (e) => e === own || !E.has(e)); if (h.d > R) continue;
+    if (n.exit || n.e.size !== 1 || G.get(n.id) !== n || (only && !only.has(n))) continue; const own = adj(n)[0];
+    const h = g.near(n.p, R, (e) => e === own || !E.has(e) || (onto && e.r < onto)); if (h.d > R) continue;
     const e = h.ref; let s = 0, best = { d: 1e9 };
     for (let i = 1; i < e.p.length; i++) { const k = segDist(n.p, e.p[i - 1], e.p[i]); if (k.d < best.d) best = { d: k.d, i, c: k.c, s: s + D(e.p[i - 1], k.c) }; s += D(e.p[i - 1], e.p[i]); }
     if (best.s < 8 || s - best.s < 8) { const m = best.s < 8 ? e.a : e.b; if (m === n || m.exit) continue; (own.a === n ? own.p.unshift([...m.p]) : own.p.push([...m.p])); delE(own); if (own.a === n) own.a = m; else own.b = m; addE(own); G.delete(n.id); }
@@ -182,7 +183,7 @@ function joinDeg2() {
     const A = u.a === n ? u.b : u.a, B = v.a === n ? v.b : v.a; if (A === B || A === n || B === n) continue;
     const long = len(u.p) > len(v.p) ? u : v;
     delE(u); delE(v); G.delete(n.id);
-    addE({ a: A, b: B, r: long.r, name: long.name || u.name || v.name, p: [...orient(u, n).reverse(), ...orient(v, n).slice(1)] }); q.push(A, B);
+    addE({ a: A, b: B, r: long.r, back: long.back, name: long.name || u.name || v.name, p: [...orient(u, n).reverse(), ...orient(v, n).slice(1)] }); q.push(A, B);
   }
 }
 function prune(min) {
@@ -196,7 +197,7 @@ function component(tell = false) {
 }
 say('ends joined to the road they stop short of:', weld(14));
 say('roads drawn across each other without a junction, now joined:', crossJoin());
-joinDeg2(); prune(110); say(`separate pieces left out: ${(component(true) / 1000).toFixed(1)} km`);
+joinDeg2(); prune(45); say(`separate pieces left out: ${(component(true) / 1000).toFixed(1)} km`);
 
 /** Move a node, dragging the first 70 m of each road with it. */
 function moveNode(n, to) {
@@ -267,24 +268,31 @@ function cuts(e) {
   const m = Math.min(side(e.a), side(e.b)); return Number.isFinite(m) && m > 1000;
 }
 /** Two roads may only meet at a junction; the lesser of a tangled pair is left out. */
-let tangled = 0;
+let tangled = 0, joined = 0;
 function untangle() {
   const drop = new Set(), g = new SegGrid(60); for (const e of E) g.add(e.p, e);
   const done = new Set(); let id = 0; for (const e of E) e.id = id++;
   for (const a of E) for (const b of g.refs(resample(a.p, 30))) {
     if (a === b || drop.has(a) || drop.has(b)) continue; const key = a.id < b.id ? a.id * 1e6 + b.id : b.id * 1e6 + a.id; if (done.has(key)) continue; done.add(key);
     const ends = [a.a, a.b].filter((n) => n === b.a || n === b.b).map((n) => n.p);
-    const lo = a.r < b.r || (a.r === b.r && len(a.p) < len(b.p)) ? a : b;
+    // Of two carriageways the northbound one always goes, so that the one kept runs on without a break.
+    const lo = a.r === 5 && b.r === 5 && a.back !== b.back ? (a.back ? a : b) : a.r < b.r || (a.r === b.r && len(a.p) < len(b.p)) ? a : b;
     if (hits(a.p, b.p).some((h) => !ends.some((q) => D(q, h.at) < 13))) { drop.add(lo); continue; }
     const hi = lo === a ? b : a; let run = 0; const need = HW[a.r] + HW[b.r] + 1.5; const h1 = one(hi.p);
     for (const q of resample(lo.p, 6)) { if (ends.some((k) => D(k, q) < 48)) continue; if (h1.near(q, need).d < need) run += 6; }
     if (run > 11) drop.add(lo);
   }
   let n = 0;
-  for (const e of drop) if (!cuts(e)) { tangled += len(e.p); delE(e); n++; }
+  const loose = new Set();
+  for (const e of drop) if (!cuts(e)) { tangled += len(e.p); delE(e); n++; if (e.r === 5) { loose.add(e.a); loose.add(e.b); } }
+  // Two carriageways become one road: side roads of the one left out join the one that stays.
+  if (loose.size) {
+    for (const k of loose) if (k.e.size > 1 && !k.exit) for (const e of [...k.e].slice(1)) { const m = node(`w${seq++}`, k.p); delE(e); if (e.a === k) e.a = m; else e.b = m; addE(e); loose.add(m); }
+    joined += weld(60, loose, 5);
+  }
   return n;
 }
-const tidy = () => { prune(80); component(); };
+const tidy = () => { prune(45); component(); };
 for (let it = 0; it < 4; it++) { collapse(20); clearOf(railLines, 3.6); clearOf(riverLines, 21); spread(); collapse(20); untangle(); tidy(); say('pass', it + 1, E.size, 'edges'); }
 for (let k = 0; k < 4 && (collapse(18) || untangle()); k++) { tidy(); spread(); }
 
@@ -397,6 +405,6 @@ export const OSM_AREAS: Record<string, number[]> = ${J(areas)};
 `;
 fs.writeFileSync(new URL('../../src/game/world/osmData.ts', import.meta.url), osm);
 const q = (f) => shift[Math.floor(shift.length * f)]?.toFixed(1);
-say(`roads ${(before / 1000).toFixed(1)} -> ${(L0 / 1000).toFixed(1)} km (${(tangled / 1000).toFixed(1)} km overlapped another road), ${E.size} edges, ${G.size} nodes, quiet ${quiet.size}; ${(osm.length / 1024).toFixed(0)} kB`);
+say(`roads ${(before / 1000).toFixed(1)} -> ${(L0 / 1000).toFixed(1)} km (${(tangled / 1000).toFixed(1)} km overlapped another road, ${joined} side roads moved to the carriageway that stays), ${E.size} edges, ${G.size} nodes, quiet ${quiet.size}; ${(osm.length / 1024).toFixed(0)} kB`);
 say(`junction shift from OSM: median ${q(0.5)} m, 90% ${q(0.9)} m, 99% ${q(0.99)} m, max ${shift.at(-1)?.toFixed(1)} m; bounds ${J(bounds)}`);
 console.table(unions.map(({ ring, ...u }) => u));

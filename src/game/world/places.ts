@@ -21,6 +21,8 @@ const rows: Record<string, Row[]> = {
     ['kundra', 'Kundra Govt. Primary School', 'কুন্দ্রা সরকারি প্রাথমিক বিদ্যালয়', 1833, -1810, 80, 'school', 'ov:8fabd858', 'Primary school near the eastern edge of the municipality.'],
     ['batakhali', 'Batakhali Eidgah', 'বাতাখালী কেন্দ্রীয় ঈদগাহ', -1955, 1402, 80, 'worship', 'ov:abc14177', 'Eid prayer ground west of Paschimgaon.'],
     ['muddabridge', 'Mudaffarganj Road Bridge', 'মুদাফফরগঞ্জ সড়ক সেতু', -414, -2483, 60, 'landmark', 'osm:way 549530718', 'Where the Mudaffarganj road crosses the Dakatia.'],
+    ['cambrian', 'Cambrian School Laksam', 'ক্যামব্রিয়ান স্কুল লাকসাম', 798, -293, 50, 'school', 'osm:way 315572958', 'School on the east side of the main line.'],
+    ['atimkhana', 'Laksam Atim Khana', 'লাকসাম এতিমখানা', 806, -350, 45, 'public', 'osm:way 315574093', 'Orphanage at Gondamara, which gives Atim Khana Road its name.'],
   ],
   bakoi: [
     ['bizra', 'Bizra Bazar', 'বিজরা বাজার', -3607, -7706, 90, 'market', 'ov:6ca38847', 'The main market of the north. Bakoi North, now part of Lalmai Upazila, begins around here.'],
@@ -29,6 +31,7 @@ const rows: Record<string, Row[]> = {
     ['poranpur', 'Poranpur Bazar', 'পরানপুর বাজার', -5506, -5195, 90, 'market', 'osm:node 12169803398', 'Bus stop and market on the Mudaffarganj road.'],
     ['kapastala', 'Kapastala', 'কাপসতলা', -2394, -9033, 90, 'village', 'osm:node 12169803400', 'Bus stop near the northern boundary.'],
     ['bhabokpara', 'Bhabokpara Bazar', 'ভাবকপাড়া বাজার', -314, -7935, 90, 'market', 'ov:83f54d7e', 'Village market by the Dakatia in the north-east.'],
+    ['moulobi', 'Mowlobi Bari Pond', 'মৌলভী বাড়ি পুকুর', -3780, -8214, 125, 'landmark', 'osm:way 337159769', 'Village pond north of Bizra Bazar.'],
   ],
   mudaffarganj: [
     ['mudaffarganj', 'Mudaffarganj', 'মুদাফফরগঞ্জ', -7582, -3138, 110, 'market', 'osm:node 2451682843', 'The largest market in the west, on the Chandpur highway.'],
@@ -50,6 +53,10 @@ const rows: Record<string, Row[]> = {
     ['sreeyangschool', 'Sreeyang ASR High School', 'শ্রীয়াং এএসআর উচ্চ বিদ্যালয়', -7000, 2775, 50, 'school', 'osm:node 10229640990', 'High school at Sreeyang.'],
     ['kaliapur', 'Kaliapur', 'কালিয়াপুর', -6301, 3550, 110, 'village', 'osm:node 10229661041', 'Village south-east of Sreeyang.'],
     ['chatitala', 'Chatitala', 'চাটিতলা', -5705, 3303, 100, 'village', 'osm:node 10229687720', 'Hamlet on the Islampur road.'],
+    ['rajapurprimary', 'Rajapur Govt. Primary School', 'রাজাপুর সরকারি প্রাথমিক বিদ্যালয়', -8804, 1097, 175, 'school', 'ov:93e8e08d', 'Primary school in the west of the union.'],
+    ['fazil', 'Mudaffarganj Fazil Degree Madrasah', 'মুদাফফরগঞ্জ ফাযিল ডিগ্রি মাদরাসা', -7721, -3087, 60, 'school', 'ov:8607adf9', 'Senior madrasah beside the bus stand.'],
+    ['sreeyangprimary', 'Sreeyang Govt. Primary School', 'শ্রীয়াং সরকারি প্রাথমিক বিদ্যালয়', -7108, 2757, 40, 'school', 'osm:way 1118499263', 'Primary school at Sreeyang Bazar.'],
+    ['sreeyangvillage', 'Sreeyang Village', 'শ্রীয়াং গ্রাম', -7121, 2895, 90, 'village', 'osm:node 10229618393', 'The village south of the bazaar.'],
   ],
   kandirpar: [
     ['bhakadda', 'Bhakadda High School', 'ভাকড্যা উচ্চ বিদ্যালয়', -3678, -407, 80, 'school', 'osm:way 1243452669', 'High school at Bhakadda.'],
@@ -60,6 +67,8 @@ const rows: Record<string, Row[]> = {
     ['anowara', 'Anowara Momin Dakhil Madrasah', 'আনোয়ারা মোমিন দাখিল মাদ্রাসা', -2961, 917, 90, 'school', 'ov:10675019', 'Madrasah on the way to Keshtola.'],
     ['keshtola', 'Bara Keshtola High School', 'বড় কেশতলা বহুমুখী উচ্চ বিদ্যালয়', -3110, 1640, 90, 'school', 'ov:99be38c7', 'High school at Bara Keshtola.'],
     ['railkandir', 'Kandirpar Railway Bridge', 'কান্দিরপাড় রেল সেতু', -4874, 1157, 190, 'landmark', 'osm:way 1315056007', 'Chandpur line bridge in the south-west of the union.'],
+    ['bhakaddaeidgah', 'Bhakadda Eidgah', 'ভাকড্যা ঈদগাহ ময়দান', -3811, -311, 60, 'worship', 'osm:way 1243452680', 'Eid prayer ground at Bhakadda.'],
+    ['mohara', 'Mohara Ideal School and College', 'মোহরা আইডিয়াল স্কুল অ্যান্ড কলেজ', -2057, -2789, 160, 'school', 'ov:3e36623a', 'School and college in the north of the union.'],
   ],
   gobindapur: [
     ['gobindapur', 'Gobindapur', 'গোবিন্দপুর', -1283, 3073, 120, 'village', 'osm:node 12167826809', 'The village the union is named after.'],
@@ -71,6 +80,10 @@ const rows: Record<string, Row[]> = {
     ['angaria', 'Angaria', 'আঙ্গারিয়া', -1744, 6562, 120, 'village', 'osm:node 11363583670', 'Village on the Ashirpar road.'],
     ['chandpuri', 'Chandpuri Shah Darbar Sharif', 'চাঁদপুরীশাহ্ দরবার শরীফ', -2694, 6656, 100, 'worship', 'ov:81311242', 'Shrine in the far south.'],
     ['mella', 'Mella', 'মেল্লা', -2518, 7795, 120, 'village', 'osm:node 10032776204', 'The southernmost village of the upazila on our map.'],
+    ['ichapuravillage', 'Ichapura', 'ইছাপুরা', -3582, 2813, 110, 'village', 'osm:node 12167826808', 'Village east of Ichapura Bazar.'],
+    ['shatghormadrasa', 'Shatghor Ansaria Madrasah', 'সাতঘর আনছারীয়া নূরানী হাফেজিয়া মাদ্রাসা ও এতিমখানা', -4058, 2857, 45, 'school', 'osm:way 1366028470', 'Hafizia madrasah and orphanage.'],
+    ['polkotdighi', 'Polkot Dighi', 'পলকোট দীঘি', -1365, 5878, 80, 'landmark', 'osm:way 1225365636', 'Large tank beside Polkot.'],
+    ['angariadighi', 'Angaria Choto Dighi', 'আঙ্গারিয়া ছোট দিঘী', -1911, 7079, 195, 'landmark', 'osm:way 1044416870', 'Tank south of Angaria.'],
   ],
   uttarda: [
     ['uttarda', 'Uttarda Union Parishad', 'উত্তরদা ইউনিয়ন পরিষদ', 1411, 4666, 70, 'public', 'osm:node 11283006201', 'Union council office on the Noakhali highway.'],
@@ -82,6 +95,8 @@ const rows: Record<string, Row[]> = {
     ['barakatbag', 'Barakatbag Bus Stop', 'বরকতবাগ বাস স্টপ', 1502, 6056, 70, 'transport', 'osm:node 11283006240', 'Bus stop on the Noakhali highway.'],
     ['dighdair', 'Dighdair', 'দিগধাইর', -1033, 6491, 120, 'village', 'osm:node 11363583671', 'Village in the south.'],
     ['khila', 'Khila Bazar and Station', 'খিলা বাজার ও স্টেশন', 929, 7868, 130, 'market', 'osm:node 6226494132', 'Market and railway station just over the southern boundary.'],
+    ['khilaschool', 'Khila Aziz Ullah High School', 'খিলা আজিজ উল্লাহ উচ্চ বিদ্যালয়', 546, 7512, 100, 'school', 'ov:849818e2', 'High school west of Khila Bazar.'],
+    ['jhikotia', 'Jhikotia Ishaq Mazumder Girls\' High School', 'ঝিকুটিয়া ইসহাক মজুমদার আদর্শ বালিকা উচ্চ বিদ্যালয়', 1153, 7570, 100, 'school', 'ov:9bf156b6', 'Girls\' high school north of Khila.'],
   ],
   azgara: [
     ['azgara', 'Azgara Bazar', 'আজগরা বাজার', 3190, 4067, 150, 'market', 'ov:95bff614', 'The market the union is named after.'],
