@@ -61,7 +61,7 @@ export class World {
     this.mats = createMaterials(this.tex, atlas);
     this.mats.dirt.color.setRGB(1.55, 1.6, 1.62);
     T.build(this.scene, this.tex);
-    this.veg.build(this.scene, this.tex);
+    this.veg.build(this.scene, this.tex, renderer);
     this.grass = new Grass(T, this.tex, 15000);
     this.scene.add(this.grass.mesh);
     this.makeWater();
@@ -157,7 +157,7 @@ export class World {
     this.props.setNight(n);
     const wet = this.sky.rain;
     wetUniform.value = wet;
-    for (const k of ['road_highway', 'road_town', 'road_rural', 'asphalt'] as const) {
+    for (const k of ['road_highway', 'road_town', 'road_rural', 'asphalt', 'road_brick', 'road_earth'] as const) {
       const m = this.mats[k];
       m.roughness = 0.93 - wet * 0.55;
       m.color.setScalar(1 - wet * 0.38);

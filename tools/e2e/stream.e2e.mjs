@@ -22,7 +22,8 @@ const r = JSON.parse(await page.ev(`(async () => {
 })()`));
 check('the world is always there before the rider', r.gaps === 0, `${r.gaps} gaps in ${r.looks} looks over ${r.km40} km at 144 km/h, then ${(r.km - r.km40).toFixed(1)} km faster still`);
 check('no long stalls', r.long <= 5 && r.p95 < 60 && r.p99 < 100, `median ${r.median} ms, 95% ${r.p95}, 99% ${r.p99}, worst ${r.worst}; ${r.long} frames of 0.1 s or more`);
-check('memory does not grow with distance', r.late[0] <= r.early[0] + 8 && r.late[1] <= r.early[1] * 1.35 && r.late[2] <= r.early[2] + 4 && r.late[3] < 14000, `chunks/geometries/textures/colliders ${r.early.join('/')} then ${r.late.join('/')}; heap ${r.heap} MB`);
+// The ceiling on solid things was 14000 until the villages got about twice as many trees.
+check('memory does not grow with distance', r.late[0] <= r.early[0] + 8 && r.late[1] <= r.early[1] * 1.35 && r.late[2] <= r.early[2] + 4 && r.late[3] <= r.early[3] * 1.35 && r.late[3] < 21000, `chunks/geometries/textures/colliders ${r.early.join('/')} then ${r.late.join('/')}; heap ${r.heap} MB`);
 check('unions change on the display', r.unions.length >= 2, r.unions.join(', '));
 check('no square failed to load', !r.failed, r.failed);
 await done(page);

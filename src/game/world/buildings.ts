@@ -9,13 +9,15 @@ import type { Edge, Layout } from './Layout.ts';
 import { zonesIn, type Region } from './region.ts';
 import { ghat, institution, landmarks, shed, shelter, vendor } from './landmarks.ts';
 import { PLACES, zoneAt } from './mapData.ts';
+import { BANDS, PAINT, shopHouse } from './shophouse.ts';
+import { REAL } from './realsites.ts';
 import { academy, gateOnly, lookOf, yard } from './schools.ts';
 import { pondDist, type Plot, type TerrainModel } from './Terrain.ts';
 
 type V3 = [number, number, number];
-const WALLS = [0xe9dcc0, 0xd9e2d2, 0xf0e2c8, 0xc9dbe2, 0xe8c9b4, 0xdedbd0, 0xf2ead6, 0xcfe0c4, 0xe6cfa0, 0xd8c3c9, 0xb9cfd3];
-const TRIM = [0xb5482f, 0x3f7a61, 0x35678c, 0xc79a2e, 0x8a3b45, 0xf4f0e4];
-const TIN = [0xffffff, 0xe8ecee, 0xc98a6c, 0x8fb7a6, 0x86a9c4, 0xd6d2c8];
+const WALLS = PAINT;
+const TRIM = BANDS;
+const TIN = [0xd4d6d2, 0xc3c8c8, 0xa8785e, 0x7f9a8c, 0x7690a4, 0xbcb8ac, 0x9aa7a0];
 const o = newSample();
 
 /** What the generators need to know about the painted sign sheet; the sheet itself stays with the page. */
@@ -110,95 +112,8 @@ export class Buildings {
     this.b.lvl = was;
   }
 
-  /** Concrete shop-house: open shops or shutters below, flats above. Front faces local +z. */
   shopHouse(x: number, z: number, rot: number, w: number, d: number, floors: number, trade = true) {
-    const { b, rng } = this;
-    const g = 3.4;
-    const f = 3.05;
-    const H = g + (floors - 1) * f;
-    this.place(x, z, w, d, rot, H + 2);
-    const wall = rng.pick(WALLS);
-    const trim = rng.pick(TRIM);
-    b.lvl = 'B';
-    b.box('plaster', 0, -0.3, 0, w, H + 0.3, d, wall);
-    b.lvl = 'N';
-    b.box('plaster', 0, -0.3, d / 2 + 0.55, w, 0.48, 1.1, 0xb5afa0);
-    const bays = Math.max(1, Math.round(w / 3.4));
-    const bw = w / bays;
-    const fz = d / 2;
-    for (let i = 0; i < bays; i++) {
-      const cx = -w / 2 + bw * (i + 0.5);
-      if (!trade) {
-        // A brick-built home: windows and a door where a shop would be.
-        b.lvl = 'B';
-        if (i === bays >> 1) this.img('blueDoor', cx, 0.18, fz + 0.03, 1.05, 2.15);
-        else this.window(cx, 1, fz, 1.3);
-        b.lvl = 'N';
-        continue;
-      }
-      const open = rng.chance(0.66);
-      const sign = rng.pick(this.atlas.shopSigns);
-      b.lvl = 'B';
-      if (open) this.img(this.atlas.trade[sign], cx, 0.18, fz + 0.02, bw - 0.36, 2.55, 'lit');
-      else this.img(rng.pick(['shutterA', 'shutterB', 'shutterC', 'shutterD']), cx, 0.18, fz + 0.02, bw - 0.36, 2.55);
-      this.img(sign, cx, 2.72, fz + 0.62, bw - 0.12, 0.86, 'lit', 0.16);
-      b.lvl = 'N';
-      b.box('plaster', cx - bw / 2 + 0.16, 0, fz + 0.22, 0.34, 2.8, 0.44, trim);
-      if (open && rng.chance(0.55)) {
-        // Goods spilling out onto the plinth.
-        for (let k = 0; k < 3; k++) {
-          const s = rng.range(0.35, 0.6);
-          b.box(rng.chance(0.5) ? 'plain' : 'plaster', cx + rng.range(-0.38, 0.38) * bw, 0.18, fz + 0.72, s, s * rng.range(0.6, 1.2), s, rng.pick([0xb8864d, 0x2f7fc1, 0xd9b13a, 0xc34a33, 0x5b8f3c, 0xe8e2d0]));
-        }
-      }
-      if (rng.chance(0.4)) {
-        const c = rng.pick([0xc8d2d4, 0xc0805c, 0x4f8d72, 0x3f78a4]);
-        b.quad('tin', [cx - bw / 2, 2.35, fz + 2.15], [cx + bw / 2, 2.35, fz + 2.15], [cx + bw / 2, 2.85, fz + 0.5], [cx - bw / 2, 2.85, fz + 0.5], c, [0, 0, bw / 1.6, 1]);
-        for (const s of [-1, 1]) b.bar('plain', [cx + (s * bw) / 2.1, 0, fz + 2.1], [cx + (s * bw) / 2.1, 2.36, fz + 2.1], 0.035, 0x6b5a45, 4);
-      }
-    }
-    b.box('plaster', w / 2 - 0.16, 0, fz + 0.22, 0.32, 2.8, 0.44, trim);
-    b.box('plaster', 0, 2.62, fz + 0.36, w + 0.1, 0.14, 0.78, 0xcfc8b6, 0.25, false);
-    for (let k = 1; k < floors; k++) {
-      const y = g + (k - 1) * f;
-      b.box('plaster', 0, y - 0.1, 0.12, w + 0.22, 0.2, d + 0.36, trim);
-      const balcony = rng.chance(0.42);
-      for (let i = 0; i < bays; i++) {
-        const cx = -w / 2 + bw * (i + 0.5);
-        if (balcony) this.img('blueDoor', cx, y + 0.12, fz + 0.03, 0.95, 2.1);
-        b.lvl = 'B';
-        this.window(balcony ? cx + 1.15 : cx, y + 0.95, fz, balcony ? 0.8 : 1.3);
-        b.lvl = 'N';
-      }
-      if (balcony) {
-        b.box('plaster', 0, y, fz + 0.65, w, 0.12, 1.3, 0xcfc8b6, 0.25, false);
-        for (let u = -w / 2 + 0.1; u <= w / 2; u += 0.42) b.box('plain', u, y + 0.12, fz + 1.25, 0.05, 0.85, 0.05, 0x4c5a52);
-        b.box('plain', 0, y + 0.95, fz + 1.25, w, 0.07, 0.08, 0x4c5a52);
-        if (rng.chance(0.6)) for (let i = 0; i < 4; i++) b.box('plain', rng.range(-0.42, 0.42) * w, y + 0.35, fz + 1.3, 0.7, 0.68, 0.03, rng.pick([0xc33d4c, 0xe8d25c, 0x3b7fb0, 0x4c9a62, 0xf0ece0]));
-      }
-      for (const s of [-1, 1]) {
-        const u = this.atlas.uv.window;
-        const X = (s * w) / 2 + s * 0.03;
-        for (const zz of [-d / 4, d / 4]) b.quad('atlas', [X, y + 0.95, zz + s * 0.6], [X, y + 0.95, zz - s * 0.6], [X, y + 2.2, zz - s * 0.6], [X, y + 2.2, zz + s * 0.6], 0xffffff, u);
-      }
-    }
-    // Painted advertisements on bare end walls, as on any main road in the country.
-    if (trade && floors > 1 && d > 6) for (const s of [-1, 1]) {
-      if (!rng.chance(0.5)) continue;
-      const X = (s * w) / 2 + s * 0.035;
-      const hw = Math.min(d * 0.42, 3.9);
-      b.quad('atlas', [X, 0.75, s * hw], [X, 0.75, -s * hw], [X, 0.75 + hw * 0.52, -s * hw], [X, 0.75 + hw * 0.52, s * hw], 0xf2ece0, this.atlas.uv[rng.pick(this.atlas.shopSigns)]);
-    }
-    // Roof: parapet, stair head, water tank and hopeful rebar.
-    for (const [px, pz, pw, pd] of [[0, d / 2 - 0.08, w, 0.16], [0, -d / 2 + 0.08, w, 0.16], [w / 2 - 0.08, 0, 0.16, d], [-w / 2 + 0.08, 0, 0.16, d]]) b.box('plaster', px, H, pz, pw, 0.7, pd, trim);
-    if (floors > 1) {
-      b.lvl = 'B';
-      b.box('plaster', -w * 0.22, H, -d * 0.2, Math.min(2.6, w * 0.4), 2.3, Math.min(2.8, d * 0.4), wall);
-      b.lvl = 'N';
-      b.cyl('plain', w * 0.24, H + 0.5, -d * 0.22, 0.62, 0.62, 1.3, 12, 0x23282b);
-      b.box('plaster', w * 0.24, H, -d * 0.22, 1.2, 0.5, 1.2, 0xa9a394);
-      if (rng.chance(0.5)) for (const sx of [-1, 1]) for (const dx of [-0.08, 0.08]) b.bar('plain', [(sx * w) / 2 - sx * 0.3 + dx, H, d / 2 - 0.3], [(sx * w) / 2 - sx * 0.3 + dx * 2, H + 1.5, d / 2 - 0.3], 0.018, 0x7c4a30, 3);
-    }
+    shopHouse(this, x, z, rot, w, d, floors, trade);
   }
 
   gable(w: number, d: number, y: number, rise: number, over: number, color: number, gableMat: string, gableColor: number, dz = 0) {
@@ -213,39 +128,60 @@ export class Buildings {
     b.box('tin', 0, y + rise - 0.03, dz, 2 * hw, 0.08, 0.3, color, 0.6);
   }
 
-  /** Village house: raised plinth, gable tin roof, veranda. */
+  /** Village house: mud or brick plinth, corrugated walls or half-brick, gable tin roof, veranda on posts. */
   house(x: number, z: number, rot: number, w: number, d: number, style = 0) {
     const { b, rng } = this;
     this.place(x, z, w + 0.3, d + 0.3, rot, 4.5);
     // Styles: 0-4 homestead, 5 kitchen or cowshed without a veranda.
-    const mat = rng.pick(['tin', 'plaster', 'brick', 'tin', 'plaster']);
+    const mat = rng.pick(['tin', 'tin', 'plaster', 'brick', 'tin', 'plaster']);
     const lean = style === 5 || d < 4.6;
     const wall = mat === 'brick' ? 0xffffff : mat === 'tin' ? rng.pick(TIN) : rng.pick(WALLS);
-    const roof = rng.pick(TIN);
-    const s = mat === 'tin' ? 0.6 : mat === 'brick' ? 0.8 : 0.25;
-    b.box('dirt', 0, -0.4, 0, w + 0.8, 0.85, d + 0.8, 0xd8cbb8, 0.3);
+    // Most sheets have rusted; a few roofs are new.
+    const roof = rng.pick([0x9a7360, 0xa8806a, 0x8a6a5a, 0xb4aca0, 0xc8ccca, 0x8d9a94, 0xa25f48]);
+    const s = mat === 'tin' ? 0.6 : mat === 'brick' ? 0.5 : 0.25;
+    const plinth = mat === 'tin' ? 'dirt' : 'plaster';
+    b.box(plinth, 0, -0.4, 0, w + 0.8, 0.85, d + 0.8, plinth === 'dirt' ? 0x9a8c78 : 0x99917f, 0.3);
     if (lean) {
       b.lvl = 'B';
       b.box(mat, 0, 0.45, 0, w, 1.95, d, wall, s);
       this.gable(w, d, 2.4, Math.min(1, d * 0.24), 0.35, roof, mat, wall);
       b.lvl = 'N';
       this.img('door', 0, 0.45, d / 2 + 0.03, 0.95, 1.8);
+      // Firewood and straw stacked along the wall.
+      if (rng.chance(0.4)) for (let i = 0; i < 5; i++) b.bar('plain', [-w * 0.45, 0.5 + i * 0.13, d / 2 + 0.2], [-w * 0.45 + 1.1, 0.5 + i * 0.13, d / 2 + 0.24], 0.06, i % 2 ? 0x7a6248 : 0x8f7552, 4);
       return;
     }
     const wd = d - 1.7;
     b.lvl = 'B';
     b.box(mat, 0, 0.45, -0.85, w, 2.45, wd, wall, s);
     this.gable(w, wd, 2.9, Math.min(2, 0.6 + wd * 0.15), 0.45, roof, mat, wall, -0.85);
-    b.lvl = 'N';
     const fz = -0.85 + wd / 2;
-    b.lvl = 'B';
     b.quad('tin', [-w / 2 - 0.4, 2.2, d / 2 + 0.35], [w / 2 + 0.4, 2.2, d / 2 + 0.35], [w / 2 + 0.4, 2.75, fz + 0.1], [-w / 2 - 0.4, 2.75, fz + 0.1], roof, [0, 0, w / 1.6, 1]);
     b.lvl = 'N';
+    // Brick to the sill under tin walls, as most newer homes are built.
+    if (mat === 'tin' && rng.chance(0.5)) b.box('brick', 0, 0.45, -0.85, w + 0.08, 0.9, wd + 0.08, 0xffffff, 0.5);
     const n = Math.max(3, Math.round(w / 2.4));
-    for (let i = 0; i <= n; i++) b.box('plain', -w / 2 + 0.12 + ((w - 0.24) * i) / n, 0.45, d / 2, 0.12, 1.85, 0.12, 0x6d5136);
-    this.img(rng.chance(0.5) ? 'door' : 'blueDoor', 0, 0.45, fz + 0.03, 1, 2);
-    for (const k of [-1, 1]) this.img('window', k * w * 0.3, 1.2, fz + 0.03, 0.95, 1.1, rng.chance(0.5) ? 'windowLit' : 'atlas');
-    b.box('plaster', 0, -0.2, d / 2 + 0.75, 1.5, 0.4, 0.6, 0xa9a08e);
+    const post = mat === 'tin' ? 0x7a644a : rng.pick([0xb9b3a4, 0x8e3a2e, 0x3f6a58]);
+    for (let i = 0; i <= n; i++) b.box(mat === 'tin' ? 'plain' : 'plaster', -w / 2 + 0.12 + ((w - 0.24) * i) / n, 0.45, d / 2, mat === 'tin' ? 0.1 : 0.2, 1.85, mat === 'tin' ? 0.1 : 0.2, post);
+    b.bar('plain', [-w / 2, 2.27, d / 2], [w / 2, 2.27, d / 2], 0.05, 0x6d5a42, 4);
+    if (rng.chance(0.35)) for (let u = -w / 2 + 0.3; u < w / 2; u += 0.24) if (Math.abs(u) > 0.8) b.box('plain', u, 0.45, d / 2, 0.03, 0.8, 0.03, 0x6a5540);
+    this.img(rng.chance(0.5) ? 'door' : 'blueDoor', 0, 0.45, fz + 0.06, 1, 2);
+    const pane = rng.pick(['windowWood', 'windowGreen', 'windowWood', 'window']);
+    for (const k of [-1, 1]) this.img(pane, k * w * 0.3, 1.2, fz + 0.06, 0.95, 1.05, rng.chance(0.5) ? 'windowLit' : 'atlas');
+    b.box('plaster', 0, -0.2, d / 2 + 0.75, 1.5, 0.4, 0.6, 0x958d7c);
+    // Life on the veranda and in the yard: washing, a water jar, a hand pump on its slab.
+    if (rng.chance(0.3)) {
+      b.bar('plain', [-w / 2 + 0.2, 1.75, d / 2 + 0.6], [w / 2 - 0.2, 1.75, d / 2 + 0.6], 0.01, 0xbdb7a6, 3);
+      for (let i = 0; i < 5; i++) if (rng.chance(0.75)) b.box('plain', (i / 4 - 0.5) * w * 0.8, 0.95, d / 2 + 0.6, 0.7, 0.8, 0.02, rng.pick([0xa23a44, 0xc9b85a, 0x3b6f96, 0x4c855a, 0xd8d3c2, 0x7a4a86, 0xc77a3a]));
+    }
+    if (rng.chance(0.3)) {
+      const u = w / 2 + 0.95;
+      b.box('plaster', u, -0.1, d / 2 - 0.4, 1.1, 0.22, 1.2, 0x8f897b);
+      b.cyl('steel', u, 0.12, d / 2 - 0.5, 0.05, 0.07, 0.75, 6, 0x4f6a5a);
+      b.bar('steel', [u, 0.85, d / 2 - 0.5], [u, 0.62, d / 2 + 0.1], 0.025, 0x4f6a5a, 4);
+      b.bar('steel', [u, 0.7, d / 2 - 0.5], [u, 0.6, d / 2 - 0.22], 0.03, 0x4f6a5a, 4);
+    }
+    for (let i = 0; i < 2; i++) if (rng.chance(0.4)) b.cyl('plaster', -w * 0.4 + i * 0.5, 0.45, d / 2 - 0.35, 0.12, 0.2, 0.34, 8, 0x8a4f36);
   }
 
   hay(x: number, z: number) {
@@ -489,7 +425,8 @@ export class Buildings {
     const [id, kind, x, z, w, d, rot, depth] = s;
     const f = { x, z, w, d, rot };
     const sign = `plate_${id}`;
-    if (kind === 'mosque') this.mosque(x, z, rot, Math.min(w, d) > 15);
+    if (REAL[id]) REAL[id](this, f, depth, sign);
+    else if (kind === 'mosque') this.mosque(x, z, rot, Math.min(w, d) > 15);
     else if (kind === 'temple') this.temple(f, sign);
     else if (kind === 'station') institution(this, f, 1, 0xf0e0b8, 0xa8412f, sign, 'names');
     else {

@@ -27,7 +27,9 @@ function ribbon(b: Batcher, L: Layout, e: Edge, reg: Region) {
     e.path.at(u0, A);
     e.path.at(u1, B);
     if (!reg.has((A.x + B.x) / 2, (A.z + B.z) / 2)) continue;
-    Q(b, `road_${ROAD[e.type]}`, side(A, -hw), side(A, hw), side(B, hw), side(B, -hw), 0xffffff, [1, u0 / 12, 0, u1 / 12]);
+    const top = surfaceOf(e);
+    const rep = top === 'brick' ? hw * 2 : top === 'earth' ? 8 : 12;
+    Q(b, `road_${top}`, side(A, -hw), side(A, hw), side(B, hw), side(B, -hw), 0xffffff, [1, u0 / rep, 0, u1 / rep]);
     if (e.bridges.some((k) => Math.abs((u0 + u1) / 2 - k.s) < k.half)) continue;
     if (L.walkway(e, u0) && L.walkway(e, u1)) {
       // Kerb painted in alternating blocks, paved footpath, and a covered drain behind it.
@@ -43,11 +45,21 @@ function ribbon(b: Batcher, L: Layout, e: Edge, reg: Region) {
       }
       continue;
     }
-    Q(b, 'dirt', side(A, hw, -0.01), side(A, hw + 1.7, -0.2), side(B, hw + 1.7, -0.2), side(B, hw, -0.01), 0xd9d0c2, [0, u0 / 1.6, 1, u1 / 1.6], [0, 1, 0]);
-    Q(b, 'dirt', side(A, -hw - 1.7, -0.2), side(A, -hw, -0.01), side(B, -hw, -0.01), side(B, -hw - 1.7, -0.2), 0xd9d0c2, [1, u0 / 1.6, 0, u1 / 1.6], [0, 1, 0]);
+    Q(b, 'verge', side(A, hw, -0.01), side(A, hw + 1.9, -0.14), side(B, hw + 1.9, -0.14), side(B, hw, -0.01), 0xffffff, [0, u0 / 1.6, 1, u1 / 1.6], [0, 1, 0]);
+    Q(b, 'verge', side(A, -hw - 1.9, -0.14), side(A, -hw, -0.01), side(B, -hw, -0.01), side(B, -hw - 1.9, -0.14), 0xffffff, [1, u0 / 1.6, 0, u1 / 1.6], [0, 1, 0]);
   }
 }
 
+/**
+ * What a road is topped with. Highways, town streets and the roads between unions are tarred. Village lanes are mixed:
+ * tar, brick on edge and bare earth all appear in photographs from the unions, but which lane has which is our choice.
+ */
+export const surfaceOf = (e: Edge) => {
+  if (e.type !== 'lane') return ROAD[e.type];
+  // Lanes of one neighbourhood share a surface.
+  const k = Math.imul(Math.floor(e.path.px[0] / 650) + 91, 73856093) ^ Math.imul(Math.floor(e.path.pz[0] / 650) + 57, 19349663);
+  return (['brick', 'earth', 'rural', 'earth', 'brick'] as const)[(k >>> 3) % 5];
+};
 const ROAD = { highway: 'highway', town: 'town', rural: 'rural', lane: 'rural' };
 function junction(b: Batcher, n: Node) {
   const ring: V3[] = [];
@@ -75,7 +87,8 @@ function junction(b: Batcher, n: Node) {
     }
   });
   const c: V3 = [n.x, 0, n.z];
-  ring.forEach((p, i) => b.tri('asphalt', c, p, ring[(i + 1) % ring.length], n.arms.every((k) => k.e.type === 'rural' || k.e.type === 'lane') ? 0xf3e9da : 0xffffff, 0.16));
+  const soft = n.arms.every((k) => k.e.type === 'lane') && n.arms.some((k) => surfaceOf(k.e) !== 'rural');
+  ring.forEach((p, i) => b.tri(soft ? 'dirt' : 'asphalt', c, p, ring[(i + 1) % ring.length], n.arms.every((k) => k.e.type === 'rural' || k.e.type === 'lane') ? 0xf3e9da : 0xffffff, 0.16));
 
   if (!n.signal && !n.arms.every((k) => k.e.type === 'town' || k.e.type === 'highway')) return;
   for (const a of arms) {
@@ -124,10 +137,13 @@ function bridges(b: Batcher, col: ColliderGrid, reg: Region) {
         // Railing: posts in alternating red and white, two horizontal rails.
         const p = side(A, (e.hw + 0.32) * d);
         b.at(p[0], p[1] + 0.1, p[2], Math.atan2(A.tx, A.tz));
-        b.box('plaster', 0, 0, 0, 0.22, 1.0, 0.22, i % 2 ? 0xc8402f : 0xf2efe6);
+        b.box('plaster', 0, 0, 0, 0.26, 1.06, 0.3, 0xb8322a);
         b.at(0, 0, 0);
         const q = side(B, (e.hw + 0.32) * d);
-        for (const h of [0.55, 0.98]) b.bar('plain', [p[0], p[1] + h, p[2]], [q[0], q[1] + h, q[2]], 0.055, 0xe8e4d8);
+        for (const h of [0.5, 0.9]) for (const k of [0, 1, 2]) {
+          const f = (t: number): V3 => [p[0] + (q[0] - p[0]) * t, p[1] + h + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+          b.bar('plaster', f(k / 3), f((k + 1) / 3), 0.09, k === 1 ? 0xb8322a : 0xf0ece2, 4);
+        }
         const len = Math.hypot(q[0] - p[0], q[2] - p[2]);
         col.add(makeBox((p[0] + q[0]) / 2, (p[2] + q[2]) / 2, 0.35, len + 0.2, Math.atan2(q[0] - p[0], q[2] - p[2]), p[1] - 1, p[1] + 1.1, 'rail'));
       }

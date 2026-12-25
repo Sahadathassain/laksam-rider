@@ -54,7 +54,7 @@ export const PRIMARY = [
   G(43, 'হারাখাল', 'Harakhal', U, 'Harakhal', 1991, ['lged', 2583, 6810, '87-390']),
   G(44, 'ঠেঙ্গারপাড়', 'Thengarpar', U, 'Tengarpar', 1994, ['village', '87-919']),
   G(45, 'দক্ষিণ চাঁদপুর', 'South Chandpur', P, 'Dakshin Chandpur', 1938, null, 'The village is not labelled on the atlas map, so no symbol can be tied to it.'),
-  G(46, 'গোবিন্দপুর', 'Gobindapur', P, 'Purba Gobindapur', 1901, ['at', -1283, 3073, 'Centre of Gobindapur village on OpenStreetMap.']),
+  G(46, 'গোবিন্দপুর', 'Gobindapur', P, 'Purba Gobindapur', 1901, ['at', -842, 3060, 'Mapped outline 52 m from an unnamed LGED primary school symbol at Gobindapur; the match is our reading.', 'village', 400], 'No photograph was found. The building in the game follows a classroom row photographed in the same union.'),
   G(47, 'ইছাপুরা কেন্দ্রীয়', 'Ichapura Central', P, 'Bara Ichhapur', 1962, ['place', 'ichapuraschool']),
   G(48, 'ইছাপুরা পূর্ব', 'Ichapura East', P, 'Bara Ichhapur', 1969, ['lged', -3014, 2739, '35-086']),
   G(49, 'মোহাম্মদপুর', 'Mohammadpur', P, 'Mohammadpur', 1969, ['lged', -1293, 1686, '35-570']),
@@ -93,12 +93,12 @@ const H = I('high'), C = I('college'), D = I('madrasa');
 export const HIGH = [
   H('pilotgirls', 'লাকসাম পাইলট বালিকা উচ্চ বিদ্যালয়', "Laksam Pilot Girls' High School", T, 'Laksam', 0, 105857, null, 'One unnamed LGED high-school symbol stands at the north end of the bazaar; it may be this school or N.F. & B.N.'),
   H('pilot', 'লাকসাম সরকারি পাইলট উচ্চ বিদ্যালয়', 'Laksam Govt. Pilot High School', T, 'Laksam', 1923, 105855, ['place', 'pilot']),
-  H('nfbn', 'নবাব ফয়জুন্নেছা ও বদরুন্নেছা উচ্চ বিদ্যালয়', 'Nawab Faizunnessa and Badrunnessa High School', T, 'Laksam', 1901, 105854, null),
+  H('nfbn', 'নবাব ফয়জুন্নেছা ও বদরুন্নেছা উচ্চ বিদ্যালয়', 'Nawab Faizunnessa and Badrunnessa High School', T, 'Paschimgaon', 1901, 105854, ['at', -448, 1166, 'Paschimgaon, where the upazila portal shows its buildings; the plot is our choice.', 'village', 500], 'Its look follows photographs on the upazila portal. The plot it stands on in the game is our choice.'),
   H('malek', 'এ. মালেক ইনস্টিটিউশন (রেলওয়ে হাই স্কুল)', 'A. Malek Institution (Railway High School)', T, 'Laksam', 1950, 105856, ['ov', 'dd99687e', 23.23845, 91.1273], 'Two unrelated shops share this listing point, so it may be a street address rather than the school.'),
   H('alamin', 'আল-আমিন ইনস্টিটিউট', 'Al-Amin Institute', T, 'Paschimgaon', 1983, 105887, ['ov', '9092b3bc', 23.23476, 91.11549], 'An LGED high-school symbol falls 24 m from the listing.'),
   H('ashwadiahs', 'অশ্বদিয়া আদর্শ উচ্চ বিদ্যালয়', 'Ashwadia Ideal High School', B, 'Uttar Ashwadia', 1993, 105894, ['village', '17-950']),
   H('jyotipal', 'জ্যোতিঃপাল মহাথেরো উচ্চ বিদ্যালয়', 'Jyotipal Mahathero Buddhist Orphanage High School', B, 'Baraigon', 1992, 105892, ['at', -618, -3607, 'Listing of the Buddhist Education Foundation on Baraigaon Road; the school itself is not mapped.']),
-  H('baraigongirls', 'বরইগাঁও বালিকা উচ্চ বিদ্যালয়', "Boroigaon Girls' High School", B, 'Baraigon', 1969, 105876, ['village', '17-102']),
+  H('baraigongirls', 'বরইগাঁও বালিকা উচ্চ বিদ্যালয়', "Boroigaon Girls' High School", B, 'Baraigon', 1969, 105876, ['at', -1931, -3872, 'Baraigon village label 17-102, BBS Small Area Atlas 2017; the plot within it is our choice.', 'village', 700], 'Its look follows a photograph on a union portal. The plot it stands on in the game is our choice.'),
   H('bhabokparahs', 'ভাবকপাড়া জনতা উচ্চ বিদ্যালয়', 'Bhabokpara Janata High School', B, 'Bhabak Para', 1995, 105898, ['village', '17-132'], 'The official list still has it as a lower secondary school; the Cumilla Board lists a high school.'),
   H('torabali', 'তোরাব আলী উচ্চ বিদ্যালয়', 'Torab Ali High School', M, 'Kagaia', 1996, 105847, ['place', 'torabali']),
   H('jalal', 'জালাল মেমোরিয়াল উচ্চ বিদ্যালয়', 'Jalal Memorial High School', M, 'Paschim Lakshmipur', 1968, 105875, ['place', 'jalal']),
@@ -106,7 +106,7 @@ export const HIGH = [
   H('razapurschool', 'রাজাপুর উচ্চ বিদ্যালয়', 'Rajapur High School', M, 'Paschim Rajapur', 1965, 105868, ['place', 'razapurschool']),
   H('bhakadda', 'ভাকড্যা উচ্চ বিদ্যালয়', 'Bhakadda High School', K, 'Bhakarda', 1969, 105878, ['place', 'bhakadda']),
   H('abulkhayer', 'শহীদ আবুল খায়ের উচ্চ বিদ্যালয়', 'Shahid Abul Khayer High School', K, '', 1972, 105880, null),
-  H('gobindapurhs', 'গোবিন্দপুর ইউনিয়ন উচ্চ বিদ্যালয়', 'Gobindapur Union High School', P, 'Purba Gobindapur', 1989, 105890, ['at', -1283, 3073, 'Centre of Gobindapur village on OpenStreetMap.']),
+  H('gobindapurhs', 'গোবিন্দপুর ইউনিয়ন উচ্চ বিদ্যালয়', 'Gobindapur Union High School', P, 'Purba Gobindapur', 1989, 105890, ['at', -965, 2844, 'Gobindapur village on OpenStreetMap; the plot within it is our choice.', 'village', 400], 'No photograph or exact position was found. The building in the game follows a school compound photographed in the same union.'),
   H('ichapurahs', 'ইছাপুরা সেন্ট্রাল উচ্চ বিদ্যালয়', 'Ichhapura Central High School', P, 'Bara Ichhapur', 1972, 105837, ['at', -3895, 2760, 'Unnamed school buildings beside Ichapura Central Primary School on OpenStreetMap, probably this school.']),
   H('mellahs', 'মেল্লা জে.সি.সি.কে. উচ্চ বিদ্যালয়', 'Mella J.C.C.K. High School', P, 'Mella', 1951, 105864, ['at', -2518, 7795, 'Centre of Mella village on OpenStreetMap.']),
   H('uttardaschool', 'উত্তরদা উচ্চ বিদ্যালয়', 'Uttarda High School', U, 'Chandipur (Uttarda)', 1965, 105870, ['place', 'uttardaschool']),
@@ -150,6 +150,7 @@ export const UNLISTED = [
   { ...N('mohara', 'মোহরা আইডিয়াল স্কুল অ্যান্ড কলেজ', 'Mohara Ideal School and College', K, 'Kemtali', 0, 0, ['place', 'mohara'], 'The listing sits on a rounded coordinate that other listings share, so the position is only approximate.'), type: 'college' },
   { ...N('anowara', 'আনোয়ারা মোমিন দাখিল মাদ্রাসা', 'Anowara Momin Dakhil Madrasah', K, 'Tangirpar', 0, 0, ['place', 'anowara']), type: 'madrasa' },
   { ...N('shatghormadrasa', 'সাতঘর আনছারীয়া নূরানী হাফেজিয়া মাদ্রাসা ও এতিমখানা', 'Shatghor Ansaria Madrasah', P, 'Satghar', 0, 0, ['place', 'shatghormadrasa']), type: 'madrasa' },
+  { ...N('betihatimadrasa', 'বেতিহাটি মাদ্রাসা', 'Betihati Madrasah', P, 'Betihati', 0, 0, ['at', -4241, 3382, 'Betihati village (mauza 35-140), BBS Small Area Atlas 2017; the plot within it is our choice.', 'village', 700], 'Named by the owner of this project. We found it on no official list and found no photograph, so building and plot are placeholders.'), type: 'madrasa' },
   { ...N('ummalqura', 'লাকসাম উম্মুল কুরা মাদ্রাসা', 'Laksam Umm Al Qura Madrasah', T, 'Purba Laksam', 0, 0, ['ov', '381797cd', 23.23864, 91.12998]), type: 'madrasa' },
   { ...N('polytechnic', 'লাকসাম মডার্ন পলিটেকনিক ইনস্টিটিউট', 'Laksam Modern Polytechnic Institute', T, 'Laksam', 0, 0, ['ov', '7dbc9fba', 23.23983, 91.12346]), type: 'college' },
 ];
@@ -174,7 +175,13 @@ export const GOVERNMENT = [
   O('postoffice', 'লাকসাম পোস্ট অফিস', 'Laksam Post Office', T, 'Thana Road', 0, 0, ['ov', '8b9a1257', 23.24006, 91.11927]),
   O('veterinary', 'সরকারি পশু হাসপাতাল', 'Govt. Veterinary Hospital', T, 'Highway', 0, 0, ['ov', 'e9d63e65', 23.23737, 91.12351]),
   O('auditorium', 'পৌর কমিউনিটি সেন্টার কাম অডিটোরিয়াম', 'Municipality Auditorium', T, '', 0, 0, null, 'Work was inaugurated on 6 December 2019 (press photo, public domain). No open source gives its position.'),
+  O('gobindapurup', 'গোবিন্দপুর ইউনিয়ন পরিষদ', 'Gobindapur Union Parishad', P, 'Mohammadpur', 0, 0, ['at', -1314, 1707, 'The union portal places it at Mohammadpur just past Gazimura on the Manoharganj road, 1 km from the upazila; the plot is our choice.', 'village', 500], 'Its look follows a photograph on the union portal.'),
   O('uttarda', 'উত্তরদা ইউনিয়ন পরিষদ', 'Uttarda Union Parishad', U, 'Uttarda', 0, 0, ['place', 'uttarda']),
 ];
+/** Places of worship whose position is not on a map: how sure we are, and why. */
+export const WORSHIP = {
+  betihatimosque: { conf: 'village', acc: 700, loc: 'Betihati', src: 'Betihati village (mauza 35-140), BBS Small Area Atlas 2017', note: 'Number 21 on the union portal list of mosques. The plot within the village is our choice, and no photograph was found, so the building is a typical village mosque, not a likeness.' },
+  kaliapurdarbar: { conf: 'approximate', acc: 60, loc: 'Kaliapur', src: 'camera position of a Wikimedia Commons photograph (CC BY-SA 4.0)', note: 'Placed on the largest mapped outline 30 m from where a licensed photograph was taken.' },
+};
 /** Landmarks the game already had, listed here so the master file is complete. */
-export const LANDMARK_IDS = ['station', 'daulatganj', 'chitoshi', 'bazar', 'terminal', 'bypass', 'stadium', 'dighi', 'nawabbari', 'jamemasjid', 'cinema', 'bizra', 'poranpur', 'bhabokpara', 'mudaffarganj', 'sreeyang', 'ichapura', 'azgara', 'fulgaon', 'khila', 'dakatia', 'rajghat', 'railbridge', 'mandir', 'choto'];
+export const LANDMARK_IDS = ['station', 'daulatganj', 'chitoshi', 'bazar', 'terminal', 'bypass', 'stadium', 'dighi', 'nawabbari', 'jamemasjid', 'cinema', 'bizra', 'poranpur', 'bhabokpara', 'mudaffarganj', 'sreeyang', 'ichapura', 'azgara', 'fulgaon', 'khila', 'betihatimosque', 'kaliapurdarbar', 'dakatia', 'rajghat', 'railbridge', 'mandir', 'choto'];

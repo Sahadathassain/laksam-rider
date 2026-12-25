@@ -16,6 +16,8 @@ import { INFO } from './world/institutions.ts';
 import { blinkUniform } from './vehicles/parts.ts';
 import type { TimeOfDay } from './world/Sky.ts';
 import { World } from './world/World.ts';
+import { setRelief } from './world/materials.ts';
+import { Finish } from './Finish.ts';
 
 const Q: Record<Quality, { pr: number; shadow: number; half: number; grass: number; draw: number; fog: number; cars: number; peds: number }> = {
   low: { pr: 0.8, shadow: 1024, half: 26, grass: 0, draw: 250, fog: 430, cars: 34, peds: 30 },
@@ -376,6 +378,7 @@ export class Game {
     if (!old || old.quality !== s.quality) {
       this.scale = 1;
       this.world.drawDist = q.draw;
+      setRelief(this.world.mats, this.world.tex, s.quality !== 'low');
       this.world.sky.fogFar = q.fog;
       this.world.sky.shadows(true, q.shadow, q.half);
       this.world.grass.mesh.count = q.grass;
@@ -466,14 +469,27 @@ export class Game {
     const ms = Math.max(0.1, now - this.last);
     this.last = now;
     if (this.frozen) {
-      this.renderer.render(this.world.scene, this.camera);
+      this.draw(this.world.scene);
       return;
     }
     this.adapt(ms);
     this.tick(Math.min(ms / 1000, 0.1));
     const garage = store.get().screen === 'garage';
-    this.renderer.render(garage ? this.garage.scene : this.world.scene, this.camera);
+    this.draw(garage ? this.garage.scene : this.world.scene);
   }
+
+  private finish: Finish | null = null;
+  private draw(scene: THREE.Scene) {
+    const want = store.get().settings.quality === 'high' && !this.plain;
+    if (want !== !!this.finish) {
+      this.finish?.dispose();
+      this.finish = want ? new Finish() : null;
+    }
+    if (this.finish && scene === this.world.scene) this.finish.render(this.renderer, scene, this.camera, this.world.sky.night);
+    else this.renderer.render(scene, this.camera);
+  }
+  /** Leave out the finishing pass, for comparisons. */
+  plain = false;
 
   /** Advance everything by dt seconds. Public so tests can step deterministically. */
   tick(real: number) {

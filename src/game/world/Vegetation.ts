@@ -66,7 +66,9 @@ function crown(lobes: number[][], cards: number, size: number, seed: number, tin
         const l = Math.hypot(nx, ny, nz) || 1;
         n.setXYZ(j, nx / l, ny / l, nz / l);
       }
-      out.push(part(g, 1, C(tint), (_x, y) => 0.62 + 0.5 * ((y - bot) / (top - bot))));
+      // Light falls off towards the heart and the underside of the crown.
+      const seen = 0.62 + 0.42 * k;
+      out.push(part(g, 1, C(tint), (_x, y) => seen * (0.5 + 0.72 * ((y - bot) / (top - bot)))));
     }
   }
   return out;
@@ -98,41 +100,81 @@ function frond(len: number, width: number, up: number, droop: number, yaw: numbe
 
 /** `lite` versions keep the outline with a third of the leaves, for trees too far off to count them. */
 function species(lite: boolean) {
-  const few = (n: number) => (lite ? Math.ceil(n * 0.4) : n);
-  const big = lite ? 1.45 : 1;
+  const few = (n: number) => (lite ? Math.ceil(n * 0.36) : n);
+  const big = lite ? 1.5 : 1;
+  /** Limbs from the fork of the trunk into each part of the crown. */
+  const limbs = (from: number[], to: number[][], r: number, color = 0x6b5a45) =>
+    lite ? [] : to.map((q) => {
+      const d = new THREE.Vector3(q[0] - from[0], q[1] - from[1], q[2] - from[2]);
+      const g = new THREE.CylinderGeometry(r * 0.4, r, d.length(), 5, 1, true).translate(0, d.length() / 2, 0);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(from[0], from[1], from[2]);
+      return part(g, 0, C(color));
+    });
+  // Mango, jackfruit and their like: a broad, dark, low dome.
   const mango = mergeGeometries([
-    trunk(0.36, 0.2, 3.4), ...crown([[0, 5.6, 0, 3.1, 2.4], [1.5, 4.7, 0.9, 2, 1.6], [-1.5, 4.9, -0.8, 2.1, 1.6]], few(9), 2.9 * big, 3, 0xffffff),
+    trunk(0.34, 0.22, 2.9, 0.12, 7, 0x5f5342), ...limbs([0.1, 2.5, 0], [[0, 5, 0], [1.6, 4.4, 1], [-1.6, 4.5, -0.9]], 0.17, 0x5f5342),
+    ...crown([[0, 5.7, 0, 2.7, 2.1], [1.8, 4.6, 1.1, 2, 1.5], [-1.8, 4.7, -0.9, 2.1, 1.6], [-0.7, 4.3, 1.8, 1.8, 1.4], [0.9, 4.8, -1.8, 1.9, 1.5]], few(10), 2.2 * big, 3, 0xffffff),
   ]);
+  // Rain tree (shil koroi) over the main roads: a high spreading umbrella on long limbs.
   const rain = mergeGeometries([
-    trunk(0.45, 0.24, 5.4), ...crown([[0, 8.2, 0, 4.4, 2.1], [2.6, 7.4, 1.2, 2.8, 1.5], [-2.4, 7.6, -1.5, 2.9, 1.5]], few(10), 3.7 * big, 9, 0xf4ffd8),
+    trunk(0.44, 0.27, 5, 0.2, 7, 0x6e6250), ...limbs([0.2, 4.7, 0], [[0, 7.8, 0], [3, 7.2, 1.3], [-2.9, 7.4, -1.6], [-1.4, 7.1, 2.7], [1.5, 7.3, -2.8]], 0.2, 0x6e6250),
+    ...crown([[0, 8.7, 0, 3.3, 1.5], [3.1, 7.7, 1.4, 2.6, 1.3], [-3, 7.9, -1.7, 2.7, 1.3], [-1.6, 7.6, 2.9, 2.4, 1.2], [1.6, 7.8, -3, 2.5, 1.3]], few(10), 2.6 * big, 9, 0xeef4d4),
   ]);
-  const bush = mergeGeometries(crown([[0, 0.75, 0, 1.3, 0.95]], few(9), 1.55 * big, 5, 0xffffff));
-  const coco: THREE.BufferGeometry[] = [trunk(0.24, 0.14, 8.6, 0.9, 6, 0x8b7a63)];
-  for (let i = 0; i < (lite ? 8 : 13); i++) coco.push(frond(3.5, 1.7, i % 2 ? 1.5 : 0.6, i % 2 ? 2.6 : 2.9, i * 2.4, [0.9, 8.5, 0], false));
+  // Mahogany and the other timber trees planted in rows round ponds and along lanes: slim stem, tall narrow head.
+  const timber = mergeGeometries([
+    trunk(0.17, 0.09, 6.4, 0.35, 6, 0x8a7a62), ...crown([[0.35, 7.9, 0, 1.55, 2.2], [0.1, 6, 0.4, 1.35, 1.2], [0.6, 9.6, -0.1, 1, 1.2]], few(9), 1.9 * big, 17, 0xf6fbe6),
+  ]);
+  const bush = mergeGeometries(crown([[0, 0.7, 0, 1.3, 0.8], [0.9, 0.45, 0.5, 0.8, 0.5]], few(8), 1.15 * big, 5, 0xffffff));
+  const coco: THREE.BufferGeometry[] = [trunk(0.22, 0.13, 8.6, 0.9, 6, 0x857863)];
+  for (let i = 0; i < (lite ? 8 : 15); i++) coco.push(frond(3.4, 1.5, i % 3 ? (i % 3 === 1 ? 1.2 : 0.35) : 2, i % 3 ? 2.9 : 2.4, i * 2.4, [0.9, 8.5, 0], false, i % 5 === 4 ? 0xd9b277 : 0xffffff));
   if (!lite) for (let i = 0; i < 5; i++) coco.push(part(new THREE.IcosahedronGeometry(0.17, 0).translate(0.9 + Math.cos(i * 1.3) * 0.28, 8.25, Math.sin(i * 1.3) * 0.28), 0, C(0x7d8b35)));
-  const betel: THREE.BufferGeometry[] = [trunk(0.11, 0.08, 9.4, 0.15, 5, 0xa39a84)];
-  for (let i = 0; i < 8; i++) betel.push(frond(1.7, 1.05, i % 2 ? 1.3 : 0.7, 1.7, i * 2.4, [0.15, 9.3, 0], false));
+  const betel: THREE.BufferGeometry[] = [trunk(0.1, 0.07, 9.4, 0.25, 5, 0xa39a84), trunk(0.1, 0.13, 0.9, 0, 5, 0x7f9a4a).translate(0.24, 9, 0)];
+  for (let i = 0; i < 8; i++) betel.push(frond(1.7, 1.05, i % 2 ? 1.3 : 0.7, 1.7, i * 2.4, [0.25, 9.7, 0], false));
+  // Palmyra (tal): straight dark pillar with a round head of fans, in rows along field paths.
+  const tal: THREE.BufferGeometry[] = [trunk(0.27, 0.21, 9.6, 0.1, 7, 0x55504a)];
+  for (let i = 0; i < (lite ? 9 : 22); i++) {
+    const v = 1 - (2 * (i + 0.5)) / (lite ? 9 : 22);
+    const a = i * 2.4;
+    const q = Math.sqrt(1 - v * v);
+    const g = new THREE.PlaneGeometry(2.1 * big ** 0.5, 2.1 * big ** 0.5).toNonIndexed();
+    const d = new THREE.Vector3(Math.cos(a) * q, v * 0.8 + 0.12, Math.sin(a) * q).normalize();
+    g.applyMatrix4(new THREE.Matrix4().lookAt(new THREE.Vector3(), new THREE.Vector3(-d.z * 0.8 + d.x * 0.4, 0.75, d.x * 0.8 + d.z * 0.4), d).setPosition(d.x * 1.35 + 0.1, 10 + d.y * 1.25, d.z * 1.35));
+    const n = g.getAttribute('normal');
+    for (let j = 0; j < n.count; j++) n.setXYZ(j, d.x, Math.abs(d.y) * 0.6 + 0.4, d.z);
+    tal.push(part(g, 1, C(v < -0.45 ? 0xb99c6a : 0xffffff), () => 1.25 + 0.4 * v));
+  }
   const banana: THREE.BufferGeometry[] = [];
-  for (const [bx, bz, s] of [[0, 0, 1], [0.8, 0.5, 0.75], [-0.6, 0.6, 0.85]]) {
+  for (const [bx, bz, s] of [[0, 0, 1], [0.9, 0.5, 0.75], [-0.7, 0.7, 0.85], [0.2, -0.9, 0.6]]) {
     banana.push(trunk(0.14 * s, 0.09 * s, 1.9 * s, 0, 6, 0x8c9a55).translate(bx, 0, bz));
-    for (let i = 0; i < 6; i++) banana.push(frond(1.6 * s, 0.75 * s, 1.5 * s, 1.5 * s, i * 2.4 + bx, [bx, 1.8 * s, bz], true));
+    for (let i = 0; i < 7; i++) banana.push(frond(1.9 * s, 0.72 * s, (i < 3 ? 2.1 : 1.3) * s, (i < 3 ? 0.9 : 1.6) * s, i * 2.4 + bx, [bx, 1.8 * s, bz], true, i === 6 ? 0xc9a873 : 0xffffff));
   }
   const bamboo: THREE.BufferGeometry[] = [];
   const rng = makeRng(8);
-  for (let i = 0; i < (lite ? 5 : 12); i++) {
+  for (let i = 0; i < (lite ? 5 : 16); i++) {
     const a = i * 2.4;
-    const r = 0.25 + i * 0.07;
-    const h = rng.range(6, 9);
-    const g = new THREE.CylinderGeometry(0.03, 0.055, h, 4, 4, true).translate(0, h / 2, 0);
+    const r = 0.25 + i * 0.06;
+    const h = rng.range(6, 9.5);
+    const g = new THREE.CylinderGeometry(0.025, 0.05, h, 4, 4, true).translate(0, h / 2, 0);
     const p = g.getAttribute('position');
     for (let j = 0; j < p.count; j++) {
       const t = p.getY(j) / h;
-      p.setXYZ(j, p.getX(j) + Math.cos(a) * (r + 2.1 * t * t), p.getY(j) - t * t * 0.8, p.getZ(j) + Math.sin(a) * (r + 2.1 * t * t));
+      p.setXYZ(j, p.getX(j) + Math.cos(a) * (r + 2.2 * t * t), p.getY(j) - t * t * 0.9, p.getZ(j) + Math.sin(a) * (r + 2.2 * t * t));
     }
-    bamboo.push(part(g, 0, C(0x8d9a4a)));
+    bamboo.push(part(g, 0, C(i % 3 ? 0x7f8a45 : 0xa09a5a)));
   }
-  bamboo.push(...crown([[0, 6.2, 0, 2.5, 2.4]], few(13), 2.4 * big, 12, 0xeaffc0));
-  return { mango, rain, bush, coco: mergeGeometries(coco), betel: mergeGeometries(betel), banana: mergeGeometries(banana), bamboo: mergeGeometries(bamboo) };
+  bamboo.push(...crown([[0, 6.6, 0, 2.5, 1.9], [0.8, 4.6, 0.4, 1.9, 1.5]], few(12), 1.9 * big, 12, 0xeef6c8));
+  // Water hyacinth: a raft of thick round leaves with a few mauve flower spikes.
+  const hyacinth: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < (lite ? 8 : 20); i++) {
+    const a = i * 2.4;
+    const r = Math.sqrt((i + 0.5) / 20) * 1.7;
+    const g = new THREE.PlaneGeometry(0.95 * big, 0.95 * big).toNonIndexed().rotateX(-0.75 - 0.5 * ((i * 0.37) % 1)).rotateY(a * 1.7).translate(Math.cos(a) * r, 0.16 + 0.12 * ((i * 0.61) % 1), Math.sin(a) * r);
+    const n = g.getAttribute('normal');
+    for (let j = 0; j < n.count; j++) n.setXYZ(j, 0, 1, 0);
+    hyacinth.push(part(g, 1, C(0xe6ffb4), () => 1.15));
+    if (!lite && i % 6 === 2) hyacinth.push(part(new THREE.IcosahedronGeometry(0.085, 0).scale(1, 1.8, 1).translate(Math.cos(a) * r, 0.5, Math.sin(a) * r), 0, C(0xb39ad6)));
+  }
+  return { mango, rain, timber, bush, coco: mergeGeometries(coco), betel: mergeGeometries(betel), tal: mergeGeometries(tal), banana: mergeGeometries(banana), bamboo: mergeGeometries(bamboo), hyacinth: mergeGeometries(hyacinth) };
 }
 export type Species = keyof ReturnType<typeof species>;
 
@@ -155,9 +197,66 @@ function foliageMaterial(map: THREE.Texture) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying float vLeaf;')
       .replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); diffuseColor *= mix(vec4(1.0), tx, step(0.5, vLeaf));')
-      .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;');
+      .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;')
+      // Sun shining through the leaves when you look towards it.
+      .replace('#include <opaque_fragment>', `
+        #if NUM_DIR_LIGHTS > 0
+          vec3 toSun = directionalLights[0].direction;
+          outgoingLight += diffuseColor.rgb * vec3(1.05, 1.1, 0.4) * directionalLights[0].color * 0.09 * vLeaf * pow(max(dot(-normalize(vViewPosition), toSun), 0.0), 3.0);
+        #endif
+        #include <opaque_fragment>`);
   };
   return m;
+}
+
+/** Pictures of each tree, taken once at start-up from the near model, for the far ones: two crossed cards instead of a mesh. */
+function portraits(r: THREE.WebGLRenderer, full: Record<Species, THREE.BufferGeometry>, map: (s: Species) => THREE.Texture) {
+  const out = {} as Record<Species, { g: THREE.BufferGeometry; m: THREE.MeshLambertMaterial }>;
+  const shot = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    uniforms: { map: { value: null } },
+    vertexShader: 'attribute float aLeaf; attribute vec3 color; varying float vL; varying vec3 vC; varying vec2 vU; void main(){ vL = aLeaf; vC = color; vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform sampler2D map; varying float vL; varying vec3 vC; varying vec2 vU; void main(){ vec4 t = mix(vec4(1.0), texture2D(map, vU), step(0.5, vL)); if (t.a < 0.42) discard; gl_FragColor = vec4(vC * t.rgb, 1.0); }',
+  });
+  const was = r.getRenderTarget();
+  const clear = r.getClearColor(new THREE.Color());
+  const alpha = r.getClearAlpha();
+  r.setClearColor(0x000000, 0);
+  for (const sp of Object.keys(full) as Species[]) {
+    const g = full[sp];
+    g.computeBoundingBox();
+    const bb = g.boundingBox!;
+    const w = Math.max(-bb.min.x, bb.max.x, -bb.min.z, bb.max.z);
+    const h = bb.max.y;
+    const cam = new THREE.OrthographicCamera(-w, w, h, 0, 0.1, 60);
+    cam.position.set(0, 0, 30);
+    const rt = new THREE.WebGLRenderTarget(128, 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    shot.uniforms.map.value = map(sp);
+    const scene = new THREE.Scene();
+    scene.add(new THREE.Mesh(g, shot));
+    r.setRenderTarget(rt);
+    r.clear();
+    r.render(scene, cam);
+    const card = new THREE.PlaneGeometry(2 * w, h).translate(0, h / 2, 0);
+    const both = mergeGeometries([card, card.clone().rotateY(Math.PI / 2)]);
+    const n = both.getAttribute('normal');
+    const p = both.getAttribute('position');
+    for (let i = 0; i < n.count; i++) {
+      const v = new THREE.Vector3(p.getX(i) / w, p.getY(i) / h + 0.15, p.getZ(i) / w).normalize();
+      n.setXYZ(i, v.x, v.y, v.z);
+    }
+    const m = new THREE.MeshLambertMaterial({ map: rt.texture, side: THREE.DoubleSide });
+    m.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); if (tx.a < 0.3) discard; diffuseColor.rgb *= tx.rgb / tx.a;')
+        .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;');
+    };
+    out[sp] = { g: both, m };
+  }
+  r.setRenderTarget(was);
+  r.setClearColor(clear, alpha);
+  shot.dispose();
+  return out;
 }
 
 /** Trees of one chunk, per species: x, y, z, size, stretch, turn, then a colour. */
@@ -173,8 +272,8 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
     const s = scale * rng.range(0.8, 1.22);
     const v = rng.range(0.82, 1.12);
     (out[sp] ??= []).push(x, y - 0.06, z, s, s * rng.range(0.92, 1.1), rng.range(0, 6.283), v * rng.range(0.94, 1.08), v, v * rng.range(0.86, 1));
-    if (sp !== 'bush') {
-      const w = sp === 'rain' ? 0.8 : sp === 'bamboo' ? 1.3 : sp === 'banana' ? 0.7 : 0.55;
+    if (sp !== 'bush' && sp !== 'hyacinth') {
+      const w = sp === 'rain' ? 0.8 : sp === 'bamboo' ? 1.3 : sp === 'banana' ? 0.7 : sp === 'timber' ? 0.4 : 0.55;
       col.add(makeBox(x, z, w, w, 0, y - 1, y + 5, 'tree'));
     }
   };
@@ -185,18 +284,22 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
     const r = L.road(x, z, 30);
     if (r && (r.d < r.ref.hw + gap || [r.ref.a, r.ref.b].some((n) => Math.hypot(n.x - x, n.z - z) < n.R + 7))) return false;
     if (L.railIndex.nearest(x, z, 6)) return false;
-    if (!col.free(makeBox(x, z, 1, 1, 0), sp === 'bush' ? 0.3 : 0.9)) return false;
+    if (!col.free(makeBox(x, z, 1, 1, 0), sp === 'bush' ? 0.3 : 0.7)) return false;
     put(sp, x, z, y, scale);
     return true;
+  };
+  /** A raft of water hyacinth, wherever the ground lies well under water. */
+  const float = (x: number, z: number) => {
+    if (reg.has(x, z, 1.8) && T.height(x, z) < WATER_LEVEL - 0.45) put('hyacinth', x, z, WATER_LEVEL + 0.06, rng.range(0.8, 1.5));
   };
   // A home stands in its own grove: fruit trees, palms and bamboo behind, bananas and bushes at the sides.
   for (const p of homes) {
     const town = zoneAt(p.x, p.z)?.kind === 'town';
-    const n = town ? (rng.chance(0.6) ? 1 : 0) : rng.int(2, 5);
+    const n = town ? rng.int(1, 3) : rng.int(6, 11);
     for (let i = 0; i < n; i++) {
-      const u = rng.range(-1, 1) * (p.w / 2 + 8);
-      const back = Math.abs(u) > p.w / 2 + 2 ? rng.range(-1, 0.8) * (p.d / 2 + 4) : -(p.d / 2 + rng.range(2.4, 10));
-      tree(rng.pick(['mango', 'mango', 'mango', 'coco', 'betel', 'betel', 'banana', 'bamboo', 'rain', 'bush'] as const), p.x + u * p.c + back * p.s, p.z - u * p.s + back * p.c, rng.range(0.75, 1.05));
+      const u = rng.range(-1, 1) * (p.w / 2 + 9);
+      const back = Math.abs(u) > p.w / 2 + 2 ? rng.range(-1, 0.8) * (p.d / 2 + 5) : -(p.d / 2 + rng.range(2.4, 13));
+      tree(rng.pick(['mango', 'mango', 'timber', 'coco', 'betel', 'betel', 'betel', 'banana', 'bamboo', 'timber', 'bush', 'mango'] as const), p.x + u * p.c + back * p.s, p.z - u * p.s + back * p.c, rng.range(0.75, 1.1));
     }
   }
   for (const p of T.ponds) {
@@ -205,58 +308,87 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
       p.poly.forEach((a, i) => {
         const c = p.poly![(i + 1) % p.poly!.length];
         const len = Math.hypot(c[0] - a[0], c[1] - a[1]);
-        for (let s = 6; s < len; s += rng.range(9, 20)) {
+        // A bank is planted as one row: timber trees on some, palms on others.
+        const row = (['timber', 'timber', 'coco', 'mango', 'betel'] as const)[Math.floor(Math.abs(a[0] * 7 + a[1] * 3)) % 5];
+        for (let s = 3; s < len; s += rng.range(3.4, 8)) {
           const nx = (c[1] - a[1]) / len;
           const nz = -(c[0] - a[0]) / len;
           const x = a[0] + ((c[0] - a[0]) * s) / len;
           const z = a[1] + ((c[1] - a[1]) * s) / len;
           if (!reg.has(x, z)) continue;
-          const side = pondDist(p, x + nx * 2, z + nz * 2) > 0 ? 4 : -4;
-          tree(rng.pick(['coco', 'betel', 'bush', 'coco', 'mango'] as const), x + nx * side, z + nz * side);
+          const side = pondDist(p, x + nx * 2, z + nz * 2) > 0 ? rng.range(3.4, 5) : -rng.range(3.4, 5);
+          if (rng.chance(0.72)) tree(rng.chance(0.7) ? row : rng.pick(['coco', 'betel', 'bush', 'banana', 'mango'] as const), x + nx * side, z + nz * side, rng.range(0.8, 1.1), 3.2);
+          if (rng.chance(0.3)) float(x - nx * side * rng.range(0.7, 1.3), z - nz * side * rng.range(0.7, 1.3));
         }
       });
       continue;
     }
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 12; i++) {
       const a = rng.range(0, 6.283);
-      tree(rng.pick(['coco', 'betel', 'bush', 'banana'] as const), p.x + Math.sin(a) * (p.r + 3.5), p.z + Math.cos(a) * (p.r + 3.5));
+      if (i < 3) float(p.x + Math.sin(a) * p.r * 0.6, p.z + Math.cos(a) * p.r * 0.6);
+      tree(rng.pick(['coco', 'betel', 'bush', 'banana', 'timber', 'mango', 'bamboo'] as const), p.x + Math.sin(a) * (p.r + 3.5), p.z + Math.cos(a) * (p.r + 3.5));
     }
   }
   // Avenue trees: the shaded village road is the signature view of the countryside.
   for (const e of reg.edges) {
-    const every = e.type === 'highway' ? 17 : 14;
-    const kinds = ([['rain', 'mango', 'rain'], ['mango', 'betel', 'coco'], ['rain', 'bamboo', 'mango'], ['betel', 'betel', 'coco']] as Species[][])[e.id % 4];
+    const lane = e.type === 'lane';
+    const every = e.type === 'highway' ? 13 : lane ? 6.5 : 8;
+    const kinds = (e.type === 'highway' ? [['rain', 'rain', 'mango'], ['rain', 'timber', 'timber'], ['rain', 'mango', 'tal'], ['timber', 'rain', 'rain']] : [['timber', 'timber', 'rain'], ['mango', 'betel', 'timber'], ['timber', 'bamboo', 'mango'], ['tal', 'tal', 'timber'], ['rain', 'timber', 'mango']] as Species[][])[e.id % (e.type === 'highway' ? 4 : 5)] as Species[];
     for (const sd of [1, -1]) {
       for (let s = e.a.R + 10; s < e.path.length - e.b.R - 10; s += every * rng.range(0.7, 1.5)) {
         e.path.at(s, o);
-        if (!reg.has(o.x, o.z) || L.onBridge(e, s, 6) || e.crossings.some((c) => Math.abs(c.s - s) < 20) || !rng.chance(0.62)) continue;
-        if (e.type !== 'highway' && zoneAt(o.x, o.z)?.kind === 'town') continue;
+        if (!reg.has(o.x, o.z) || L.onBridge(e, s, 6) || e.crossings.some((c) => Math.abs(c.s - s) < 20) || !rng.chance(0.74)) continue;
+        // Gaps where the road runs open between fields; closed-in shade near the villages.
+        const wood = Math.sin(o.x * 0.011 + e.id) + Math.sin(o.z * 0.013 - e.id * 0.7);
+        if (wood < -0.7 || (e.type !== 'highway' && zoneAt(o.x, o.z)?.kind === 'town' && !rng.chance(0.16))) continue;
         const off = e.hw + rng.range(3.6, 6.2);
         const { x, z, tx, tz } = o;
         tree(rng.pick(kinds), x + tz * off * sd, z - tx * off * sd, rng.range(0.8, 1.1), 3);
-        if (rng.chance(0.4)) tree('bush', x + tz * (off + 1.6) * sd + 1.5, z - tx * (off + 1.6) * sd, 0.8, 2.6);
+        if (rng.chance(0.55)) tree('bush', x + tz * (off + 1.6) * sd + 1.5, z - tx * (off + 1.6) * sd, rng.range(0.55, 1), 2.6);
       }
     }
   }
   for (const w of reg.waters) {
-    for (let s = 0; s < w.path.length; s += w.hw > 8 ? 15 : 24) {
+    for (let s = 0; s < w.path.length; s += w.hw > 8 ? 8 : 10) {
       w.path.at(s, o);
       if (!reg.has(o.x, o.z)) continue;
       const { x, z, tx, tz } = o;
       for (const sd of [1, -1]) {
+        if (rng.chance(0.42)) float(x + tz * w.hw * rng.range(0.35, 0.95) * sd, z - tx * w.hw * rng.range(0.35, 0.95) * sd);
         if (!rng.chance(0.5)) continue;
         const off = w.hw + w.bank + rng.range(0, 5);
-        tree(rng.pick(['bamboo', 'bush', 'coco', 'bush', 'mango'] as const), x + tz * off * sd, z - tx * off * sd);
+        tree(rng.pick(['bamboo', 'bush', 'coco', 'bush', 'mango', 'timber'] as const), x + tz * off * sd, z - tx * off * sd);
       }
     }
   }
+  // Homestead woods: every village sits inside a belt of trees, which is what closes the view across the fields.
+  const seedAt = homes.filter((p) => zoneAt(p.x, p.z)?.kind !== 'town');
+  for (let k = 0, m = Math.min(16, Math.ceil(seedAt.length * 0.5)); k < m; k++) {
+    const p = rng.pick(seedAt);
+    const a = rng.range(0, 6.283);
+    const [cx, cz] = [p.x + Math.cos(a) * rng.range(14, 34), p.z + Math.sin(a) * rng.range(14, 34)];
+    const main = rng.pick(['timber', 'mango', 'bamboo', 'betel', 'timber'] as const);
+    for (let i = 0, q = rng.int(7, 14); i < q; i++) {
+      const b = rng.range(0, 6.283);
+      const r = Math.sqrt(rng.next()) * 13;
+      tree(rng.chance(0.55) ? main : rng.pick(['mango', 'coco', 'betel', 'bush', 'rain', 'banana', 'bush'] as const), cx + Math.cos(b) * r, cz + Math.sin(b) * r, rng.range(0.8, 1.2));
+    }
+  }
+  // Rows of palmyra on the banks between fields.
+  if (hashRow(reg) % 5 === 0) {
+    const a = rng.range(0, 3.14);
+    const [cx, cz] = [rng.range(reg.x0 + 60, reg.x1 - 60), rng.range(reg.z0 + 60, reg.z1 - 60)];
+    for (let k = -9; k <= 9; k++) if (rng.chance(0.8)) tree('tal', cx + Math.cos(a) * k * 5.5, cz + Math.sin(a) * k * 5.5, rng.range(0.8, 1.15));
+  }
   // Beyond the mapped upazila: groves that close the horizon.
   const beyond = outsideBy((reg.x0 + reg.x1) / 2, (reg.z0 + reg.z1) / 2) > 560;
-  for (let i = 0; i < (beyond ? 46 : 3); i++) tree(rng.pick(['mango', 'rain', 'mango', 'bamboo', 'coco'] as const), rng.range(reg.x0, reg.x1), rng.range(reg.z0, reg.z1), beyond ? 1.25 : 1);
+  for (let i = 0; i < (beyond ? 90 : 4); i++) tree(rng.pick(['mango', 'rain', 'mango', 'bamboo', 'timber', 'coco'] as const), rng.range(reg.x0, reg.x1), rng.range(reg.z0, reg.z1), beyond ? 1.25 : 1);
   return out;
 }
 
-interface Stand { mesh: THREE.InstancedMesh; low: THREE.InstancedMesh }
+const hashRow = (r: Region) => (Math.imul(r.x0 / CHUNK + 700, 40503) ^ Math.imul(r.z0 / CHUNK + 900, 30011)) >>> 4;
+
+interface Stand { mesh: THREE.InstancedMesh; low: THREE.InstancedMesh; card: THREE.InstancedMesh }
 /** All trees in view, drawn as one batch per species and distance. */
 export class Vegetation {
   group = new THREE.Group();
@@ -265,15 +397,17 @@ export class Vegetation {
   private stale = true;
   private at = { x: 1e9, z: 1e9, h: 9, d: 0 };
 
-  build(scene: THREE.Scene, t: Textures) {
+  build(scene: THREE.Scene, t: Textures, renderer: THREE.WebGLRenderer) {
     const full = species(false);
     const lite = species(true);
     const leaf = foliageMaterial(t.leaves);
     const dark = foliageMaterial(t.leavesDark);
     const palm = foliageMaterial(t.fronds);
-    const mat: Record<Species, THREE.Material> = { mango: dark, rain: leaf, bush: leaf, coco: palm, betel: palm, banana: palm, bamboo: leaf };
+    const fans = foliageMaterial(t.fan);
+    const mat: Record<Species, THREE.MeshLambertMaterial> = { mango: dark, rain: leaf, timber: dark, bush: leaf, coco: palm, betel: palm, tal: fans, banana: palm, bamboo: leaf, hyacinth: leaf };
+    const cards = portraits(renderer, full, (sp) => mat[sp].map!);
     const depth = new Map<THREE.Material, THREE.MeshDepthMaterial>();
-    for (const [m, map] of [[leaf, t.leaves], [dark, t.leavesDark], [palm, t.fronds]] as const) {
+    for (const [m, map] of [[leaf, t.leaves], [dark, t.leavesDark], [palm, t.fronds], [fans, t.fan]] as const) {
       const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.42 });
       d.onBeforeCompile = (sh) => {
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aLeaf; varying float vLeaf;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLeaf = aLeaf;');
@@ -282,8 +416,8 @@ export class Vegetation {
       depth.set(m, d);
     }
     for (const sp of Object.keys(full) as Species[]) {
-      const make = (g: THREE.BufferGeometry, n: number, near: boolean) => {
-        const mesh = new THREE.InstancedMesh(g, mat[sp], n);
+      const make = (g: THREE.BufferGeometry, n: number, near: boolean, m: THREE.Material = mat[sp]) => {
+        const mesh = new THREE.InstancedMesh(g, m, n);
         mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
         mesh.castShadow = near;
         mesh.receiveShadow = near;
@@ -291,11 +425,11 @@ export class Vegetation {
         mesh.frustumCulled = false;
         mesh.matrixAutoUpdate = false;
         mesh.count = 0;
-        mesh.name = `veg_${sp}${near ? '' : '_far'}`;
+        mesh.name = `veg_${sp}${near ? '' : m === mat[sp] ? '_mid' : '_far'}`;
         this.group.add(mesh);
         return mesh;
       };
-      this.stands[sp] = { mesh: make(full[sp], 900, true), low: make(lite[sp], 2600, false) };
+      this.stands[sp] = { mesh: make(full[sp], 900, true), low: make(lite[sp], 1600, false), card: make(cards[sp].g, 8000, false, cards[sp].m) };
     }
     scene.add(this.group);
   }
@@ -335,41 +469,57 @@ export class Vegetation {
     at.h = h;
     at.d = dist;
     const flat = Math.hypot(dir.x, dir.z) || 1;
+    // Nearest squares first, so that if a batch ever fills up it is the farthest trees that go missing.
+    const order = [...this.chunks.values()].map((c) => {
+      const d = Math.hypot(Math.max(0, Math.abs(c.x - x) - CHUNK / 2), Math.max(0, Math.abs(c.z - z) - CHUNK / 2));
+      // Squares wholly behind the camera are skipped, unless close enough to throw a shadow into view.
+      const behind = d >= 30 && ((c.x - x) * dir.x + (c.z - z) * dir.z) / flat < -CHUNK * 0.75;
+      return { c, d, behind };
+    }).filter((k) => k.d <= dist && !k.behind).sort((a, b) => a.d - b.d);
     for (const sp in this.stands) {
-      const { mesh, low } = this.stands[sp as Species];
-      const small = sp === 'bush' || sp === 'banana' || sp === 'betel';
-      let n = 0;
-      let f = 0;
-      for (const c of this.chunks.values()) {
+      const s = this.stands[sp as Species];
+      const small = sp === 'bush' || sp === 'banana' || sp === 'hyacinth';
+      const n = new Map<THREE.InstancedMesh, number>([[s.mesh, 0], [s.low, 0], [s.card, 0]]);
+      for (const { c, d } of order) {
         const t = c.trees[sp];
-        if (!t) continue;
-        const dx = Math.max(0, Math.abs(c.x - x) - CHUNK / 2);
-        const dz = Math.max(0, Math.abs(c.z - z) - CHUNK / 2);
-        const d = Math.hypot(dx, dz);
-        if (d > (small ? dist * 0.55 : dist)) continue;
-        const near = d < 60;
-        // Skip squares wholly behind the camera, unless close enough to throw a shadow into view.
-        if (!near && ((c.x - x) * dir.x + (c.z - z) * dir.z) / flat < -CHUNK * 0.75) continue;
-        const k = Math.min(t.n, (near ? mesh : low).instanceMatrix.count - (near ? n : f));
-        const part = k < t.n ? [t.m.subarray(0, k * 16), t.c.subarray(0, k * 3)] : [t.m, t.c];
-        const to = near ? mesh : low;
-        const q = near ? n : f;
-        to.instanceMatrix.array.set(part[0], q * 16);
-        to.instanceColor!.array.set(part[1], q * 3);
-        if (near) n += k;
-        else f += k;
+        if (!t || d > (small ? dist * 0.5 : dist)) continue;
+        // Close to the rider each tree is judged by itself; whole squares switch further out.
+        if (d < MID) {
+          for (let i = 0; i < t.n; i++) {
+            const dx = t.m[i * 16 + 12] - x;
+            const dz = t.m[i * 16 + 14] - z;
+            const e = Math.hypot(dx, dz);
+            if (e > 24 && dx * dir.x + dz * dir.z < -12) continue;
+            const to = e < 62 ? s.mesh : e < MID + 30 ? s.low : s.card;
+            const q = n.get(to)!;
+            if (q >= to.instanceMatrix.count) continue;
+            to.instanceMatrix.array.set(t.m.subarray(i * 16, i * 16 + 16), q * 16);
+            to.instanceColor!.array.set(t.c.subarray(i * 3, i * 3 + 3), q * 3);
+            n.set(to, q + 1);
+          }
+          continue;
+        }
+        const to = s.card;
+        const q = n.get(to)!;
+        const k = Math.min(t.n, to.instanceMatrix.count - q);
+        to.instanceMatrix.array.set(k < t.n ? t.m.subarray(0, k * 16) : t.m, q * 16);
+        to.instanceColor!.array.set(k < t.n ? t.c.subarray(0, k * 3) : t.c, q * 3);
+        n.set(to, q + k);
       }
-      for (const [m, k] of [[mesh, n], [low, f]] as const) {
+      for (const [m, k] of n) {
         m.count = k;
+        m.visible = k > 0;
         for (const [a, w] of [[m.instanceMatrix, 16], [m.instanceColor!, 3]] as const) {
           a.clearUpdateRanges();
           a.addUpdateRange(0, k * w);
-          a.needsUpdate = true;
+          a.needsUpdate = k > 0;
         }
       }
     }
   }
 }
+/** Metres up to which trees are real models; beyond, they are cards. */
+const MID = 130;
 const scl = new THREE.Vector3();
 const dir = new THREE.Vector3();
 
@@ -400,9 +550,10 @@ export class Grass {
           vec2 wp = uCam + mod(inst.xy - uCam + R, 2.0 * R) - R;
           vec4 d = texture2D(uData, ((wp - uOrg) / 5.0 + 0.5) / ${Terrain.WIN.toFixed(1)});
           vec4 pl = plotInfo(wp);
-          float field = step(0.5, d.g) * (1.0 - step(0.3, pl.y)) * step(pl.x, 0.94);
-          float wild = (1.0 - step(0.5, d.g)) * step(0.22 + inst.z * 0.4, d.a) + step(0.5, d.g) * step(0.3, pl.y) * step(0.5, inst.z);
-          float hgt = field * (pl.x < 0.34 ? 0.42 : pl.x < 0.62 ? 0.62 : 0.8) + wild * (0.2 + 0.3 * inst.z * inst.z);
+          float crop = step(pl.x, 0.70) + step(0.84, pl.x) * step(pl.x, 0.94);
+          float field = step(0.5, d.g) * (1.0 - step(0.3, pl.y)) * crop;
+          float wild = (1.0 - step(0.5, d.g)) * step(0.22 + inst.z * 0.4, d.a) + step(0.5, d.g) * max(step(0.3, pl.y) * step(0.4, inst.z), (1.0 - crop) * step(0.86, inst.z));
+          float hgt = field * (pl.x < 0.34 ? 0.34 : pl.x < 0.58 ? 0.58 : 0.8) + wild * (0.13 + 0.42 * inst.z * inst.z * inst.z);
           float fade = 1.0 - smoothstep(R * 0.62, R * 0.98, distance(wp, uCam));
           hgt *= fade * (0.8 + 0.4 * inst.z);
           float ca = cos(inst.w * 6.283), sa = sin(inst.w * 6.283);
@@ -412,7 +563,7 @@ export class Grass {
           transformed.xz += vec2(0.13, 0.08) * gust * uWind * position.y * hgt;
           transformed.y *= hgt;
           transformed += vec3(wp.x, d.r - 0.03, wp.y);
-          vec3 base = field > 0.5 ? plotColor(pl) * 1.55 : vec3(0.19, 0.28, 0.06);
+          vec3 base = field > 0.5 ? plotColor(pl) * 1.45 : mix(vec3(0.115, 0.165, 0.036), vec3(0.235, 0.215, 0.085), step(0.72, fract(inst.z * 7.3)) * 0.8);
           vTint = base * mix(0.55, 1.25, position.y);`)
         .replace('#include <project_vertex>', 'vec4 mvPosition = viewMatrix * vec4(transformed, 1.0); gl_Position = projectionMatrix * mvPosition;')
         .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz;')

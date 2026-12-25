@@ -5,7 +5,7 @@ import { PLACES } from './mapData.ts';
 
 export type UV = [number, number, number, number];
 const SIZE = 2048;
-const TALL = 3072;
+const TALL = 3584;
 const FONT = '"Anek Bangla Variable", "Nirmala UI", sans-serif';
 
 /** Fictional shop names in the everyday style of a Bangladeshi bazaar. */
@@ -83,7 +83,7 @@ export class Atlas {
         this.text(en, 132, 73, 21, 244, '#333', 600);
       });
     }
-    SITES.forEach(([id], i) => {
+    [...SITES.map(([id]) => id), 'jamemasjid'].forEach((id, i) => {
       const p = PLACES.find((k) => k.id === id)!;
       const [bg, fg] = id === 'parishad' ? ['#245238', '#ff6a5c'] : [['#0c5c3b', '#ffffff'], ['#103f86', '#ffffff'], ['#7c1f28', '#fff3d0'], ['#f3efe2', '#14507a']][i % 4];
       this.add(`plate_${id}`, 448, 80, (c) => {
@@ -408,6 +408,59 @@ export class Atlas {
       c.fillStyle = 'rgba(20,20,20,.75)';
       for (let x = 14; x < 122; x += 11) c.fillRect(x, 8, 2, 134);
     });
+    // Wooden shutters half open over a dark room, as on the older school and house fronts.
+    const shutters = (name: string, leaf: string, line: string) => this.add(name, 130, 150, (c) => {
+      c.fillStyle = '#b9b09a';
+      c.fillRect(0, 0, 130, 150);
+      c.fillStyle = '#1d1a16';
+      c.fillRect(7, 7, 116, 136);
+      c.fillStyle = 'rgba(150,146,130,.55)';
+      for (let x = 36; x < 96; x += 9) c.fillRect(x, 7, 2, 136);
+      for (const x0 of [7, 91]) {
+        c.fillStyle = leaf;
+        c.fillRect(x0, 7, 32, 136);
+        c.fillStyle = line;
+        for (let y = 14; y < 138; y += 7) c.fillRect(x0 + 4, y, 24, 2.5);
+        c.fillRect(x0, 72, 32, 4);
+      }
+      c.fillStyle = 'rgba(0,0,0,.4)';
+      c.fillRect(0, 0, 130, 9);
+    });
+    shutters('windowWood', '#7a4a2c', '#4f2d18');
+    shutters('windowGreen', '#3f6e5c', '#274a3c');
+    this.add('windowDark', 130, 150, (c) => {
+      c.fillStyle = '#a39d8c';
+      c.fillRect(0, 0, 130, 150);
+      c.fillStyle = '#22262a';
+      c.fillRect(7, 7, 116, 136);
+      c.fillStyle = '#34424a';
+      c.fillRect(66, 9, 55, 132);
+      c.fillStyle = 'rgba(190,60,60,.28)';
+      c.fillRect(9, 9, 24, 132);
+      c.strokeStyle = '#8f8a7c';
+      c.lineWidth = 3;
+      for (const y of [30, 56, 82, 108]) c.strokeRect(12, y, 106, 0.5);
+      for (let x = 20; x < 120; x += 15) c.strokeRect(x, 9, 0.5, 132);
+      c.fillStyle = 'rgba(0,0,0,.45)';
+      c.fillRect(0, 0, 130, 10);
+    });
+    // Layers of bills pasted on every free pillar.
+    for (const [n, cols] of [['posterA', ['#e9e2cf', '#c33a3a', '#f0c94a']], ['posterB', ['#dfe6e4', '#2f6a4a', '#d8742f']]] as const) {
+      this.add(n, 60, 200, (c) => {
+        c.fillStyle = '#a49c8a';
+        c.fillRect(0, 0, 60, 200);
+        for (let i = 0; i < 6; i++) {
+          c.save();
+          c.translate(rng.range(4, 14), i * 32 + rng.range(-4, 4));
+          c.rotate(rng.range(-0.05, 0.05));
+          c.fillStyle = rng.pick([...cols]);
+          c.fillRect(0, 0, 42, 38);
+          c.fillStyle = 'rgba(30,30,30,.6)';
+          for (let k = 0; k < 4; k++) c.fillRect(4, 6 + k * 7, rng.range(12, 34), 3);
+          c.restore();
+        }
+      });
+    }
     this.add('door', 100, 200, (c) => {
       c.fillStyle = '#5b3a21';
       c.fillRect(0, 0, 100, 200);

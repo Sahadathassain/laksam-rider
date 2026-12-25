@@ -7,6 +7,9 @@ import { PLOT_GLSL } from './shaders.ts';
 import { newSample } from '../core/Path.ts';
 import type { Layout } from './Layout.ts';
 import type { Textures } from './textures.ts';
+import { OSM_AREAS } from './osmData.ts';
+
+const GROUNDS = [OSM_AREAS.nawab, OSM_AREAS.hospital, OSM_AREAS.stadium];
 
 /** Real ponds carry their mapped outline; small homestead ponds are modelled ellipses. */
 export interface Pond { x: number; z: number; r: number; sq: number; a: number; name?: string; poly?: number[][] }
@@ -125,7 +128,7 @@ export class TerrainModel {
       const t = 1 - smoothstep(o.r - 20, o.r + 16, d + w);
       y = lerp(y, -0.14, t);
       field = Math.min(field, 1 - smoothstep(0, 0.35, t));
-      dirt = Math.max(dirt, t * (o.kind === 'town' ? 0.6 : 0.45) * (0.45 + noise2(x * 0.09, z * 0.09)));
+      dirt = Math.max(dirt, t * (o.kind === 'town' ? 0.42 : 0.36) * (0.45 + noise2(x * 0.09, z * 0.09)));
     }
     let home = 99;
     for (const p of this.plots.at(x, z)) home = Math.min(home, plotDist(p, x, z));
@@ -136,6 +139,16 @@ export class TerrainModel {
       field = Math.min(field, 1 - smoothstep(0, 0.3, t));
       dirt = Math.max(dirt, (1 - smoothstep(1.5, 5, home)) * (0.55 + 0.5 * noise2(x * 0.11, z * 0.11)));
     }
+    // The mapped grounds of the Nawab's house, hospital and stadium are lawns, not paddy.
+    for (const [ax, az, aw, ad, ar] of GROUNDS) {
+      const dx = x - ax;
+      const dz = z - az;
+      if (Math.abs(dx) + Math.abs(dz) > aw + ad) continue;
+      const out = Math.max(Math.abs(dx * Math.cos(ar) - dz * Math.sin(ar)) - aw / 2, Math.abs(dx * Math.sin(ar) + dz * Math.cos(ar)) - ad / 2);
+      const t = 1 - smoothstep(0, 8, out);
+      y = lerp(y, -0.14, t);
+      field *= 1 - smoothstep(0, 0.3, t);
+    }
     const r = L.roadIndex.nearest(x, z, 26);
     let grass = 1;
     if (r) {
@@ -145,8 +158,8 @@ export class TerrainModel {
         const t = 1 - smoothstep(e.hw + 3.4, e.hw + 10 + ry * 3, r.d);
         y = lerp(y, ry - 0.16, t);
         field *= smoothstep(e.hw + 5, e.hw + 11, r.d);
-        dirt = Math.max(dirt, 0.85 * (1 - smoothstep(e.hw + 0.5, e.hw + 5.5, r.d)));
-        grass = smoothstep(e.hw + 1.8, e.hw + 5, r.d);
+        dirt = Math.max(dirt, 0.72 * (1 - smoothstep(e.hw + 0.2, e.hw + 3.2, r.d)));
+        grass = smoothstep(e.hw + 0.9, e.hw + 2.4, r.d);
       }
     }
     const rl = L.railIndex.nearest(x, z, 16);
@@ -334,28 +347,41 @@ export class Terrain {
   build(scene: THREE.Scene, tex: Textures) {
     const mat = new THREE.MeshLambertMaterial({ map: tex.ground });
     mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTurf = { value: tex.turf };
+      sh.uniforms.uSoil = { value: tex.soil };
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nattribute vec3 aMask; varying vec3 vMask; varying vec3 vW;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMask = aMask; vW = position;');
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vMask; varying vec3 vW;\n${PLOT_GLSL}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vMask; varying vec3 vW; uniform sampler2D uTurf; uniform sampler2D uSoil;\n${PLOT_GLSL}`)
         .replace('#include <map_fragment>', `
           float g1 = texture2D(map, vW.xz * 0.13).r;
           float g2 = texture2D(map, vW.zx * 0.021).r;
           float g3 = texture2D(map, vW.xz * 0.0043).r;
           float det = g1 * 0.55 + g2 * 0.45;
-          vec3 grass = mix(vec3(0.085,0.150,0.030), vec3(0.200,0.270,0.060), det);
-          grass = mix(grass, vec3(0.240,0.250,0.085), smoothstep(0.45,0.75,g3) * 0.5);
-          vec3 dirtC = mix(vec3(0.235,0.170,0.105), vec3(0.420,0.330,0.220), det);
           float dist = length(vW - cameraPosition);
+          float far01 = smoothstep(25.0, 110.0, dist);
+          // Two turns of the same sheet hide its repeat; from afar only its average is left.
+          vec3 turf = mix(texture2D(uTurf, vW.xz * 0.31).rgb, texture2D(uTurf, vec2(vW.z, -vW.x) * 0.097).rgb, 0.4);
+          turf = mix(turf, vec3(0.105, 0.140, 0.034), far01 * 0.7);
+          vec3 grass = turf * mix(vec3(0.72, 0.80, 0.66), vec3(1.32, 1.24, 1.05), g2);
+          grass = mix(grass, grass * vec3(1.45, 1.12, 0.92), smoothstep(0.45, 0.75, g3) * 0.6);
+          vec3 soilT = mix(texture2D(uSoil, vW.xz * 0.31).rgb, texture2D(uSoil, vec2(vW.z, -vW.x) * 0.083).rgb, 0.35);
+          vec3 dirtC = mix(soilT, vec3(0.265, 0.205, 0.130), far01 * 0.7) * (0.78 + 0.34 * g2);
           vec4 plot = plotInfo(vW.xz);
           vec3 crop = plotColor(plot);
           float rows = sin(plot.z * 14.0) * 0.5 + 0.5;
-          crop *= mix(0.80 + 0.35 * rows, 0.98, smoothstep(12.0, 60.0, dist)) * (0.72 + 0.56 * det);
-          crop = mix(crop, mix(grass, dirtC, 0.28), plot.y);
+          // Between the rows of near rice you see wet mud.
+          float rice = step(plot.x, 0.70) + step(0.84, plot.x) * step(plot.x, 0.90);
+          crop = mix(crop, mix(vec3(0.085, 0.072, 0.048), crop, 0.45 + 0.55 * rows), rice * (1.0 - smoothstep(8.0, 45.0, dist)));
+          crop = mix(crop, soilT * crop * 3.2, (1.0 - rice) * 0.6 * (1.0 - far01));
+          crop *= 0.70 + 0.60 * det;
+          crop = mix(crop, mix(grass, dirtC, 0.35 + 0.3 * g1), plot.y);
           vec3 c = mix(grass, crop, smoothstep(0.35, 0.62, vMask.x));
-          c = mix(c, dirtC, smoothstep(0.25, 0.75, vMask.y + (det - 0.5) * 0.7));
-          c = mix(c, vec3(0.115,0.092,0.062), smoothstep(-1.45, -2.0, vW.y));
+          // Trodden earth shows through first where the turf is thinnest.
+          float bare = smoothstep(0.30, 0.62, vMask.y + (g1 - 0.5) * 0.75 + (g2 - 0.5) * 0.55);
+          c = mix(c, dirtC, bare);
+          c = mix(c, vec3(0.120, 0.098, 0.066) * (0.7 + 0.6 * g1), smoothstep(-1.45, -2.0, vW.y));
           diffuseColor.rgb *= c;`);
     };
     this.mat = mat;
@@ -363,7 +389,7 @@ export class Terrain {
     // Distant plain so the world never ends at a visible edge.
     const far = new THREE.Mesh(
       new THREE.RingGeometry(1, 12, 40, 1).rotateX(-Math.PI / 2),
-      new THREE.MeshLambertMaterial({ color: 0x5f7a34 }),
+      new THREE.MeshLambertMaterial({ color: 0x62704a }),
     );
     far.name = 'far'; // unit ring, kept just past the fog around the camera
     this.group.add(far);

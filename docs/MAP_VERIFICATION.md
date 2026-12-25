@@ -22,15 +22,15 @@ Laksam Upazila is one municipality and eight unions: 1 Bakoi, 2 Mudaffarganj Nor
 
 | Area | km² | Mapped road, km | In the game | Known buildings standing in the game | Named places |
 | --- | --- | --- | --- | --- | --- |
-| Laksam Municipality (লাকসাম পৌরসভা) | 20 | 109.0 | 99.2% | 15,916 of 16,610 (95.8%) | 56 |
+| Laksam Municipality (লাকসাম পৌরসভা) | 20 | 109.0 | 99.2% | 15,916 of 16,610 (95.8%) | 57 |
 | Bakoi (বাকই) | 27.8 | 112.3 | 99.7% | 15,404 of 15,747 (97.8%) | 24 |
-| Mudaffarganj North and South (মুদাফফরগঞ্জ উত্তর ও দক্ষিণ) | 27.1 | 66.2 | 99.9% | 13,110 of 13,413 (97.7%) | 34 |
+| Mudaffarganj North and South (মুদাফফরগঞ্জ উত্তর ও দক্ষিণ) | 27.1 | 66.2 | 99.9% | 13,110 of 13,413 (97.7%) | 35 |
 | Kandirpar (কান্দিরপাড়) | 21.6 | 64.1 | 99.9% | 10,712 of 10,925 (98.1%) | 22 |
-| Gobindapur (গোবিন্দপুর) | 15.1 | 53.0 | 99.7% | 7,222 of 7,454 (96.9%) | 23 |
+| Gobindapur (গোবিন্দপুর) | 15.1 | 53.0 | 99.7% | 7,222 of 7,454 (96.9%) | 26 |
 | Uttarda (উত্তরদা) | 14.9 | 47.4 | 99.0% | 5,829 of 5,983 (97.4%) | 21 |
 | Azgara (আজগরা) | 14.8 | 31.7 | 99.9% | 8,097 of 8,217 (98.5%) | 14 |
 | Laksam East (লাকসাম পূর্ব) | 11.2 | 37.3 | 99.7% | 7,438 of 7,568 (98.3%) | 9 |
-| **Total** | 152.5 | 521.1 | 99.6% | 83,728 of 85,917 (97.5%) | 203 |
+| **Total** | 152.5 | 521.1 | 99.6% | 83,728 of 85,917 (97.5%) | 208 |
 
 What this table does **not** say:
 
@@ -45,7 +45,7 @@ What this table does **not** say:
 
 ## Places
 
-72 from OpenStreetMap, 37 from Overture listings, 55 approximate, 39 marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin 23.241503, 91.120112; scale 1:1.
+72 from OpenStreetMap, 37 from Overture listings, 56 approximate, 43 marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin 23.241503, 91.120112; scale 1:1.
 
 One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (`npm test` checks this).
 
@@ -97,6 +97,7 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Dhamoicha Govt. Primary School | 23.23156, 91.12955 | **Approximate** | see INSTITUTION_QA.md | |
 | Mishri Govt. Primary School | 23.26322, 91.12033 | **Approximate** | see INSTITUTION_QA.md | |
 | North Paschimgaon Govt. Primary School | 23.24061, 91.10499 | **Village only** | see INSTITUTION_QA.md | |
+| Nawab Faizunnessa and Badrunnessa High School | 23.23097, 91.11573 | **Village only** | see INSTITUTION_QA.md | |
 | A. Malek Institution (Railway High School) | 23.23845, 91.12730 | Overture place dd99687e | (listing) | within tens of metres |
 | Al-Amin Institute | 23.23476, 91.11549 | Overture place 9092b3bc | (listing) | within tens of metres |
 | Laksam Model College | 23.25102, 91.12218 | **Village only** | see INSTITUTION_QA.md | |
@@ -133,7 +134,7 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Koitra Hamidia Govt. Primary School | 23.28713, 91.07952 | **Village only** | see INSTITUTION_QA.md | |
 | Ashwadia Ideal High School | 23.29485, 91.08349 | **Village only** | see INSTITUTION_QA.md | |
 | Jyotipal Mahathero Buddhist Orphanage High School | 23.27408, 91.11407 | **Village only** | see INSTITUTION_QA.md | |
-| Boroigaon Girls' High School | 23.27592, 91.10209 | **Village only** | see INSTITUTION_QA.md | |
+| Boroigaon Girls' High School | 23.27647, 91.10123 | **Village only** | see INSTITUTION_QA.md | |
 | Bhabokpara Janata High School | 23.31220, 91.10915 | **Village only** | see INSTITUTION_QA.md | |
 | Hatilota Dakhil Madrasah | 23.32229, 91.11086 | **Village only** | see INSTITUTION_QA.md | |
 | Mohanpur Alim Madrasah | 23.29488, 91.10774 | **Village only** | see INSTITUTION_QA.md | |
@@ -160,6 +161,7 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Razapur High School | 23.21463, 91.03490 | [node 11340735578](https://www.openstreetmap.org/node/11340735578) | রাজাপুর উচ্চ বিদ্যালয় | on it |
 | Sreeyang Bazar | 23.21657, 91.05074 | [way 1118498178](https://www.openstreetmap.org/way/1118498178) | Shreeyang Bazar | on it |
 | Sreeyang ASR High School | 23.21644, 91.05168 | [node 10229640990](https://www.openstreetmap.org/node/10229640990) | Shreeyang ASR High School | on it |
+| Kaliapur Darbar Sharif | 23.20937, 91.06110 | **Approximate** | see INSTITUTION_QA.md | |
 | Kaliapur | 23.20944, 91.05851 | [node 10229661041](https://www.openstreetmap.org/node/10229661041) | Kaliapur | on it |
 | Chatitala | 23.21167, 91.06434 | [node 10229687720](https://www.openstreetmap.org/node/10229687720) | Chatitala | on it |
 | Rajapur Govt. Primary School | 23.21483, 91.03510 | [node 11340735579](https://www.openstreetmap.org/node/11340735579) | Razapur Government Primary School | 2 m |
@@ -217,21 +219,24 @@ One place was also compared with an independent source: Nawab Faizunnesa Governm
 | Polkot | 23.18913, 91.10585 | [node 11363584039](https://www.openstreetmap.org/node/11363584039) | Polkot | on it |
 | Angaria | 23.18224, 91.10306 | [node 11363583670](https://www.openstreetmap.org/node/11363583670) | Angaria | on it |
 | Chandpuri Shah Darbar Sharif | 23.18139, 91.09378 | Overture place 81311242 | (listing) | within tens of metres |
+| Betihati Jame Mosque | 23.20877, 91.07972 | **Village only** | see INSTITUTION_QA.md | |
 | Mella | 23.17110, 91.09550 | [node 10032776204](https://www.openstreetmap.org/node/10032776204) | Mella | on it |
 | Ichapura | 23.21610, 91.08509 | [node 12167826808](https://www.openstreetmap.org/node/12167826808) | ইছাপুরা | on it |
 | Shatghor Ansaria Madrasah | 23.21570, 91.08044 | [way 1366028470](https://www.openstreetmap.org/way/1366028470) | সাতঘর আনছারীয়া নূরানী হাফেজিয়া মাদ্রাসা ও এতিমখানা | on it |
 | Polkot Dighi | 23.18841, 91.10677 | [way 1225365636](https://www.openstreetmap.org/way/1225365636) | Polkot Dighi | on it |
 | Angaria Choto Dighi | 23.17757, 91.10143 | [way 1044416870](https://www.openstreetmap.org/way/1044416870) | Angaria Choto Digi | on it |
-| Gobindapur Govt. Primary School | 23.21375, 91.10757 | **Village only** | see INSTITUTION_QA.md | |
+| Gobindapur Govt. Primary School | 23.21387, 91.11188 | **Village only** | see INSTITUTION_QA.md | |
 | Ichapura East Govt. Primary School | 23.21676, 91.09065 | **Approximate** | see INSTITUTION_QA.md | |
 | Mohammadpur Govt. Primary School | 23.22628, 91.10747 | **Approximate** | see INSTITUTION_QA.md | |
 | Mella Govt. Primary School | 23.17094, 91.09745 | **Approximate** | see INSTITUTION_QA.md | |
 | Gazirpar Govt. Primary School | 23.19383, 91.09519 | **Approximate** | see INSTITUTION_QA.md | |
-| Gobindapur Union High School | 23.21375, 91.10757 | **Village only** | see INSTITUTION_QA.md | |
+| Gobindapur Union High School | 23.21582, 91.11068 | **Village only** | see INSTITUTION_QA.md | |
 | Ichhapura Central High School | 23.21657, 91.08203 | **Village only** | see INSTITUTION_QA.md | |
 | Mella J.C.C.K. High School | 23.17110, 91.09550 | **Village only** | see INSTITUTION_QA.md | |
 | Narayanpur O.S. Dakhil Madrasah | 23.19053, 91.09540 | [node 6186165430](https://www.openstreetmap.org/node/6186165430) | Narayanpur O.S Dakhil Madrasah | on it |
 | Dogaiya Ashrafia Dakhil Madrasah | 23.18196, 91.09340 | **Approximate** | see INSTITUTION_QA.md | |
+| Betihati Madrasah | 23.21096, 91.07865 | **Village only** | see INSTITUTION_QA.md | |
+| Gobindapur Union Parishad | 23.22609, 91.10727 | **Village only** | see INSTITUTION_QA.md | |
 
 ### Uttarda (উত্তরদা)
 
@@ -316,7 +321,7 @@ Roads move where a playable width needs room: parallel roads closer than their w
 | River, canals, 805 ponds | Outline | Depth, steps, boats |
 | 238 small homestead ponds | Nothing | All of it: decoration, not real ponds |
 | Buildings | Position, size and direction | Height, material, colour, use, shop names |
-| Named buildings (107) | Position; nearly all stand on a real footprint | How they look |
+| Named buildings (115) | Position; nearly all stand on a real footprint | How they look |
 | Village mosques without a name | A real footprint | That this building is the mosque: our choice |
 | Traffic lights (2) | Junctions are real | The lights are a game feature |
 | Trees, crops, animals, people, vehicles, fuel stations, poles | Nothing | All of it |

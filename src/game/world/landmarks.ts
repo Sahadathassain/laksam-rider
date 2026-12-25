@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { makeBox } from '../core/Collision.ts';
 import { newSample } from '../core/Path.ts';
 import type { Buildings } from './buildings.ts';
+import { mosqueGate, nawabFront } from './realsites.ts';
 import { OSM_AREAS } from './osmData.ts';
 
 type V3 = [number, number, number];
@@ -334,45 +335,15 @@ export function ghat(B: Buildings, x: number, z: number, rot: number, w = 7) {
 }
 
 function nawabHouse(B: Buildings) {
-  const { b } = B;
   const g = facing(B, OSM_AREAS.nawab);
   const f = { x: g.x, z: g.z, rot: g.rot, w: 40, d: 13 };
   const spot = B.find(f.x, f.z, f.w, f.d + 6, f.rot, 1);
   if (spot) [f.x, f.z] = spot;
   B.place(f.x, f.z, f.w, f.d + 2, f.rot, 12);
-  // Photos of 2013 and 2017: salmon-pink plaster, blue shutters, a crest over the middle and a porch at the right.
-  const wall = 0xd98f80;
-  const white = 0xf5ead2;
-  const W = f.w;
-  b.box('plaster', 0, -0.4, 0.6, W + 2, 1.1, 17, 0xb7a68c);
-  b.box('plaster', 0, 0.7, 0, W, 9.2, 13, wall);
-  for (const y of [5.1, 9.7]) b.box('plaster', 0, y, 0, W + 0.8, 0.4, 13.8, white);
-  for (let i = 0; i < 13; i++) {
-    const cx = (i - 6) * 3;
-    for (const y of [0.7, 5.5]) {
-      if (Math.abs(i - 6) > 1 || y > 1) B.img('window', cx, y + 1, 6.54, 1.4, 2.3, i % 3 ? 'atlas' : 'windowLit');
-      else B.img('door', cx, y, 6.54, 1.7, 3.2);
-      b.geo('plaster', new THREE.TorusGeometry(0.85, 0.12, 5, 10, Math.PI), new THREE.Matrix4().makeTranslation(cx, y + 3.3, 6.55), white);
-    }
-    b.box('plaster', cx + 1.5, 0.7, 6.62, 0.4, 9.2, 0.35, white);
-    if (i % 2 === 0) b.cyl('plaster', cx, 10.1, 6.3, 0.05, 0.28, 1.1, 8, white);
-  }
-  b.box('plaster', 0, 10.1, 6.3, W, 0.5, 0.35, white);
-  b.tri('plaster', [-4.2, 10.6, 6.5], [4.2, 10.6, 6.5], [0, 13, 6.5], wall);
-  b.tri('plaster', [4.2, 10.6, 6.2], [-4.2, 10.6, 6.2], [0, 13, 6.2], wall);
-  b.cyl('plaster', 0, 12.7, 6.35, 0.05, 0.3, 1.3, 8, white);
-  for (let i = 0; i < 13; i++) for (const s of [-1, 1]) b.box('plain', (i - 6) * 3 + s * 0.95, 6.5, 6.6, 0.45, 2.3, 0.06, 0x2f6f9a, 0.25, false);
-  for (const px of [12, 18]) for (const pz of [7.6, 10]) b.box('plaster', px, 0.4, pz, 0.7, 4.3, 0.7, wall);
-  b.box('plaster', 15, 4.6, 8.6, 7.4, 0.5, 4.2, white, 0.25, false);
-  for (let i = 0; i < 13; i++) for (const y of [1.7, 6.5]) {
-    const cx = (i - 6) * 3;
-    b.quad('atlas', [cx + 0.7, y, -6.54], [cx - 0.7, y, -6.54], [cx - 0.7, y + 2.3, -6.54], [cx + 0.7, y + 2.3, -6.54], 0xffffff, B.atlas.uv.window);
-    if (y < 2) b.box('plaster', cx + 1.5, 0.7, -6.62, 0.4, 9.2, 0.3, white);
-  }
-  B.img('nawab', 0, 5.12, 6.95, 4.6, 0.42, 'lit');
+  nawabFront(B, f.w);
   const [px, pz] = world(f, 15, 8.8);
   B.col.add(makeBox(px, pz, 7, 3.4, f.rot, -3, 5));
-  compound(B, g, 0xd9a98a, 'nawab', 8);
+  compound(B, g, 0xd9b59a, 'nawab', 8);
 }
 
 /** Everything that stands on a mapped, named site. Runs before the town is filled in around it. */
@@ -384,6 +355,7 @@ export function landmarks(B: Buildings) {
   const m = facing(B, OSM_AREAS.mosque);
   // Photo of 2025: blue-grey walls, red bands, green domes, short corner turrets.
   B.mosque(m.x, m.z, m.rot, true, 1, { wall: 0x9aa6b8, dome: 0x2f7d46, band: 0xc4475c });
+  mosqueGate(B, { ...m, w: 17, d: 18 });
   // The village mosque at Gondamara stands on its own mapped footprint.
   const g = facing(B, OSM_AREAS.gondamara);
   B.mosque(g.x, g.z, g.rot, false);

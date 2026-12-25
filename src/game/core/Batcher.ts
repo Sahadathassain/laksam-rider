@@ -109,6 +109,47 @@ export class Batcher {
     this.push(k, d, n, uv[0], uv[3], col);
   }
 
+  /**
+   * An upright wall. Splash and dust darken its foot and years of rain its head, as on every plastered building here;
+   * from afar it is one plain face.
+   */
+  wall(mat: string, a: V3, b: V3, c: V3, d: V3, color: number, uv: number[]) {
+    const lvl = this.lvl;
+    if (lvl === 'B') {
+      this.lvl = 'F';
+      const f = FAR[mat] ?? ['plain', 0xffffff];
+      const t = toColor(f[1]);
+      const k = toColor(color);
+      if (f[0] === 'plain') this.quad('plain', a, b, c, d, mixed(k.r * t.r, k.g * t.g, k.b * t.b));
+      else this.quad(f[0], a, b, c, d, color, uv);
+      this.lvl = 'N';
+    }
+    if (!(this.farOnly && this.lvl === 'N')) {
+      const h = d[1] - a[1];
+      const foot = Math.min(1.1, h * 0.3) / h;
+      const head = 1 - Math.min(0.7, h * 0.18) / h;
+      const n = faceNormal(a, b, d);
+      const k = this.bucket(mat, this.ox + a[0] * this.c + a[2] * this.s, this.oz - a[0] * this.s + a[2] * this.c);
+      const base = toColor(color);
+      const at = (p: V3, q: V3, t: number): V3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+      const rows: [number, THREE.Color][] = [[0, tmpA.copy(base).multiply(FOOT)], [foot, tmpB.copy(base)], [head, tmpB], [1, tmpC.copy(base).multiply(HEAD)]];
+      for (let i = 0; i < 3; i++) {
+        const [t0, c0] = rows[i];
+        const [t1, c1] = rows[i + 1];
+        const v0 = uv[1] + (uv[3] - uv[1]) * t0;
+        const v1 = uv[1] + (uv[3] - uv[1]) * t1;
+        const [p, q, r, s] = [at(a, d, t0), at(b, c, t0), at(b, c, t1), at(a, d, t1)];
+        this.push(k, p, n, uv[0], v0, c0);
+        this.push(k, q, n, uv[2], v0, c0);
+        this.push(k, r, n, uv[2], v1, c1);
+        this.push(k, p, n, uv[0], v0, c0);
+        this.push(k, r, n, uv[2], v1, c1);
+        this.push(k, s, n, uv[0], v1, c1);
+      }
+    }
+    this.lvl = lvl;
+  }
+
   tri(mat: string, a: V3, b: V3, c: V3, color = 0xffffff, scale = 0.25) {
     const k = this.bucket(mat, this.ox + a[0] * this.c + a[2] * this.s, this.oz - a[0] * this.s + a[2] * this.c);
     const n = faceNormal(a, b, c);
@@ -127,10 +168,11 @@ export class Batcher {
     const H = h * scale;
     const D = d * scale;
     const o = (x + z) * 0.37;
-    this.quad(mat, [x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1], color, [o, 0, o + W, H]);
-    this.quad(mat, [x1, y, z0], [x0, y, z0], [x0, y1, z0], [x1, y1, z0], color, [o, 0, o + W, H]);
-    this.quad(mat, [x1, y, z1], [x1, y, z0], [x1, y1, z0], [x1, y1, z1], color, [o, 0, o + D, H]);
-    this.quad(mat, [x0, y, z0], [x0, y, z1], [x0, y1, z1], [x0, y1, z0], color, [o, 0, o + D, H]);
+    const side = h > 2 && WEAR.has(mat) && this.lvl !== 'F' ? this.wall : this.quad;
+    side.call(this, mat, [x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1], color, [o, 0, o + W, H]);
+    side.call(this, mat, [x1, y, z0], [x0, y, z0], [x0, y1, z0], [x1, y1, z0], color, [o, 0, o + W, H]);
+    side.call(this, mat, [x1, y, z1], [x1, y, z0], [x1, y1, z0], [x1, y1, z1], color, [o, 0, o + D, H]);
+    side.call(this, mat, [x0, y, z0], [x0, y, z1], [x0, y1, z1], [x0, y1, z0], color, [o, 0, o + D, H]);
     this.quad(mat, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], color, [o, 0, o + W, D]);
     if (!noBottom) this.quad(mat, [x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], color, [o, 0, o + W, D]);
   }
@@ -195,6 +237,14 @@ export class Batcher {
 
 /** Geometry of one material in one chunk. `s` is its bounding sphere. */
 export interface Batch { mat: string; lvl: 'A' | 'N' | 'F'; f: Float32Array<ArrayBuffer>; nor: Int8Array<ArrayBuffer>; s: number[] }
+const WEAR = new Set(['plaster', 'brick', 'tin']);
+const FOOT = new THREE.Color(0.5, 0.45, 0.38);
+const HEAD = new THREE.Color(0.7, 0.7, 0.67);
+const tmpA = new THREE.Color();
+const tmpB = new THREE.Color();
+const tmpC = new THREE.Color();
+/** Hex for a colour given in linear light. */
+const mixed = (r: number, g: number, b: number) => tmpC.setRGB(r, g, b).getHex();
 const VOID: Bucket = { f: new Float32Array(0), nor: new Int8Array(0), n: 0 };
 /** From afar the wall and roof textures blur into their average colour, so one plain material serves for all of them. */
 const FAR: Record<string, [string, number]> = {

@@ -9,7 +9,7 @@ console.log(await page.ev(`(async () => {
   g.setSettings({ adaptive: false, cycle: false });
   R.setAnimationLoop(null);
   const gl = R.getContext(), px = new Uint8Array(4), out = [];
-  const time = () => { const a = []; for (let i = 0; i < 40; i++) { const t = performance.now(); R.render(S, g.camera); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); a.push(performance.now() - t); } a.sort((x,y)=>x-y); return a; };
+  const time = () => { const a = []; for (let i = 0; i < 40; i++) { const t = performance.now(); g.draw(S); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); a.push(performance.now() - t); } a.sort((x,y)=>x-y); return a; };
   g.play('free');
   for (const q of ${JSON.stringify(qs.length ? qs : ['low', 'medium', 'high'])}) {
     g.setSettings({ quality: q });

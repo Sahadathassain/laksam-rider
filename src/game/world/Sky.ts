@@ -9,8 +9,8 @@ interface Preset {
   fog: number; cloud: number; cloudDark: number; cover: number; night: number; exposure: number;
 }
 export const PRESETS: Record<TimeOfDay, Preset> = {
-  day: { el: 47, az: 215, top: 0x2d74c4, hor: 0xc3dcec, sun: 0xfff0d4, sunI: 3.3, hemiSky: 0xbddcff, hemiGround: 0x8a7f4c, hemiI: 1.55, fog: 0xc6dae2, cloud: 0xffffff, cloudDark: 0xa9bccb, cover: 0.46, night: 0, exposure: 1 },
-  sunset: { el: 11, az: 262, top: 0x4a6fa8, hor: 0xffc27a, sun: 0xffb163, sunI: 3.0, hemiSky: 0xc6b8d8, hemiGround: 0x7a6040, hemiI: 1.2, fog: 0xe8bf95, cloud: 0xffd9b0, cloudDark: 0xa87f8c, cover: 0.52, night: 0.45, exposure: 1.05 },
+  day: { el: 43, az: 215, top: 0x3f7ab8, hor: 0xd3dfe4, sun: 0xffecc8, sunI: 4.1, hemiSky: 0xbfd6ea, hemiGround: 0x7d7352, hemiI: 1.12, fog: 0xc9d5d8, cloud: 0xffffff, cloudDark: 0xb4c0c8, cover: 0.5, night: 0, exposure: 1 },
+  sunset: { el: 10, az: 262, top: 0x54719f, hor: 0xffbd7c, sun: 0xffa552, sunI: 3.6, hemiSky: 0xbdb0cc, hemiGround: 0x6b5338, hemiI: 1.0, fog: 0xdfb591, cloud: 0xffcfa6, cloudDark: 0x9a7685, cover: 0.5, night: 0.45, exposure: 1.05 },
   evening: { el: 22, az: 120, top: 0x0f1c3d, hor: 0x56608a, sun: 0x9db6ff, sunI: 0.55, hemiSky: 0x6f86c4, hemiGround: 0x3a3a48, hemiI: 1.35, fog: 0x3c4668, cloud: 0x59658c, cloudDark: 0x27304d, cover: 0.44, night: 1, exposure: 1.12 },
 };
 
@@ -203,7 +203,7 @@ export class Sky {
     this.hemi.intensity = p.hemiI * (1 + r * 0.25);
     const fog = this.scene.fog as THREE.Fog;
     fog.color.set(p.fog).lerp(grey, r * 0.85);
-    fog.near = 70 * (1 - r * 0.6);
+    fog.near = 45 * (1 - r * 0.6);
     fog.far = this.fogFar * (1 - r * 0.38);
     windUniform.value = 1 + r * 1.6;
   }

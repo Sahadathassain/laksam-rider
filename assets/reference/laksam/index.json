@@ -1,5 +1,5 @@
 {
-  "note": "Visual references only. None of these pictures is used as a texture or shipped with the game. Resized to 960 pixels wide.",
+  "note": "Visual references only. None of these pictures is used as a texture or shipped with the game.",
   "references": [
     {
       "file": "photos/laksam-upazilla.jpg",
@@ -22,7 +22,8 @@
       "licence": "CC BY 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
       "captured": "2013-03-25",
-      "usedFor": "gate and offices of the Upazila Parishad"
+      "usedFor": "gate and offices of the Upazila Parishad",
+      "section": "Laksam town: Paschimgaon, Upazila Parishad"
     },
     {
       "file": "photos/nawab-bari.jpg",
@@ -42,7 +43,8 @@
       "licence": "CC BY 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
       "captured": null,
-      "usedFor": "Nawab Bari model"
+      "usedFor": "Nawab Bari model",
+      "section": "Laksam town: Paschimgaon, College Road"
     },
     {
       "file": "photos/laksam-station.jpg",
@@ -62,7 +64,8 @@
       "licence": "CC BY 3.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
       "captured": null,
-      "usedFor": "platform sheds"
+      "usedFor": "platform sheds",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/laksham-moishan-bari.jpg",
@@ -80,7 +83,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2016-08-11",
-      "usedFor": "not modelled: position not published"
+      "usedFor": "not modelled: position not published",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/nawab-faizunnesa-house-at-laksham-comilla-19-april-2017-01.jpg",
@@ -100,7 +104,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2017-04-19",
-      "usedFor": "Nawab Bari model"
+      "usedFor": "Nawab Bari model",
+      "section": "Laksam town: Paschimgaon, College Road"
     },
     {
       "file": "photos/nawab-faizunnesa-house-at-laksham-comilla-19-april-2017-05.jpg",
@@ -120,7 +125,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2017-04-19",
-      "usedFor": "Nawab Bari model"
+      "usedFor": "Nawab Bari model",
+      "section": "Laksam town: Paschimgaon, College Road"
     },
     {
       "file": "photos/dakatia-river-at-laksham-comilla-19-april-2017.jpg",
@@ -140,7 +146,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2017-04-19",
-      "usedFor": "river banks"
+      "usedFor": "river banks",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/nawab-s-brother-s-house-at-laksam-comilla-19-april-2017-02.jpg",
@@ -158,7 +165,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2017-04-19",
-      "usedFor": "not modelled: position not published"
+      "usedFor": "not modelled: position not published",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/bagicha-bari-at-laksam-comilla-19-april-2017-01.jpg",
@@ -176,7 +184,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2017-04-19",
-      "usedFor": "not modelled: position not published"
+      "usedFor": "not modelled: position not published",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/laksham-comilla.jpg",
@@ -196,7 +205,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2018-01-24",
-      "usedFor": "platform"
+      "usedFor": "platform",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/laksam-railway-station-in-2021-01.jpg",
@@ -216,7 +226,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2021-12-01",
-      "usedFor": "station front, name board, statue and forecourt"
+      "usedFor": "station front, name board, statue and forecourt",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/laksam-railway-station-in-2021-02.jpg",
@@ -236,7 +247,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2021-12-01",
-      "usedFor": "station front, name board, statue and forecourt"
+      "usedFor": "station front, name board, statue and forecourt",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/laksam-railway-station-in-2021-03.jpg",
@@ -256,7 +268,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2021-12-01",
-      "usedFor": "station front, name board, statue and forecourt"
+      "usedFor": "station front, name board, statue and forecourt",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/laksam-railway-station-in-2021-04.jpg",
@@ -276,7 +289,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2021-12-01",
-      "usedFor": "station front, name board, statue and forecourt"
+      "usedFor": "station front, name board, statue and forecourt",
+      "section": "Laksam town: Junction, Station Road"
     },
     {
       "file": "photos/kaliapur-darbar.jpg",
@@ -297,7 +311,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2022-02-28",
-      "usedFor": "not modelled"
+      "usedFor": "not modelled",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/beautiful-nature-muddafarganj-in-2022-01.jpg",
@@ -315,7 +330,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2021-12-01",
-      "usedFor": "village landscape"
+      "usedFor": "village landscape",
+      "section": "Laksam Upazila"
     },
     {
       "file": "photos/nawab-faizunnessa-jame-masjid.jpg",
@@ -338,7 +354,8 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "captured": "2025-06-13",
-      "usedFor": "mosque model"
+      "usedFor": "mosque model",
+      "section": "Laksam town: Paschimgaon, College Road"
     },
     {
       "file": "photos/inauguration-of-bangabandhu-pour-community-center-cum-audito.jpg",
@@ -356,7 +373,427 @@
       "licence": "Public domain",
       "licenceUrl": null,
       "captured": "6 December",
-      "usedFor": "evidence that the building was begun; no model"
+      "usedFor": "evidence that the building was begun; no model",
+      "section": "Laksam Upazila"
+    },
+    {
+      "file": "photos/barura-panchthubi-pond.jpg",
+      "subjects": [],
+      "name": "Panchthubi, Barura, Comilla",
+      "section": "Neighbouring area, used for general style only",
+      "features": "tree-shaded dirt lane",
+      "confidence": "style only",
+      "gps": [
+        23.238743,
+        91.02671
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Panchthubi,_Barura,_Comilla_-_panoramio.jpg",
+      "author": "Abu Naser",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": "Taken on 1 May 2013",
+      "usedFor": "trees and lanes"
+    },
+    {
+      "file": "photos/barura-panchthubi-2014.jpg",
+      "subjects": [],
+      "name": "Panchthubi",
+      "section": "Neighbouring area, used for general style only",
+      "features": "pond with palms",
+      "confidence": "style only",
+      "gps": [
+        23.238769,
+        91.027244
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Panchthubi_-_panoramio.jpg",
+      "author": "Abu Naser",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": "Taken on 1 August 2014",
+      "usedFor": "pond banks"
+    },
+    {
+      "file": "photos/barura-green-field.jpg",
+      "subjects": [],
+      "name": "Green Field next to Hapez Shaheber Bari",
+      "section": "Neighbouring area, used for general style only",
+      "features": "patchwork paddy",
+      "confidence": "style only",
+      "gps": [
+        23.238121,
+        91.025797
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_Field_next_to_Hapez_Shaheber_Bari_-_panoramio.jpg",
+      "author": "Abu Naser",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": "Taken on 10 May 2014",
+      "usedFor": "field colours"
+    },
+    {
+      "file": "photos/barura-sunset.jpg",
+      "subjects": [],
+      "name": "Sunset from Hapez Shaheber Bari",
+      "section": "Neighbouring area, used for general style only",
+      "features": "field at sunset",
+      "confidence": "style only",
+      "gps": [
+        23.238344,
+        91.026825
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_from_Hapez_Shaheber_Bari_-_panoramio.jpg",
+      "author": "Abu Naser",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+      "captured": "Taken on 28 July 2014",
+      "usedFor": "sunset light"
+    },
+    {
+      "file": "photos/kaliapur-darbar-night-1.jpg",
+      "subjects": [
+        "kaliapurdarbar"
+      ],
+      "name": "কালিয়াপুর পাক দরবার শরীফ",
+      "section": "Mudaffarganj: Kaliapur",
+      "features": "two railed storeys, tall tapering minaret, ribbed green domes, light strings",
+      "confidence": "high",
+      "gps": [
+        23.20932,
+        91.060804
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0.jpg",
+      "author": "Zunak abdullah",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2022-02-28 00:26:41",
+      "usedFor": "Kaliapur Darbar Sharif"
+    },
+    {
+      "file": "photos/kaliapur-darbar-night-2.jpg",
+      "subjects": [
+        "kaliapurdarbar"
+      ],
+      "name": "কালিয়াপুর পাক দরবার শরীফ",
+      "section": "Mudaffarganj: Kaliapur",
+      "features": "same shrine, second view",
+      "confidence": "high",
+      "gps": [
+        23.20932,
+        91.060804
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B0_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AB.jpg",
+      "author": "Zunak abdullah",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2022-02-28 00:26:41",
+      "usedFor": "Kaliapur Darbar Sharif"
+    },
+    {
+      "file": "photos/kaliapur-darbar-night-3.jpg",
+      "subjects": [
+        "kaliapurdarbar"
+      ],
+      "name": "কালিয়াপুর দরবার শরীফ",
+      "section": "Mudaffarganj: Kaliapur",
+      "features": "same shrine, third view",
+      "confidence": "high",
+      "gps": [
+        23.209358,
+        91.06059
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaliapur.jpg",
+      "author": "Zunak abdullah",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2022-02-28 00:29:29",
+      "usedFor": "Kaliapur Darbar Sharif"
+    },
+    {
+      "file": "photos/bhauksar-market.jpg",
+      "subjects": [],
+      "name": "ভাউকসার বাজারে অবস্থিত একটি মার্কেট",
+      "section": "Neighbouring area, used for general style only",
+      "features": "pink shop front, dark green shutters, unfinished upper floor",
+      "confidence": "style only",
+      "gps": [
+        23.305521,
+        91.042916
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%89%E0%A6%95%E0%A6%B8%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%87_%E0%A6%85%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BF%E0%A6%A4_%E0%A6%8F%E0%A6%95%E0%A6%9F%E0%A6%BF_%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%E0%A6%9F.jpg",
+      "author": "Noor Mohammad Siam",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2024-06-24 11:33:51",
+      "usedFor": "shop-house style"
+    },
+    {
+      "file": "photos/chauddagram-field-sunset.jpg",
+      "subjects": [],
+      "name": "Field in sunset",
+      "section": "Neighbouring area, used for general style only",
+      "features": "palmyra row",
+      "confidence": "style only",
+      "gps": [
+        23.219303,
+        91.254392
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Field_in_sunset.jpg",
+      "author": "Sanjid123",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2024-06-23 18:52:27",
+      "usedFor": "palmyra trees"
+    },
+    {
+      "file": "photos/chauddagram-bridge.jpg",
+      "subjects": [],
+      "name": "A bridge in sunset",
+      "section": "Neighbouring area, used for general style only",
+      "features": "red and white posts and rails",
+      "confidence": "style only",
+      "gps": [
+        23.235864,
+        91.242331
+      ],
+      "gpsSource": "camera position in the photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:Bridge_in_the_time_of_sunset.jpg",
+      "author": "Sanjid123",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2024-06-23 18:03:47",
+      "usedFor": "bridge rails"
+    },
+    {
+      "file": "photos/bhauksar-tower.jpg",
+      "subjects": [],
+      "name": "ভাউকসার বাজারে অবস্থিত টাওয়ার",
+      "section": "Neighbouring area, used for general style only",
+      "features": "lattice telecom tower",
+      "confidence": "style only",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%89%E0%A6%95%E0%A6%B8%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%87_%E0%A6%85%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BF%E0%A6%A4_%E0%A6%9F%E0%A6%BE%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%B0.jpg",
+      "author": "Noor Mohammad Siam",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "24 June 2024 (according to Exif data)",
+      "usedFor": "telecom towers"
+    },
+    {
+      "file": "photos/bhauksar-bank.jpg",
+      "subjects": [],
+      "name": "ভাউকসার বাজারে অবস্থিত এআইবি পিএলসি ব্যাংক",
+      "section": "Neighbouring area, used for general style only",
+      "features": "small-town bank front",
+      "confidence": "style only",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%AD%E0%A6%BE%E0%A6%89%E0%A6%95%E0%A6%B8%E0%A6%BE%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%87_%E0%A6%85%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BF%E0%A6%A4_%E0%A6%8F%E0%A6%86%E0%A6%87%E0%A6%AC%E0%A6%BF%E0%A6%8F%E0%A6%B2_%E0%A6%AA%E0%A6%BF%E0%A6%8F%E0%A6%B2%E0%A6%B8%E0%A6%BF_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%82%E0%A6%95.jpg",
+      "author": "Noor Mohammad Siam",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "13 November 2023 (according to Exif data)",
+      "usedFor": "shop-house style"
+    },
+    {
+      "file": "photos/chondipur-fog.jpg",
+      "subjects": [],
+      "name": "Beautiful nature during foggy weather in Chondipur",
+      "section": "Chondipur; which village of that name is not confirmed",
+      "features": "fields in fog",
+      "confidence": "style only",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_nature_during_foggy_weather_(Chondipur)_in_2025.05.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "captured": "2025-01-08 06:58:29",
+      "usedFor": "haze"
+    },
+    {
+      "file": "photos/chondipur-fields-1.jpg",
+      "subjects": [],
+      "name": "Beautiful nature in Chondipur",
+      "section": "Chondipur; which village of that name is not confirmed",
+      "features": "bright rice, bunds, fallow strips",
+      "confidence": "style only",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_nature_(Chondipur)_in_2025.01.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "captured": "2025-01-11 12:47:58",
+      "usedFor": "field colours"
+    },
+    {
+      "file": "photos/chondipur-fields-2.jpg",
+      "subjects": [],
+      "name": "Beautiful nature in Chondipur",
+      "section": "Chondipur; which village of that name is not confirmed",
+      "features": "bright rice, bunds, fallow strips",
+      "confidence": "style only",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Beautiful_nature_(Chondipur)_in_2025.02.jpg",
+      "author": "CAPTAIN RAJU",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "captured": "2025-01-11 12:47:58",
+      "usedFor": "field colours"
     }
-  ]
+  ],
+  "viewOnly": {
+    "note": "Photographs on government portals, looked at in the browser and not kept, copied or used as textures. All rights stay with the portals. No capture dates are given there.",
+    "references": [
+      {
+        "subject": "chandpuri",
+        "section": "Gobindapur: Dogaiya",
+        "features": "mint tiled front, twin white domes, black tiled minarets",
+        "page": "https://gobindapurup.comilla.gov.bd/pages/static-pages/6990db2735ce18e1c0720a8e"
+      },
+      {
+        "subject": null,
+        "section": "Gobindapur union, unnamed school compound",
+        "features": "two-storey cream block with brown shutters, long tin-roofed row, pond ringed by tall trees; style model for the Gobindapur schools",
+        "page": "https://gobindapurup.comilla.gov.bd/pages/static-pages/6990db2735ce18e1c0720a8e"
+      },
+      {
+        "subject": "municipalityhq",
+        "section": "Laksam town: municipality office",
+        "features": "two-storey weathered concrete, stepped shades, tall portico",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/b9a488a5becd476d9734c506193afbf2.jpg"
+      },
+      {
+        "subject": "college",
+        "section": "Laksam town: College Road",
+        "features": "maroon gate, red and white turrets",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-gobindapurup-comilla/2026/5/d2983763-df44-436d-a596-d39469563179.jpg"
+      },
+      {
+        "subject": "college",
+        "section": "Laksam town: College Road",
+        "features": "gate and long pale range",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/f18270f470f648d4a174d87a07b2ea32.jpg"
+      },
+      {
+        "subject": "nawabbari",
+        "section": "Laksam town: Paschimgaon",
+        "features": "front of the house",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/4127e524b3de44d2ac7c80002c5664d5.jpg"
+      },
+      {
+        "subject": "nawabbari",
+        "section": "Laksam town: Paschimgaon",
+        "features": "front of the house",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/9545ce5c5490411da73472322e4eda69.jpg"
+      },
+      {
+        "subject": "nawabbari",
+        "section": "Laksam town: Paschimgaon",
+        "features": "front of the house",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/73f9bf2116114e2b94726538ae1f38a4.jpg"
+      },
+      {
+        "subject": "nawabbari",
+        "section": "Laksam town: Paschimgaon",
+        "features": "court house (kachari); not modelled, its plot is unknown",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/d7e398048f2f4e2397b88ab50f171333.jpg"
+      },
+      {
+        "subject": "jamemasjid",
+        "section": "Laksam town: Paschimgaon",
+        "features": "gatehouse; the portal caption calls it the kachari",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/e49e0ab7cbc24a55b4cb13c0c9380c23.jpg"
+      },
+      {
+        "subject": "jamemasjid",
+        "section": "Laksam town: Paschimgaon",
+        "features": "rows of green domes",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/68c68076b14a4f0b88833ed4a25acffd.jpg"
+      },
+      {
+        "subject": "mandir",
+        "section": "Laksam town: Jagannath Dighi",
+        "features": "low cream hall, arched doorway, dark spire",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/69c00533914a4ec3a0be25cf546412eb.jpg"
+      },
+      {
+        "subject": "station",
+        "section": "Laksam town: Junction",
+        "features": "station front",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/b7125b22150e4d3d9299b5129175ff75.jpg"
+      },
+      {
+        "subject": "station",
+        "section": "Laksam town: Junction",
+        "features": "station front",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-laksam-comilla/2024/12/fee922a9ddbe4f5f909e36e1c280069c.jpg"
+      },
+      {
+        "subject": "nfbn",
+        "section": "Laksam town: Paschimgaon",
+        "features": "five-storey block and gate",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-gobindapurup-comilla/2026/5/0d9b3dec-3745-4861-8f04-764b4bc31553.jpg"
+      },
+      {
+        "subject": "nfbn",
+        "section": "Laksam town: Paschimgaon",
+        "features": "portal caption says college; the sign on the building names the United High School",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-gobindapurup-comilla/2026/5/1ec1cd18-56b5-41c5-9cc7-2ff49262100e.jpg"
+      },
+      {
+        "subject": "gobindapurup",
+        "section": "Gobindapur: Mohammadpur",
+        "features": "union office",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-gobindapurup-comilla/2026/5/f388e961-ba83-42e0-b945-89f66d295d57.jpeg"
+      },
+      {
+        "subject": null,
+        "section": "Kandirpar",
+        "features": "union office; not modelled",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-kandirparup-comilla/2024/12/ef99393233e04b0b8a38cfd2c6de0d78.jpg"
+      },
+      {
+        "subject": null,
+        "section": "Kandirpar",
+        "features": "canal with water hyacinth, tree wall",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-kandirparup-comilla/2024/12/28ac675235f445e3b9d85f6f65608f06.jpg"
+      },
+      {
+        "subject": null,
+        "section": "Kandirpar",
+        "features": "canal with water hyacinth, tree wall",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-kandirparup-comilla/2024/12/e82ac141c1d847e0b30778502f2b4473.jpg"
+      },
+      {
+        "subject": "baraigongirls",
+        "section": "Bakoi: Boroigaon",
+        "features": "two white storeys with blue slab edges",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bakoiup-comilla/2024/12/c0f7efea9115409cba8b48b06c7097cf.jpg"
+      },
+      {
+        "subject": null,
+        "section": "Uttarda",
+        "features": "narrow tarred lane beside a canal",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-uttardaup-comilla/2024/12/008375f5a08041baa293495403d82090.jpg"
+      },
+      {
+        "subject": null,
+        "section": "Uttarda",
+        "features": "brick lane in the monsoon",
+        "image": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-uttardaup-comilla/2024/12/e44f09f8e6bb4459aea0c27ccd9bc7a5.jpg"
+      }
+    ]
+  }
 }

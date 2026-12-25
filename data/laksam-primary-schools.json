@@ -1014,14 +1014,14 @@
       "unionBn": "গোবিন্দপুর",
       "village": "Purba Gobindapur",
       "established": 1901,
-      "latitude": 23.21375,
-      "longitude": 91.10757,
+      "latitude": 23.21387,
+      "longitude": 91.11188,
       "locationStatus": "village",
       "accuracyMetres": 400,
-      "locationSource": "Centre of Gobindapur village on OpenStreetMap.",
+      "locationSource": "Mapped outline 52 m from an unnamed LGED primary school symbol at Gobindapur; the match is our reading.",
       "nameSource": "Laksam Upazila portal, list of educational institutions (laksam.comilla.gov.bd/pages/static-pages/699124d1516a96d4de404135)",
       "verificationStatus": "name verified against the official list",
-      "notes": null
+      "notes": "No photograph was found. The building in the game follows a classroom row photographed in the same union."
     },
     {
       "id": "ichapuraschool",

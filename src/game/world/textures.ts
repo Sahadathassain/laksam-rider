@@ -215,37 +215,211 @@ function greyDetail(seed: number, lo: number, hi: number, grain: number) {
   return c;
 }
 
-/** Plaster with monsoon streaks: vital for the Bangladeshi concrete look. */
+/** Limewash over cement render, 1 repeat = 4 m: trowel marks, hairline cracks, flaked patches and damp bloom. */
 function plaster() {
-  const c = greyDetail(21, 212, 252, 8);
+  const c = greyDetail(21, 218, 250, 9);
   const x = c.getContext('2d')!;
   const rng = makeRng(4);
-  for (let i = 0; i < 60; i++) {
+  // Every mark is drawn at both edges as well, so the sheet repeats without a seam.
+  const tiled = (r: number, px: number, py: number, draw: () => void) => {
+    for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) {
+      if (px + ox + r < 0 || px + ox - r > 512 || py + oy + r < 0 || py + oy - r > 512) continue;
+      x.save();
+      x.translate(px + ox, py + oy);
+      draw();
+      x.restore();
+    }
+  };
+  for (let i = 0; i < 26; i++) {
+    const r = rng.range(20, 80);
+    const a = rng.range(0.03, 0.1);
+    const col = rng.pick(['96,98,84', '120,108,88', '80,88,76']);
+    tiled(r, rng.range(0, 512), rng.range(0, 512), () => {
+      const g = x.createRadialGradient(0, 0, 0, 0, 0, r);
+      g.addColorStop(0, `rgba(${col},${a})`);
+      g.addColorStop(0.7, `rgba(${col},${a * 0.8})`);
+      g.addColorStop(1, `rgba(${col},0)`);
+      x.fillStyle = g;
+      x.fillRect(-r, -r, 2 * r, 2 * r);
+    });
+  }
+  // Paint flaked off down to grey render.
+  for (let i = 0; i < 5; i++) {
+    const r = rng.range(3, 9);
+    const pts = Array.from({ length: 12 }, (_, k) => [Math.cos(k * 0.5236) * r * rng.range(0.5, 1.2), Math.sin(k * 0.5236) * r * rng.range(0.5, 1.2)]);
+    tiled(r * 1.3, rng.range(0, 512), rng.range(0, 512), () => {
+      for (const [o, col] of [[1.2, 'rgba(255,255,250,.35)'], [0, 'rgba(186,181,168,.7)']] as const) {
+        x.fillStyle = col;
+        x.beginPath();
+        for (const [px, py] of pts) x.lineTo(px, py + o);
+        x.fill();
+      }
+    });
+  }
+  x.lineWidth = 0.9;
+  for (let i = 0; i < 12; i++) {
+    const pts = [[0, 0]];
+    for (let k = 0; k < 9; k++) pts.push([pts[k][0] + rng.range(-10, 10), pts[k][1] + rng.range(2, 16)]);
+    x.strokeStyle = `rgba(70,66,58,${rng.range(0.16, 0.36)})`;
+    tiled(150, rng.range(0, 512), rng.range(0, 512), () => {
+      x.beginPath();
+      for (const [px, py] of pts) x.lineTo(px, py);
+      x.stroke();
+    });
+  }
+  return wrapTex(c);
+}
+
+/** The ground close up. Short, trodden, patchy turf as in the photographs: clover, dry blades and bare specks. 1 repeat = 3.2 m. */
+function turf() {
+  const [c, x] = canvas(512, 512);
+  const f = fbmField(512, 6, 6, 91);
+  const rng = makeRng(33);
+  paintField(x, 512, f, (v) => {
+    const n = 0.62 + v * 0.55;
+    return [104 * n, 118 * n, 58 * n];
+  });
+  for (let i = 0; i < 15000; i++) {
     const px = rng.range(0, 512);
-    const h = rng.range(40, 260);
-    const g = x.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, `rgba(70,72,62,${rng.range(0.08, 0.26)})`);
-    g.addColorStop(1, 'rgba(70,72,62,0)');
-    x.fillStyle = g;
-    x.fillRect(px, 0, rng.range(3, 20), h);
+    const py = rng.range(0, 512);
+    const v = f[((py | 0) * 512 + (px | 0)) % f.length];
+    x.strokeStyle = v < 0.42 && rng.chance(0.5) ? rng.pick(['#a5946a', '#8f8259', '#b6a57c']) : rng.pick(['#5e7a2c', '#6f8f38', '#4c6825', '#86a14a', '#3f5a20', '#7a8b45']);
+    x.lineWidth = rng.range(0.8, 1.8);
+    const a = rng.range(0, 6.283);
+    const l = rng.range(3, 9);
+    x.beginPath();
+    x.moveTo(px, py);
+    x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l);
+    x.stroke();
+  }
+  for (let i = 0; i < 90; i++) {
+    x.fillStyle = rng.pick(['#9a7a4c', '#c4b184', '#7d5f3a', '#d8d2bd']);
+    x.beginPath();
+    x.ellipse(rng.range(0, 512), rng.range(0, 512), rng.range(1, 3.6), rng.range(0.8, 2), rng.range(0, 3), 0, 7);
+    x.fill();
+  }
+  return wrapTex(c);
+}
+
+/** Pale silty earth, trodden smooth, with crumbs, straw and brick chips. 1 repeat = 3.2 m. */
+function soil() {
+  const [c, x] = canvas(512, 512);
+  const f = fbmField(512, 5, 7, 64);
+  const rng = makeRng(35);
+  paintField(x, 512, f, (v) => {
+    const n = 0.74 + v * 0.42 + (rng.next() - 0.5) * 0.1;
+    return [150 * n, 130 * n, 101 * n];
+  });
+  for (let i = 0; i < 1500; i++) {
+    const s = rng.range(0.6, 2.6);
+    const [px, py] = [rng.range(0, 512), rng.range(0, 512)];
+    x.fillStyle = 'rgba(60,46,32,.4)';
+    x.fillRect(px + 0.8, py + 1, s, s);
+    x.fillStyle = rng.pick(['#b9a27e', '#cdbb98', '#9b8262', '#a65f42', '#8d8576']);
+    x.fillRect(px, py, s, s);
+  }
+  for (let i = 0; i < 150; i++) {
+    x.strokeStyle = rng.pick(['rgba(214,192,130,.8)', 'rgba(140,116,72,.7)', 'rgba(98,110,52,.8)']);
+    x.lineWidth = rng.range(0.7, 1.4);
+    const a = rng.range(0, 6.283);
+    const l = rng.range(6, 22);
+    const [px, py] = [rng.range(0, 512), rng.range(0, 512)];
+    x.beginPath();
+    x.moveTo(px, py);
+    x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l);
+    x.stroke();
+  }
+  return wrapTex(c);
+}
+
+/** Village lane laid in bricks on edge, herringbone, half buried in earth. u across, 1 repeat of v = 4 m. */
+function brickLane() {
+  const [c, x] = canvas(512, 512);
+  const rng = makeRng(53);
+  const f = fbmField(512, 4, 6, 48);
+  x.fillStyle = '#8d7a5e';
+  x.fillRect(0, 0, 512, 512);
+  const B = 32;
+  for (let j = -2; j < 18; j++) for (let i = -2; i < 18; i++) {
+    const k = (((i - j) % 4) + 4) % 4;
+    if (k !== 0 && k !== 2) continue;
+    const s = rng.range(0.78, 1.1);
+    x.fillStyle = `rgb(${150 * s},${88 * s},${66 * s})`;
+    if (k === 0) x.fillRect(i * B + 1.5, j * B + 1.5, B * 2 - 3, B - 3);
+    else x.fillRect(i * B + 1.5, j * B + 1.5, B - 3, B * 2 - 3);
+  }
+  const img = x.getImageData(0, 0, 512, 512);
+  for (let i = 0; i < 512 * 512; i++) {
+    const u = (i % 512) / 512;
+    const edge = Math.min(u, 1 - u);
+    const k = Math.min(1, Math.max(0, (f[i] - 0.42) * 3.4 + Math.max(0, 0.16 - edge) * 7));
+    const n = (rng.next() - 0.5) * 16;
+    for (const [q, e] of [[0, 164], [1, 142], [2, 110]]) img.data[i * 4 + q] = img.data[i * 4 + q] * (1 - k) + e * k + n;
+  }
+  x.putImageData(img, 0, 0);
+  return wrapTex(c);
+}
+
+/** Beaten earth lane: two pale wheel tracks, a grassier crown, straw. 1 repeat of v = 8 m. */
+function earthLane() {
+  const [c, x] = canvas(512, 1024);
+  const rng = makeRng(57);
+  const f = fbmField(512, 5, 7, 49);
+  const g = fbmField(512, 9, 5, 50);
+  const img = x.createImageData(512, 1024);
+  for (let y = 0; y < 1024; y++) for (let px = 0; px < 512; px++) {
+    const v = f[(y % 512) * 512 + px];
+    const w = g[(y % 512) * 512 + px];
+    const u = px / 512;
+    const track = Math.exp(-(((u - 0.29) / 0.1) ** 2)) + Math.exp(-(((u - 0.71) / 0.1) ** 2));
+    const green = Math.max(0, Math.min(1, (w - 0.5) * 5 + (0.09 - Math.min(u, 1 - u)) * 11 + (Math.abs(u - 0.5) < 0.09 ? 0.32 : 0) - track * 1.4));
+    const n = 0.72 + v * 0.36 + track * 0.13 + (rng.next() - 0.5) * 0.09;
+    const i = (y * 512 + px) * 4;
+    img.data[i] = 184 * n * (1 - green) + 96 * n * green;
+    img.data[i + 1] = 163 * n * (1 - green) + 108 * n * green;
+    img.data[i + 2] = 131 * n * (1 - green) + 52 * n * green;
+    img.data[i + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  for (let i = 0; i < 160; i++) {
+    x.strokeStyle = rng.pick(['rgba(214,192,130,.75)', 'rgba(120,98,62,.6)']);
+    x.beginPath();
+    const [px, py, a, l] = [rng.range(0, 512), rng.range(0, 1024), rng.range(0, 6.283), rng.range(6, 26)];
+    x.moveTo(px, py);
+    x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l);
+    x.stroke();
   }
   return wrapTex(c);
 }
 
 function brick() {
-  const [c, x] = canvas(256, 256);
+  const [c, x] = canvas(512, 512);
   const rng = makeRng(31);
-  x.fillStyle = '#b9aa98';
-  x.fillRect(0, 0, 256, 256);
+  const f = fbmField(512, 4, 7, 32);
+  x.fillStyle = '#a89c8a';
+  x.fillRect(0, 0, 512, 512);
   for (let r = 0; r < 16; r++) {
-    for (let k = -1; k < 5; k++) {
-      const s = rng.range(0.8, 1.12);
-      x.fillStyle = `rgb(${165 * s},${78 * s},${56 * s})`;
-      x.fillRect(k * 64 + (r % 2) * 32 + 2, r * 16 + 2, 60, 12);
+    const tone = Array.from({ length: 4 }, () => [rng.range(0.72, 1.12), rng.range(-10, 12)]);
+    for (let k = -1; k < 4; k++) {
+      const [s, h] = tone[(k + 4) % 4];
+      x.fillStyle = `rgb(${158 * s},${(80 + h) * s},${(60 + h * 0.6) * s})`;
+      x.fillRect(k * 128 + (r % 2) * 64 + 3, r * 32 + 3, 122, 26);
     }
   }
+  const img = x.getImageData(0, 0, 512, 512);
+  for (let i = 0; i < f.length; i++) {
+    const k = 0.72 + f[i] * 0.52 + (rng.next() - 0.5) * 0.12;
+    for (let q = 0; q < 3; q++) img.data[i * 4 + q] *= k;
+  }
+  x.putImageData(img, 0, 0);
   return wrapTex(c);
 }
+/** Relief for the materials seen up close. Heights from 0 to 1. */
+const relief = (size: number, strength: number, h: (x: number, y: number) => number) => {
+  const f = new Float32Array(size * size);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) f[y * size + x] = h(x, y);
+  return normalFromField(size, f, strength);
+};
 
 /** Corrugated iron sheet, 1 repeat = 1.6 m. */
 function tin() {
@@ -262,26 +436,73 @@ function tin() {
   return wrapTex(c);
 }
 
-function leafCluster(seed: number, hueSet: string[]) {
-  const [c, x] = canvas(256, 256);
+/** A spray of leaves on twigs, built up from shaded leaves behind to sunlit ones in front, with an open, uneven edge. */
+function leafCluster(seed: number, hue: number, sat: number, long: number, N = 430) {
+  const [c, x] = canvas(512, 512);
   const rng = makeRng(seed);
-  for (let i = 0; i < 230; i++) {
+  const sprays = Array.from({ length: 11 }, (_, i) => {
+    const a = i * 2.4 + rng.range(-0.3, 0.3);
+    const r = i ? rng.range(70, 158) : 0;
+    return [256 + Math.cos(a) * r, 256 + Math.sin(a) * r, rng.range(52, 92)];
+  });
+  x.strokeStyle = '#4a3d28';
+  for (const [sx, sy] of sprays) {
+    x.lineWidth = rng.range(2.5, 5);
+    x.beginPath();
+    x.moveTo(256, 256);
+    x.quadraticCurveTo((256 + sx) / 2 + rng.range(-20, 20), (256 + sy) / 2 + rng.range(-20, 20), sx, sy);
+    x.stroke();
+  }
+  for (let i = 0; i < N; i++) {
+    const t = i / N;
+    const [sx, sy, sr] = sprays[i % sprays.length];
     const a = rng.range(0, 6.283);
-    const r = Math.sqrt(rng.next()) * 104;
-    const px = 128 + Math.cos(a) * r;
-    const py = 128 + Math.sin(a) * r;
+    const r = Math.sqrt(rng.next()) * sr;
     x.save();
-    x.translate(px, py);
-    x.rotate(rng.range(0, 6.28));
-    x.fillStyle = rng.pick(hueSet);
-    x.globalAlpha = 1;
-    const l = rng.range(11, 21);
+    x.translate(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
+    x.rotate(a + rng.range(-0.8, 0.8));
+    const l = rng.range(12, 22) * long;
+    const w = l * rng.range(0.3, 0.42) / long;
+    const li = 16 + t * 21 + rng.range(-4, 5);
+    const h = hue + rng.range(-9, 7) - t * 5;
+    x.fillStyle = `hsl(${h},${sat + rng.range(-8, 6)}%,${li}%)`;
     x.beginPath();
     x.moveTo(-l, 0);
-    x.quadraticCurveTo(0, -l * 0.55, l, 0);
-    x.quadraticCurveTo(0, l * 0.55, -l, 0);
+    x.quadraticCurveTo(-l * 0.1, -w * 1.7, l, 0);
+    x.quadraticCurveTo(-l * 0.1, w * 1.7, -l, 0);
+    x.fill();
+    // The upper half of a leaf catches the light.
+    x.fillStyle = `hsla(${h - 4},${sat - 6}%,${li + 9}%,.75)`;
+    x.beginPath();
+    x.moveTo(-l, 0);
+    x.quadraticCurveTo(-l * 0.1, -w * 1.6, l, 0);
     x.fill();
     x.restore();
+  }
+  return bleed(c, x);
+}
+
+/** One round fan leaf of the palmyra, ribs running out from the stalk to ragged tips. */
+function fan() {
+  const [c, x] = canvas(256, 256);
+  const rng = makeRng(71);
+  for (let i = 0; i < 46; i++) {
+    const a = -Math.PI / 2 + ((i / 45) * 2 - 1) * 2.5;
+    const l = rng.range(104, 124);
+    const li = rng.range(27, 41);
+    x.fillStyle = `hsl(${rng.range(78, 96)},32%,${li}%)`;
+    x.beginPath();
+    x.moveTo(128, 134);
+    x.lineTo(128 + Math.cos(a - 0.062) * l * 0.68, 134 + Math.sin(a - 0.062) * l * 0.68);
+    x.lineTo(128 + Math.cos(a) * l, 134 + Math.sin(a) * l);
+    x.lineTo(128 + Math.cos(a + 0.062) * l * 0.68, 134 + Math.sin(a + 0.062) * l * 0.68);
+    x.fill();
+    x.strokeStyle = 'rgba(170,176,110,.5)';
+    x.lineWidth = 1;
+    x.beginPath();
+    x.moveTo(128, 134);
+    x.lineTo(128 + Math.cos(a) * l * 0.9, 134 + Math.sin(a) * l * 0.9);
+    x.stroke();
   }
   return bleed(c, x);
 }
@@ -331,7 +552,7 @@ function fronds() {
     const y = 508 - t * 496;
     const l = 60 * Math.sin(Math.PI * Math.min(1, 0.16 + t * 0.86)) ** 0.6;
     for (const s of [-1, 1]) {
-      x.strokeStyle = rng.pick(['#5d8a2f', '#4b7a28', '#6f9a3a', '#3f6a22']);
+      x.strokeStyle = rng.pick(['#56722f', '#465f28', '#6b8440', '#384f20', '#7d8a48']);
       x.lineWidth = rng.range(3.4, 5);
       x.beginPath();
       x.moveTo(64, y);
@@ -346,10 +567,10 @@ function fronds() {
   x.lineTo(64, 12);
   x.stroke();
   const g = x.createLinearGradient(132, 0, 252, 0);
-  g.addColorStop(0, '#5f9a2e');
-  g.addColorStop(0.48, '#7fb544');
-  g.addColorStop(0.52, '#6aa336');
-  g.addColorStop(1, '#4f8a28');
+  g.addColorStop(0, '#5a8233');
+  g.addColorStop(0.48, '#7a9c48');
+  g.addColorStop(0.52, '#64893a');
+  g.addColorStop(1, '#4a7029');
   x.fillStyle = g;
   x.beginPath();
   x.moveTo(192, 510);
@@ -444,8 +665,18 @@ export function createTextures() {
     plaster: plaster(),
     brick: brick(),
     tin: tin(),
-    leaves: leafCluster(6, ['#4c7a26', '#3d6a20', '#5f8c30', '#2f5519', '#6f9a3a', '#3a6420']),
-    leavesDark: leafCluster(16, ['#2f5a1f', '#264c1a', '#3e6b26', '#1f3f15', '#4a7a2c']),
+    leaves: leafCluster(6, 86, 42, 0.95),
+    leavesDark: leafCluster(16, 98, 36, 1.35),
+    fan: fan(),
+    turf: turf(),
+    soil: soil(),
+    brickLane: brickLane(),
+    earthLane: earthLane(),
+    /** Relief, only used at medium quality and above. */
+    brickN: relief(256, 2.2, (px, py) => { const r = Math.floor(py / 16); const u = (((px + (r % 2) * 32) % 64) + 64) % 64; return u < 2 || u > 62 || py % 16 < 2 ? 0 : 0.7; }),
+    tinN: relief(256, 5, (px) => Math.sin((px / 256) * Math.PI * 2 * 12) * 0.5 + 0.5),
+    pavingN: relief(256, 1.8, (px, py) => { const r = Math.floor(py / 32); const u = (((px + (r % 2) * 32) % 64) + 64) % 64; return u < 2 || u > 62 || py % 32 < 2 ? 0 : 0.7; }),
+    plasterN: normalFromField(256, fbmField(256, 8, 6, 23), 1.7),
     fronds: fronds(),
     tuft: grassTuft(),
     water: normalFromField(256, waterF, 9),
