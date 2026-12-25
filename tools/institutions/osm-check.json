@@ -2,6 +2,7 @@
  "read": "2026-12-26",
  "from": "api.openstreetmap.org",
  "metresFromCentre": {
+  "khilaschool": 0,
   "station": 37,
   "stadium": 21,
   "dakatia": 0,
@@ -73,6 +74,12 @@
   "krishnapur": 18,
   "fulgaon": 0,
   "narayanpur": 1,
-  "parishad": 0
+  "parishad": 0,
+  "amana": 0,
+  "nfhostel": 0,
+  "mudabrick": 0,
+  "railbrick": 0,
+  "substation": 0,
+  "uttardabrick": 0
  }
 }

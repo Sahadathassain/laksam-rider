@@ -3,6 +3,7 @@
  * (see osmData.ts and tools/map). This file adds what the game needs on top:
  * lane sizes, places to find, built-up zones and mission routes.
  */
+import { SHORT_WATER } from './crossings.ts';
 import { GEO, OSM_EDGES, OSM_NODES, OSM_RAILS, OSM_TRAINS, OSM_UNIONS, OSM_WATER, type Union } from './osmData.ts';
 import { UNION_PLACES, type Place } from './places.ts';
 
@@ -52,7 +53,7 @@ export const ROAD_TYPES: Record<RoadType, { hw: number; fast: number; slow: numb
 };
 export const RAILS = OSM_RAILS;
 export const TRAINS = OSM_TRAINS;
-export const WATERWAYS = OSM_WATER;
+export const WATERWAYS = [...OSM_WATER, ...SHORT_WATER];
 
 /**
  * Built-up areas. The outlines are our approximation: OpenStreetMap has few

@@ -154,6 +154,7 @@ export class World {
     this.mats.names.emissiveIntensity = n * 0.5;
     this.mats.windowLit.emissiveIntensity = n * 0.9;
     this.mats.lamp.emissiveIntensity = n * 3.5;
+    this.mats.festoon.emissiveIntensity = n * 2.4;
     this.props.setNight(n);
     const wet = this.sky.rain;
     wetUniform.value = wet;
@@ -189,7 +190,7 @@ export class World {
         out.surface = 'verge';
         return out;
       }
-      if (r.d < e.hw + 1.9 && !this.layout.onBridge(e, r.s, 0)) {
+      if (r.d < e.hw + 1.9 && !this.layout.onBridge(e, r.s, 0, false)) {
         const t = (r.d - e.hw - 0.35) / 1.55;
         out.y = Math.max(ty, ry + (ty - ry) * t);
         out.surface = 'verge';

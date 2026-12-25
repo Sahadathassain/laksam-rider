@@ -159,7 +159,7 @@ export const UNLISTED = [
 export const NEIGHBOURS = [
   { id: 'kanakshree', bn: 'কনকশ্রী সরকারি প্রাথমিক বিদ্যালয়', en: 'Kanakshree Govt. Primary School', why: 'Its listing gives Lalmai as the address and it is not on the Laksam list.' },
   { id: 'keshtola', bn: 'বড় কেশতলা বহুমুখী উচ্চ বিদ্যালয়', en: 'Bara Keshtola High School', eiin: 105836, why: 'Its listing gives Monohorganj as the address and it is not on the Laksam list.' },
-  { id: 'khilaschool', bn: 'খিলা আজিজ উল্লাহ উচ্চ বিদ্যালয়', en: 'Khila Aziz Ullah High School', eiin: 105871, why: 'OpenStreetMap maps it 262 m outside the upazila and it is not on the Laksam list.' },
+  { id: 'khilaschool', bn: 'খিলা আজিজ উল্লাহ উচ্চ বিদ্যালয়', en: 'Khila Aziz Ullah High School', eiin: 105871, why: 'OpenStreetMap maps it outside the upazila, south of Khila Bazar, and it is not on the Laksam list.' },
   { id: 'shakera', bn: 'শাকেরা রজব আলী উচ্চ বিদ্যালয়', en: 'Shakera Rajab Ali High School', eiin: 105863, why: 'It is not on the Laksam list; Shakera lies towards Lalmai.' },
 ];
 const O = I('government');
@@ -182,6 +182,7 @@ export const GOVERNMENT = [
 /** Places of worship whose position is not on a map: how sure we are, and why. */
 export const WORSHIP = {
   betihatimosque: { conf: 'village', acc: 700, loc: 'Betihati', src: 'Betihati village (mauza 35-140), BBS Small Area Atlas 2017', note: 'Number 21 on the union portal list of mosques. The plot within the village is our choice, and no photograph was found, so the building is a typical village mosque, not a likeness.' },
+  choto: { conf: 'listed', acc: 80, loc: 'Choto Chandpur', src: 'Overture Maps place a0ad9801', note: 'No photograph was found. Its look follows the Buddhist vihara at Alishwar, 6 km away.' },
   kaliapurdarbar: { conf: 'approximate', acc: 60, loc: 'Kaliapur', src: 'camera position of a Wikimedia Commons photograph (CC BY-SA 4.0)', note: 'Placed on the largest mapped outline 30 m from where a licensed photograph was taken.' },
   agtower: { conf: 'approximate', acc: 40, loc: 'Daulatganj Bazar Road, Ward 4', src: 'published address, holding 1541-1542, beside mapped holding 1540', note: 'Two bank branches give this address: holding 1541-1542. It is drawn on the two equal outlines across from mapped holding 1540. The front follows photographs of November 2026.' },
   pilotmarket: { conf: 'approximate', acc: 60, loc: 'Laksam-Chauddagram Road', src: 'published address, holding 1449, Pilot Model School Market', note: 'A bank branch gives this address. The outline beside the Pilot School listing is our reading. The front follows a photograph of November 2026.' },

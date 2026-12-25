@@ -102,6 +102,18 @@ for (const b of out) {
   if (b.kind === K.shop && b.fl) b.v = Math.min(6, b.fl);
 }
 // Each village and bazaar has its mosque: where none is tagged, a mid-sized footprint near the middle stands in for it.
+// What the map itself says a building is goes before our reading of its size.
+let typed = 0; const untyped = [];
+for (const t of JSON.parse(fs.readFileSync(new URL('raw/typed-buildings.json', import.meta.url))).buildings) {
+  const [x, z] = toXZ(...t.at); if (outside([x, z]) > 700) continue;
+  const b = near(x, z, 60).filter((k) => !k.front && !k.typed).sort((p, q) => Math.hypot(p.x - x, p.z - z) - Math.hypot(q.x - x, q.z - z))[0];
+  if (!b || Math.hypot(b.x - x, b.z - z) > 9) { untyped.push(`${t.kind} ${t.name || t.osm} (${Math.round(x)}, ${Math.round(z)})`); continue; }
+  typed++; b.typed = t.osm;
+  if (t.kind === 'mosque') { b.kind = K.mosque; b.v = 0; }
+  else if (t.kind === 'industrial') { b.kind = K.shed; b.v = 0; }
+  else { if (b.w < b.d) { [b.w, b.d] = [b.d, b.w]; b.rot += Math.PI / 2; } b.kind = K.block; b.v = t.levels || (b.w * b.d > 260 ? 2 : 1); }
+}
+say(`${typed} buildings drawn as the type the map gives; no outline left for: ${untyped.join('; ') || 'none'}`);
 let stand = 0;
 for (const s of SETTLEMENTS) { const c = near(s.x, s.z, Math.min(s.r, 230)); if (s.kind === 'town' || c.some((b) => b.kind === K.mosque)) continue; const b = c.filter((k) => k.kind !== K.shed && k.w * k.d > 75 && k.w * k.d < 260 && Math.max(k.w, k.d) / Math.min(k.w, k.d) < 1.7).sort((p, q) => Math.hypot(p.x - s.x, p.z - s.z) - Math.hypot(q.x - s.x, q.z - s.z))[0]; if (b) { b.kind = K.mosque; b.v = 1; stand++; } }
 
@@ -111,12 +123,12 @@ for (const s of SETTLEMENTS) { const c = near(s.x, s.z, Math.min(s.r, 230)); if 
 const CHOSEN = { gobindapurhs: [-965, 2844, 'high'], betihatimosque: [-4132, 3624, 'mosque'], betihatimadrasa: [-4241, 3382, 'madrasa'], nfbn: [-448, 1166, 'high'], baraigongirls: [-1931, -3872, 'high'], gobindapurup: [-1314, 1707, 'office'], kaliapurdarbar: [-6036, 3558, 'mosque'] };
 
 // --- Named buildings -----------------------------------------------------------------------
-const special = new Set(['station', 'nawabbari', 'health', 'stadium', 'terminal', 'cinema', 'rajghat']), TOWN = new Set(['college', 'parishad']), sites = []; let onReal = 0, made = 0;
+const special = new Set(['station', 'nawabbari', 'health', 'stadium', 'terminal', 'cinema', 'rajghat', 'amana', 'nfhostel']), TOWN = new Set(['college', 'parishad']), sites = []; let onReal = 0, made = 0;
 for (const b of out) if (b.front) { onReal++; b.used = true; sites.push([b.front, 'front', +b.x.toFixed(1), +b.z.toFixed(1), +b.w.toFixed(1), +b.d.toFixed(1), +b.rot.toFixed(3), 0]); }
 for (const p of PLACES) {
   if (FRONTS[p.id]) continue;
   const conf = INFO[p.id]?.conf;
-  if (!(p.union || TOWN.has(p.id)) || special.has(p.id) || !CHOSEN[p.id] && (conf === 'village' || !(p.osm || p.ov || conf === 'approximate' || conf === 'surveyed'))) continue;
+  if (!(p.union || TOWN.has(p.id)) || special.has(p.id) || !CHOSEN[p.id] && (conf === 'village' || !(p.osm || p.ov || p.wd || conf === 'approximate' || conf === 'surveyed'))) continue;
   const learn = ['primary', 'high', 'college', 'madrasa'].includes(p.kind);
   const pick = CHOSEN[p.id];
   const kind = pick ? pick[2] : p.id === 'parishad' ? 'parishad' : p.id === 'municipalityhq' ? 'municipality' : learn ? p.kind : p.kind === 'public' || p.kind === 'government' ? 'office' : p.kind === 'worship' ? (/temple/i.test(p.name) ? 'temple' : /mosque|masjid|shrine|darbar/i.test(p.name) ? 'mosque' : null) : p.kind === 'railway' ? 'station' : null;

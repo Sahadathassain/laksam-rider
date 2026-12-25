@@ -651,6 +651,189 @@
       "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "captured": "2025-01-11 12:47:58",
       "usedFor": "field colours"
+    },
+    {
+      "file": "photos/nawab-jame-masjid-2017-gatehouse.jpg",
+      "subjects": [
+        "jamemasjid"
+      ],
+      "name": "Nawab Faizunnesa Jame Masjid, gatehouse",
+      "colour": "dark weathered plaster, green panels",
+      "features": "cusped gate arch, niches, urns",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_Jame_Masjid_at_Laksam,_Comilla,_19_April_2017_01.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 11:27:33",
+      "usedFor": "check of the gatehouse model",
+      "section": "Laksam town: Paschimgaon, College Road"
+    },
+    {
+      "file": "photos/nawab-jame-masjid-2017-front.jpg",
+      "subjects": [
+        "jamemasjid"
+      ],
+      "name": "Nawab Faizunnesa Jame Masjid, front with tombs",
+      "colour": "salmon plaster, grey domes (before the repainting seen in 2025)",
+      "features": "octagonal corner towers, shafts beside the ogee door, sunk panels, raised tombs with grass",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_Jame_Masjid_at_Laksam,_Comilla,_19_April_2017_07.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 11:33:46",
+      "usedFor": "form of the mosque and tombs",
+      "section": "Laksam town: Paschimgaon, College Road"
+    },
+    {
+      "file": "photos/alishwar-vihara-hall.jpg",
+      "subjects": [
+        "choto"
+      ],
+      "name": "Shantiniketan Buddhist vihara, Alishwar",
+      "colour": "white columns, turquoise fascia, orange stupa and crest",
+      "features": "one storey, bell-shaped stupa on the roof, wheels on corner posts",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Aliswar_Shantiniketan_Buddhist_Temple_at_Laksam,_Comilla,_19_April_2017_01.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 12:57:49",
+      "usedFor": "model for the Purna-Jyoti temple, of which no photograph was found",
+      "section": "Alishwar, north of Laksam"
+    },
+    {
+      "file": "photos/alishwar-vihara-grounds.jpg",
+      "subjects": [
+        "choto"
+      ],
+      "name": "Shantiniketan Buddhist vihara, grounds",
+      "colour": "orange, white, brown",
+      "features": "three-tiered pagoda, thatched hut, open altar",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Aliswar_Shantiniketan_Buddhist_Temple_at_Laksam,_Comilla,_19_April_2017_04.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 12:58:16",
+      "usedFor": "looked at, not modelled",
+      "section": "Alishwar, north of Laksam"
+    },
+    {
+      "file": "photos/nawab-brothers-house-cottage.jpg",
+      "subjects": [],
+      "name": "House of the Nawab's brother, cottage",
+      "colour": "ochre walls, rusted roof, grey banded posts",
+      "features": "hipped sheet roof, veranda, gabled porch",
+      "confidence": "high",
+      "gps": null,
+      "gpsSource": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab%27s_brother%27s_house_at_Laksam,_Comilla,_19_April_2017_07.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 12:19:19",
+      "usedFor": "cottage type among the village homes; its own plot is not known",
+      "section": "Laksam town"
+    },
+    {
+      "file": "photos/kaliapur-darbar-lights-gold.jpg",
+      "subjects": [
+        "kaliapurdarbar"
+      ],
+      "name": "Kaliapur Darbar Sharif, 114th urs",
+      "colour": "golden strings",
+      "features": "minaret and two domes wrapped in lights",
+      "confidence": "high",
+      "gps": [
+        23.209333,
+        91.060857
+      ],
+      "gpsSource": "photograph",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%A6%E0%A6%B0%E0%A6%AC%E0%A6%BE%E0%A6%B0_%E0%A6%B6%E0%A6%B0%E0%A7%80%E0%A6%AB_%E0%A7%A7%E0%A7%A7%E0%A7%AA_%E0%A6%A4%E0%A6%AE_%E0%A6%89%E0%A6%B0%E0%A6%B6_%E0%A6%AE%E0%A7%8B%E0%A6%AC%E0%A6%BE%E0%A6%B0%E0%A6%95.jpg",
+      "author": "Zunak abdullah",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2026-02-27 23:08:24",
+      "usedFor": "camera position",
+      "section": "Mudaffarganj: Kaliapur"
+    },
+    {
+      "file": "photos/nawab-house-2017-front.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Nawab Faizunnesa's house, front",
+      "colour": "salmon pink, white crest",
+      "features": "seven bays, cusped heads above, three round arches below, porch at the right",
+      "confidence": "high",
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_House_at_Laksham,_Comilla,_19_April_2017_11.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 10:49:02",
+      "usedFor": "model of the house",
+      "section": "Laksam town: Paschimgaon"
+    },
+    {
+      "file": "photos/nawab-house-2017-kachari.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Kachari of the Nawab's house",
+      "colour": "pink, black weathering",
+      "features": "five round arches, pediment with a roundel, latticed terrace, weeds on the roof",
+      "confidence": "high",
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_House_at_Laksham,_Comilla,_19_April_2017_04.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 10:46:30",
+      "usedFor": "model of the kachari",
+      "section": "Laksam town: Paschimgaon"
+    },
+    {
+      "file": "photos/nawab-house-2017-east-range.jpg",
+      "subjects": [
+        "nawabbari"
+      ],
+      "name": "Porch and east range of the house",
+      "colour": "salmon and pale plaster",
+      "features": "carriage porch, stair tower, low range with arched windows",
+      "confidence": "high",
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_House_at_Laksham,_Comilla,_19_April_2017_07.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 10:47:04",
+      "usedFor": "position of the ranges",
+      "section": "Laksam town: Paschimgaon"
+    },
+    {
+      "file": "photos/nawab-jame-masjid-2017-graves.jpg",
+      "subjects": [
+        "jamemasjid"
+      ],
+      "name": "Nawab mosque, graves and veranda",
+      "colour": "pink, black weathering",
+      "features": "row of graves under the south wall, veranda on the east",
+      "confidence": "high",
+      "source": "https://commons.wikimedia.org/wiki/File:Nawab_Faizunnesa_Jame_Masjid_at_Laksam,_Comilla,_19_April_2017_02.jpg",
+      "author": "Afifa Afrin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2017-04-19 11:30:10",
+      "usedFor": "side of the graves and the veranda",
+      "section": "Laksam town: Paschimgaon"
     }
   ],
   "viewOnly": {

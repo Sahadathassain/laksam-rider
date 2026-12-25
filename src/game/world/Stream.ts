@@ -20,7 +20,7 @@ const id = (i: number, j: number) => `${i}|${j}`;
 /** Squares nearer than this show every detail; the rest show plain walls and roofs. */
 const NEAR = 130;
 /** Small details drop out of sight before the fog would hide them: they are under a pixel wide by then. */
-const REACH: Record<string, number> = { steel: 0.45, paint: 0.4, lamp: 0.6, dark: 0.5, wires: 0.5, dirt: 0.6, track: 0.7 };
+const REACH: Record<string, number> = { steel: 0.45, paint: 0.4, lamp: 0.6, festoon: 0.8, dark: 0.5, wires: 0.5, dirt: 0.6, track: 0.7 };
 
 /** Keeps the squares of the world around the rider loaded, and only those. */
 export class Stream {

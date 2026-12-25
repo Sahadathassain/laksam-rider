@@ -12,6 +12,7 @@ import { PLACES, zoneAt } from './mapData.ts';
 import { BANDS, PAINT, shopHouse } from './shophouse.ts';
 import { REAL } from './realsites.ts';
 import { FRONT } from './townfronts.ts';
+import { commonMosque, cottage, isCottage } from './heritage.ts';
 import { academy, gateOnly, lookOf, yard } from './schools.ts';
 import { pondDist, type Plot, type TerrainModel } from './Terrain.ts';
 
@@ -133,6 +134,10 @@ export class Buildings {
   house(x: number, z: number, rot: number, w: number, d: number, style = 0) {
     const { b, rng } = this;
     this.place(x, z, w + 0.3, d + 0.3, rot, 4.5);
+    if (style !== 5 && isCottage(x, z, w, d)) {
+      cottage(this, w, d);
+      return;
+    }
     // Styles: 0-4 homestead, 5 kitchen or cowshed without a veranda.
     const mat = rng.pick(['tin', 'tin', 'plaster', 'brick', 'tin', 'plaster']);
     const lean = style === 5 || d < 4.6;
@@ -224,54 +229,8 @@ export class Buildings {
     }
   }
 
-  mosque(x: number, z: number, rot: number, big: boolean, k = 1, dress?: { wall: number; dome: number; band: number }) {
-    const { b } = this;
-    const w = (big ? 17 : 11) * k;
-    const d = (big ? 15 : 10) * k;
-    const h = big ? 6 : 4.4;
-    this.place(x, z, w, d + 3, rot, 16);
-    const wall = dress?.wall ?? (big ? 0xf4f4ec : 0xe6f0e4);
-    const green = dress?.band ?? 0x1f7a55;
-    const cap = dress?.dome ?? green;
-    if (b.lvl !== 'A') b.lvl = 'B';
-    b.box('plaster', 0, -0.4, 1, w + 1.4, 0.9, d + 3.6, 0xbab4a4);
-    b.box('plaster', 0, 0.5, 0, w, h, d, wall);
-    b.box('plaster', 0, h + 0.5, 0, w + 0.5, 0.35, d + 0.5, green);
-    const n = big ? 5 : 3;
-    for (let i = 0; i < n; i++) {
-      const cx = ((i - (n - 1) / 2) * w) / n;
-      const aw = (w / n) * 0.62;
-      b.quad('plain', [cx - aw / 2, 0.5, d / 2 + 0.03], [cx + aw / 2, 0.5, d / 2 + 0.03], [cx + aw / 2, h * 0.62, d / 2 + 0.03], [cx - aw / 2, h * 0.62, d / 2 + 0.03], 0x3a5a4a);
-      b.tri('plain', [cx - aw / 2, h * 0.62, d / 2 + 0.03], [cx + aw / 2, h * 0.62, d / 2 + 0.03], [cx, h * 0.62 + aw * 0.6, d / 2 + 0.03], 0x3a5a4a);
-      for (const s of [-1, 1]) b.box('plaster', cx + s * (w / n) * 0.46, 0.5, d / 2 + 0.12, 0.35, h, 0.26, wall);
-    }
-    for (const s of [-1, 1]) {
-      for (let i = 0; i < 3; i++) {
-        const Z = (i - 1) * (d / 3.2);
-        const X = (s * w) / 2 + s * 0.03;
-        b.quad('plain', [X, 1.6, Z + s * 0.6], [X, 1.6, Z - s * 0.6], [X, 3.6, Z - s * 0.6], [X, 3.6, Z + s * 0.6], 0x35564a);
-      }
-    }
-    const dome = (dx: number, dy: number, dz: number, r: number, color: number) => {
-      b.cyl('plaster', dx, dy, dz, r * 0.98, r * 1.02, r * 0.4, 18, wall);
-      const pts = [[1, 0], [1.08, 0.22], [1.06, 0.48], [0.88, 0.8], [0.55, 1.08], [0.22, 1.27], [0.06, 1.42], [0.03, 1.75], [0, 1.8]].map(([a, c]) => new THREE.Vector2(a * r, c * r));
-      b.geo('plaster', new THREE.LatheGeometry(pts, 18), new THREE.Matrix4().makeTranslation(dx, dy + r * 0.4, dz), color);
-    };
-    // The Nawab's mosque has ten domes in rows; the usual big mosque three.
-    if (dress) for (let i = 0; i < 10; i++) dome(((i % 5) - 2) * 3.1, h + 0.8, i < 5 ? 2.6 : -2.8, i % 5 === 2 ? 1.6 : 1.3, cap);
-    else dome(0, h + 0.8, 0, big ? 3 : 1.9, cap);
-    if (big && !dress) for (const s of [-1, 1]) dome(s * 5.6, h + 0.8, 0, 1.6, cap);
-    for (const [sx, sz] of big ? [[-1, 1], [1, 1], [-1, -1], [1, -1]] : [[1, 1]]) {
-      const mx = sx * (w / 2 - 0.3);
-      const mz = sz * (d / 2 - 0.3);
-      const mh = dress ? h + 3.2 : big && sz > 0 ? 15 : h + 3.6;
-      b.cyl('plaster', mx, 0.4, mz, 0.65, 0.85, mh, 10, wall);
-      b.cyl('plaster', mx, mh * 0.72, mz, 1.1, 0.9, 0.35, 10, green);
-      b.cyl('plaster', mx, mh, mz, 1.1, 0.9, 0.35, 10, green);
-      dome(mx, mh + 0.35, mz, 0.7, cap);
-      if (dress) b.cyl('plain', mx, mh + 1.5, mz, 0.02, 0.09, 1.3, 6, 0xd8b04a);
-    }
-    if (b.lvl === 'B') b.lvl = 'N';
+  mosque(x: number, z: number, rot: number, big: boolean, k = 1) {
+    commonMosque(this, x, z, rot, big, k);
   }
 
   /** A filling station fronting the highway. Its position is modelled, not surveyed. */

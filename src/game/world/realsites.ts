@@ -3,16 +3,17 @@ import { makeBox } from '../core/Collision.ts';
 import type { Batcher } from '../core/Batcher.ts';
 import type { Buildings } from './buildings.ts';
 import { yard, type Look } from './schools.ts';
+import { vihara } from './heritage.ts';
 
 /**
  * Buildings modelled one by one after a photograph of the place itself, plus the four places the owner of the project asked
  * for by name. Which picture each follows, and what is only our assumption, is in LAKSAM_REALISTIC_GRAPHICS_PROGRESS.md.
  */
 type V3 = [number, number, number];
-interface Frame { x: number; z: number; w: number; d: number; rot: number }
+export interface Frame { x: number; z: number; w: number; d: number; rot: number }
 type Top = 'round' | 'point' | 'cusp' | 'flat' | 'segment' | 'chamfer';
-interface Gap { x: number; w: number; h: number; top: Top }
-const spot = (f: Frame, u: number, v: number): [number, number] => [f.x + u * Math.cos(f.rot) + v * Math.sin(f.rot), f.z - u * Math.sin(f.rot) + v * Math.cos(f.rot)];
+export interface Gap { x: number; w: number; h: number; top: Top }
+export const spot = (f: Frame, u: number, v: number): [number, number] => [f.x + u * Math.cos(f.rot) + v * Math.sin(f.rot), f.z - u * Math.sin(f.rot) + v * Math.cos(f.rot)];
 const TAU = Math.PI * 2;
 
 /** Outline of an opening from its left foot over the top to its right foot. */
@@ -39,7 +40,7 @@ function outline(g: Gap): [number, number][] {
 }
 
 /** An arcade: a wall of thickness `t` pierced from the floor up, front at `z`. */
-function arcade(b: Batcher, mat: string, w: number, h: number, y: number, z: number, t: number, gaps: Gap[], color: number, reveal = color, cx = 0) {
+export function arcade(b: Batcher, mat: string, w: number, h: number, y: number, z: number, t: number, gaps: Gap[], color: number, reveal = color, cx = 0) {
   const s = new THREE.Shape();
   s.moveTo(-w / 2, 0);
   for (const g of gaps) for (const [px, py] of outline(g)) s.lineTo(g.x + px, Math.min(py, h - 0.05));
@@ -59,21 +60,21 @@ function arcade(b: Batcher, mat: string, w: number, h: number, y: number, z: num
   }
 }
 /** The same opening as a flat coloured panel, for blind arches and dark doorways. */
-function panel(b: Batcher, mat: string, g: Gap, y: number, z: number, color: number) {
+export function panel(b: Batcher, mat: string, g: Gap, y: number, z: number, color: number) {
   const s = new THREE.Shape();
   outline(g).forEach(([x, v], i) => (i ? s.lineTo(x, v) : s.moveTo(x, v)));
   b.geo(mat, new THREE.ShapeGeometry(s), new THREE.Matrix4().makeTranslation(g.x, y, z), color);
 }
 /** Moulding that follows the head of an opening. */
-function moulding(b: Batcher, g: Gap, y: number, z: number, r: number, color: number) {
+export function moulding(b: Batcher, g: Gap, y: number, z: number, r: number, color: number) {
   const p = outline({ ...g, w: g.w + r }).slice(1, -1);
   for (let i = 0; i + 1 < p.length; i++) b.bar('plaster', [g.x + p[i][0], y + p[i][1], z], [g.x + p[i + 1][0], y + p[i + 1][1], z], r, color, 4);
 }
-const even = (n: number, w: number, gap: Omit<Gap, 'x'>): Gap[] => Array.from({ length: n }, (_, i) => ({ ...gap, x: ((i + 0.5) / n - 0.5) * w }));
+export const even = (n: number, w: number, gap: Omit<Gap, 'x'>): Gap[] => Array.from({ length: n }, (_, i) => ({ ...gap, x: ((i + 0.5) / n - 0.5) * w }));
 
 const ONION: [number, number][] = [[1, 0], [1.1, 0.2], [1.1, 0.46], [0.94, 0.78], [0.64, 1.04], [0.32, 1.24], [0.1, 1.42], [0, 1.52]];
 const ROUND: [number, number][] = [[1, 0], [0.99, 0.2], [0.9, 0.46], [0.72, 0.7], [0.45, 0.89], [0.18, 0.98], [0, 1]];
-function dome(b: Batcher, x: number, y: number, z: number, r: number, color: number, o: { shape?: 'onion' | 'round'; ribs?: number; mat?: string; tip?: number; balls?: number } = {}) {
+export function dome(b: Batcher, x: number, y: number, z: number, r: number, color: number, o: { shape?: 'onion' | 'round'; ribs?: number; mat?: string; tip?: number; balls?: number } = {}) {
   const seg = o.ribs ? o.ribs * 2 : 20;
   const prof = o.shape === 'round' ? ROUND : ONION;
   const g = new THREE.LatheGeometry(prof.map(([a, h]) => new THREE.Vector2(a * r, h * r)), seg);
@@ -87,7 +88,7 @@ function dome(b: Batcher, x: number, y: number, z: number, r: number, color: num
   finial(b, x, y + r * prof[prof.length - 1][1] - 0.04, z, r * 0.5, o.balls ?? 3, o.tip ?? 0xd9dcdc);
 }
 /** A spike threaded with shrinking balls. */
-function finial(b: Batcher, x: number, y: number, z: number, h: number, balls: number, color: number) {
+export function finial(b: Batcher, x: number, y: number, z: number, h: number, balls: number, color: number) {
   b.cyl('chrome', x, y, z, 0.012, 0.03, h * 1.3 + 0.2, 6, color);
   for (let i = 0; i < balls; i++) b.geo('chrome', new THREE.SphereGeometry(h * 0.17 * (1 - i * 0.24), 8, 6), new THREE.Matrix4().makeTranslation(x, y + 0.1 + (i / balls) * h, z), color);
 }
@@ -102,12 +103,12 @@ function minaret(b: Batcher, x: number, y: number, z: number, r: number, h: numb
   dome(b, x, y + h + 0.1, z, r * 0.72, cap, { balls: 3 });
 }
 /** Stone rail of small turned posts between two points at the same height. */
-function balustrade(b: Batcher, w: number, x: number, y: number, z: number, h: number, color: number, step = 0.42) {
+export function balustrade(b: Batcher, w: number, x: number, y: number, z: number, h: number, color: number, step = 0.42) {
   b.box('plaster', x, y, z, w, 0.12, 0.24, color, 0.25, false);
   b.box('plaster', x, y + h - 0.12, z, w, 0.13, 0.28, color, 0.25, false);
   for (let u = -w / 2 + step / 2; u < w / 2; u += step) b.cyl('plaster', x + u, y + 0.12, z, 0.06, 0.1, h - 0.24, 5, color);
 }
-const urn = (b: Batcher, x: number, y: number, z: number, s: number, color: number) => {
+export const urn = (b: Batcher, x: number, y: number, z: number, s: number, color: number) => {
   const g = new THREE.LatheGeometry([[0.3, 0], [0.12, 0.2], [0.34, 0.5], [0.36, 0.72], [0.14, 0.95], [0.05, 1.3], [0, 1.5]].map(([a, h]) => new THREE.Vector2(a * s, h * s)), 8);
   b.geo('plaster', g, new THREE.Matrix4().makeTranslation(x, y, z), color);
 };
@@ -134,7 +135,7 @@ function backs(B: Buildings, w: number, z0: number, z1: number, y: number, pane:
   }
 }
 /** The name board of a place. */
-function board(B: Buildings, sign: string, x: number, y: number, z: number, w: number, frame = 0x2b2f30) {
+export function board(B: Buildings, sign: string, x: number, y: number, z: number, w: number, frame = 0x2b2f30) {
   const h = w / 5.6;
   B.b.box('plain', x, y - 0.1, z - 0.06, w + 0.24, h + 0.2, 0.1, frame, 0.25, false);
   B.img(sign, x, y, z, w, h, 'names');
@@ -210,7 +211,7 @@ function row(B: Buildings, f: Frame, k: Row): number {
 const look = (wall: number, trim: number): Look => ({ floors: 1, wall, trim, roof: 'flat', front: 'columns', stair: 0, porch: false, dome: false, brick: false });
 
 /** Room between the front of a building and the edge of the road, metres, up to `max`. */
-function clearance(B: Buildings, f: Frame, half: number, max: number) {
+export function clearance(B: Buildings, f: Frame, half: number, max: number) {
   for (let v = max; v > 1; v -= 0.5) if ([-half, 0, half].every((u) => [v, v / 2].every((k) => {
     const [x, z] = spot(f, u, f.d / 2 + k);
     const r = B.L.road(x, z, 16);
@@ -218,7 +219,7 @@ function clearance(B: Buildings, f: Frame, half: number, max: number) {
   }))) return v;
   return 0;
 }
-const solid = (B: Buildings, f: Frame, u: number, v: number, w: number, d: number, h = 4) => {
+export const solid = (B: Buildings, f: Frame, u: number, v: number, w: number, d: number, h = 4) => {
   const [x, z] = spot(f, u, v);
   B.col.add(makeBox(x, z, w, d, f.rot, -2, h));
 };
@@ -461,7 +462,7 @@ function unitedHigh(B: Buildings, f: Frame, depth: number, sign: string) {
   }
 }
 /** Small hipped roof in clay tiles. */
-function hip(b: Batcher, x: number, y: number, z: number, w: number, d: number, h: number, color: number) {
+export function hip(b: Batcher, x: number, y: number, z: number, w: number, d: number, h: number, color: number) {
   const [a, c] = [w / 2, d / 2];
   const r = Math.max(0, a - c);
   const p: V3[] = [[x - a, y, z + c], [x + a, y, z + c], [x + a, y, z - c], [x - a, y, z - c]];
@@ -611,12 +612,34 @@ function kaliapur(B: Buildings, f: Frame, _depth: number, sign: string) {
   minaret(b, w / 2 - 1.3, 0.6, d / 2 - 1.3, 1.25, 22, 6, WHITE, GREEN, GREEN);
   solid(B, f, w / 2 - 1.3, d / 2 - 1.3, 2.4, 2.4, 20);
   b.lvl = 'N';
-  // Strings of coloured lights, as on the night of the photograph.
-  const C = [0xff5a4a, 0x5aff8a, 0x6ab0ff, 0xffd45a];
-  for (let i = 0; i < 46; i++) for (const y of [4.5, 8.7, 10.1]) b.box('lamp', (i / 45 - 0.5) * w, y - 0.1 * Math.abs(Math.sin(i * 0.7)), d / 2 + 0.3, 0.09, 0.09, 0.09, C[i % 4]);
+  // Festival lights as in the night photographs: the minaret wrapped in red, tents of green strings over the domes, pink along the storeys.
+  const mx = w / 2 - 1.3;
+  const mz = d / 2 - 1.3;
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * TAU;
+    for (let k = 0; k < 6; k++) {
+      const r0 = 1.42 - k * 0.07;
+      b.bar('festoon', [mx + Math.sin(a) * r0, 1.2 + k * 3.5, mz + Math.cos(a) * r0], [mx + Math.sin(a) * (r0 - 0.07), 4.5 + k * 3.5, mz + Math.cos(a) * (r0 - 0.07)], 0.055, k % 2 ? 0x982204 : 0x960408, 3);
+    }
+  }
+  for (const s of [-1, 1]) for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * TAU;
+    const x = s * w * 0.2;
+    // Down the outside of the onion, rib by rib.
+    for (let k = 1; k + 2 < ONION.length; k++) {
+      const at = ([q, y]: [number, number]): V3 => [x + Math.sin(a) * q * 3.1, top + 2.95 + y * 3, -1.5 + Math.cos(a) * q * 3.1];
+      b.bar('festoon', at(ONION[k]), at(ONION[k + 1]), 0.045, 0x04901c, 3);
+    }
+  }
+  for (let u = -w / 2 + 0.3; u < w / 2; u += 0.62) {
+    b.bar('festoon', [u, 8.4, d / 2 + 0.32], [u, 10, d / 2 + 0.1], 0.045, 0x960632, 3);
+    b.bar('festoon', [u, 4.2, d / 2 + 0.3], [u, 5.1, d / 2 + 0.3], 0.045, 0x960632, 3);
+  }
+  const C = [0x960c06, 0x069018, 0x0c2c96, 0x965a08];
+  for (let i = 0; i < 46; i++) for (const y of [4.5, 8.7, 10.1]) b.box('festoon', (i / 45 - 0.5) * w, y - 0.1 * Math.abs(Math.sin(i * 0.7)), d / 2 + 0.3, 0.09, 0.09, 0.09, C[i % 4]);
   for (let i = 0; i < 60; i++) {
     const a = i * 0.9;
-    b.box('lamp', w / 2 - 1.3 + Math.sin(a) * 1.32, 2 + i * 0.32, d / 2 - 1.3 + Math.cos(a) * 1.32, 0.1, 0.1, 0.1, C[i % 4]);
+    b.box('festoon', w / 2 - 1.3 + Math.sin(a) * 1.32, 2 + i * 0.32, d / 2 - 1.3 + Math.cos(a) * 1.32, 0.1, 0.1, 0.1, C[i % 4]);
   }
   board(B, sign, 0, 4.42, d / 2 + 0.34, 7, 0x1f5a40);
 }
@@ -645,86 +668,9 @@ function gobindapurUnion(B: Buildings, f: Frame, _depth: number, sign: string) {
   }
 }
 
-/** The front and body of Nawab Faizunnesa's house, drawn in the frame set by the caller; `W` wide and 13 m deep. */
-export function nawabFront(B: Buildings, W: number) {
-  const { b } = B;
-  const PEACH = 0xe0a98a;
-  const CREAM = 0xf2e4c8;
-  const TEAL = 0x3f8a86;
-  const BLUE = 0x3f6fa0;
-  const Z = 6.5;
-  b.box('plaster', 0, -0.4, 0.6, W + 2, 1.1, 16, 0xa8977c);
-  b.box('plaster', 0, 0.7, -1.1, W, 9.2, 10.8, PEACH);
-  const n = 11;
-  const bay = W / n;
-  const low: Gap[] = even(n, W, { w: bay - 1.1, h: 2.3, top: 'round' });
-  const up: Gap[] = even(n, W, { w: bay - 1.15, h: 2.1, top: 'cusp' });
-  arcade(b, 'plaster', W, 4.5, 0.7, Z, 0.45, low, PEACH, CREAM);
-  arcade(b, 'plaster', W, 4.3, 5.6, Z, 0.45, up, PEACH, CREAM);
-  b.box('plaster', 0, 5.2, 5.4, W + 0.7, 0.4, 3, CREAM, 0.25, false);
-  b.box('plaster', 0, 9.9, 0, W + 1, 0.45, 14.2, CREAM, 0.25, false);
-  for (const s of [-1, 1]) b.box('plaster', s * (W / 2 - 0.22), 0.7, 5.4, 0.44, 9.2, 2.2, PEACH);
-  for (const [g, y] of [...low.map((k) => [k, 0.7] as const), ...up.map((k) => [k, 5.6] as const)]) {
-    const first = y > 1;
-    moulding(b, g, y, Z + 0.04, 0.11, CREAM);
-    // Paired columns against each pier.
-    for (const s of [-1, 1]) {
-      const x = g.x + s * (g.w / 2 + 0.2);
-      b.cyl('plaster', x, y, Z + 0.12, 0.12, 0.14, g.h - 0.1, 8, CREAM);
-      b.box('plaster', x, y + g.h - 0.12, Z + 0.12, 0.36, 0.16, 0.34, CREAM);
-      b.box('plaster', x, y, Z + 0.12, 0.36, 0.22, 0.34, CREAM);
-    }
-    if (first) {
-      // Louvred shutters folded back, a teal rail between them.
-      for (const s of [-1, 1]) {
-        b.box('plain', g.x + s * g.w * 0.36, y + 0.05, Z - 0.3, g.w * 0.26, 2.5, 0.06, BLUE);
-        for (let k = 0; k < 8; k++) b.box('plain', g.x + s * g.w * 0.36, y + 0.2 + k * 0.29, Z - 0.26, g.w * 0.22, 0.05, 0.03, 0x2b5078, 0.25, false);
-      }
-      b.box('plain', g.x, y + 0.92, Z - 0.12, g.w, 0.07, 0.07, TEAL, 0.25, false);
-      for (let u = -g.w / 2 + 0.1; u < g.w / 2; u += 0.22) b.box('plain', g.x + u, y, Z - 0.12, 0.035, 0.92, 0.035, TEAL);
-    }
-    const mid = Math.abs(g.x) < bay * 0.4;
-    B.img(mid || first ? 'door' : 'windowDark', g.x, y + (mid || first ? 0 : 0.8), 4.36, mid ? 1.7 : 1.2, mid || first ? 2.7 : 1.7, 'windowLit');
-  }
-  // Rail and urns along the roof, broken by the crest.
-  for (const s of [-1, 1]) balustrade(b, W / 2 - 4.4, s * (W / 4 + 2.2), 10.35, 6.5, 1, CREAM, 0.44);
-  for (let i = 0; i <= n; i++) {
-    const x = -W / 2 + bay * i;
-    if (Math.abs(x) < 4) continue;
-    b.box('plaster', x, 10.35, 6.5, 0.5, 1.1, 0.5, CREAM);
-    urn(b, x, 11.45, 6.5, 0.6, CREAM);
-  }
-  b.box('plaster', 0, 10.35, 6.4, 8.8, 1.3, 0.6, PEACH);
-  const crest = new THREE.Shape();
-  crest.moveTo(-4.4, 0);
-  for (const [x, y] of [[4.4, 0], [4.1, 0.6], [3.2, 0.75], [2.6, 1.4], [1.5, 1.7], [0.9, 2.5], [0, 2.9], [-0.9, 2.5], [-1.5, 1.7], [-2.6, 1.4], [-3.2, 0.75], [-4.1, 0.6]]) crest.lineTo(x, y);
-  const cg = new THREE.ShapeGeometry(crest);
-  b.geo('plaster', cg, new THREE.Matrix4().makeTranslation(0, 11.65, 6.68), TEAL);
-  b.geo('plaster', cg, new THREE.Matrix4().makeRotationY(Math.PI).setPosition(0, 11.65, 6.3), PEACH);
-  b.geo('plaster', new THREE.TorusGeometry(0.75, 0.13, 6, 18), new THREE.Matrix4().makeTranslation(0, 12.9, 6.72), CREAM);
-  for (const s of [-1, 1]) for (const [x, y, r] of [[1.9, 12.4, 0.42], [3.1, 12.05, 0.3]]) b.geo('plaster', new THREE.TorusGeometry(r, 0.09, 5, 12), new THREE.Matrix4().makeTranslation(s * x, y, 6.72), CREAM);
-  urn(b, 0, 14.45, 6.5, 0.8, CREAM);
-  // Broad steps to the three middle arches.
-  for (let i = 0; i < 5; i++) b.box('plaster', 0, -0.4, Z + 2.2 + i * 0.36, bay * 3.2, 1 - i * 0.2, 0.4, 0xb9a98c);
-  // Carriage porch on square pillars at the right.
-  for (const px of [W / 2 - 8, W / 2 - 2]) for (const pz of [7.9, 10.2]) {
-    b.box('plaster', px, 0.1, pz, 0.7, 4.5, 0.7, PEACH);
-    b.box('plaster', px, 4.3, pz, 0.95, 0.3, 0.95, CREAM);
-  }
-  b.box('plaster', W / 2 - 5, 4.6, 8.9, 7.4, 0.5, 4.2, CREAM, 0.25, false);
-  balustrade(b, 7.2, W / 2 - 5, 5.1, 10.8, 0.8, CREAM, 0.44);
-  const u = B.atlas.uv.windowDark;
-  for (let i = 0; i < n; i++) for (const y of [1.6, 6.5]) {
-    const c = ((i + 0.5) / n - 0.5) * W;
-    b.quad('atlas', [c + 0.65, y, -6.54], [c - 0.65, y, -6.54], [c - 0.65, y + 2, -6.54], [c + 0.65, y + 2, -6.54], 0xffffff, u);
-  }
-  B.img('nawab', 0, 5.2, 6.95, 4.6, 0.42, 'lit');
-}
-
 /** Gatehouse of the Nawab's mosque: weathered frame, green panels, pink niches with blue shutters round a cusped arch. */
-export function mosqueGate(B: Buildings, f: Frame) {
+export function mosqueGate(B: Buildings, f: Frame, v = clearance(B, f, 4.6, 10)) {
   const { b } = B;
-  const v = clearance(B, f, 4.6, 10);
   if (v < 4) return;
   const z = f.d / 2 + v - 1.6;
   const DARK = 0x6f6a5f;
@@ -758,6 +704,7 @@ export const REAL: Record<string, (B: Buildings, f: Frame, depth: number, sign: 
   nfbn: unitedHigh,
   mandir: jagannath,
   chandpuri,
+  choto: vihara,
   kaliapurdarbar: kaliapur,
   baraigongirls: boroigaon,
   gobindapurup: gobindapurUnion,

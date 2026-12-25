@@ -62,6 +62,16 @@ function fraying<M extends THREE.MeshLambertMaterial>(m: M, noise: THREE.Texture
   return m;
 }
 
+/** Lamps glow in the colour they are painted, so festival strings stay red and green at night. */
+function ownGlow(m: THREE.MeshLambertMaterial, pale = false) {
+  m.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance *= vColor.rgb;');
+    if (pale) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb = vec3(0.62, 0.62, 0.58);');
+  };
+  m.customProgramCacheKey = () => (pale ? 'glow-pale' : 'glow');
+  return m;
+}
+
 /** Shared material kit. Lambert wherever possible: it is the big win on integrated GPUs. */
 export function createMaterials(t: Textures, atlas: Atlas) {
   const L = (o: THREE.MeshLambertMaterialParameters) => new THREE.MeshLambertMaterial({ vertexColors: true, ...o });
@@ -93,7 +103,9 @@ export function createMaterials(t: Textures, atlas: Atlas) {
     /** Signs and shop fronts that are lit after dusk. */
     lit: L({ map: atlas.texture, emissiveMap: atlas.texture, emissive: 0xffd9a0, emissiveIntensity: 0 }),
     windowLit: L({ map: atlas.texture, emissive: 0xffb45e, emissiveIntensity: 0 }),
-    lamp: L({ emissive: 0xffe0a8, emissiveIntensity: 0 }),
+    lamp: ownGlow(L({ emissive: 0xffe0a8, emissiveIntensity: 0 })),
+    /** Festival strings: pale bulbs by day, their own colour after dusk. */
+    festoon: ownGlow(L({ emissive: 0xffffff, emissiveIntensity: 0 }), true),
   };
 }
 /** Surface relief costs a second texture read per pixel, so the lowest quality goes without. */
@@ -106,4 +118,4 @@ export function setRelief(m: Mats, t: Textures, on: boolean) {
     m[k].needsUpdate = true;
   }
 }
-export const NO_SHADOW = new Set(['road_brick', 'road_earth', 'verge', 'road_highway', 'road_town', 'road_rural', 'asphalt', 'paint', 'dirt', 'track', 'paving', 'steel', 'atlas', 'names', 'lit', 'windowLit', 'lamp']);
+export const NO_SHADOW = new Set(['road_brick', 'road_earth', 'verge', 'road_highway', 'road_town', 'road_rural', 'asphalt', 'paint', 'dirt', 'track', 'paving', 'steel', 'atlas', 'names', 'lit', 'windowLit', 'lamp', 'festoon']);

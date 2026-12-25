@@ -78,7 +78,7 @@ export function Hud({ game, live }: { game: Game; live: boolean }) {
         x.save();
         x.translate(p.x, p.z);
         x.rotate(Math.PI - hud.heading);
-        drawPlace(x, 0, 0, 12, 1, p.kind, INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate'), store.get().found.includes(p.id) ? '#f5b81c' : '#fff');
+        drawPlace(x, 0, 0, 12, 1, p.kind, INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov || p.wd ? 'listed' : 'approximate'), store.get().found.includes(p.id) ? '#f5b81c' : '#fff');
         x.restore();
       }
       if (hud.target) {

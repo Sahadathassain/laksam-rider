@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { MAUZA } from './evidence.mjs';
 import { SURVEY } from './survey.mjs';
+import { CAMERAS, DOUBTS, WIKIDATA } from './crosscheck.mjs';
 import { WORSHIP, BAKOI_NOTE, COLLEGE, GOVERNMENT, HIGH, LANDMARK_IDS, MADRASA, NEIGHBOURS, PRIMARY, UNLISTED } from './list.mjs';
 const root = new URL('../../', import.meta.url), out = new URL('src/game/world/institutions.ts', root);
 if (!fs.existsSync(out)) fs.writeFileSync(out, 'export const INST_PLACES: never[] = [];\nexport const INFO = {};\n');
@@ -65,7 +66,7 @@ const head = { area: 'Laksam Upazila, Cumilla District, Bangladesh', coordinates
 write('data/laksam-primary-schools.json', { ...head, count: primary.length, institutions: primary.map(clean) });
 write('data/laksam-secondary-schools.json', { ...head, count: high.length, note: 'High schools that also run a college are in laksam-colleges.json.', institutions: high.map(clean), madrasas: madrasa.map(clean), notOnOfficialList: extra.filter((e) => e.type !== 'college').map(clean), neighbouringUpazilas: NEIGHBOURS });
 write('data/laksam-colleges.json', { ...head, count: college.length, institutions: college.map(clean), notOnOfficialList: extra.filter((e) => e.type === 'college').map(clean) });
-const marks = LANDMARK_IDS.filter((k) => !ids.has(k)).map((k) => { const p = had.get(k), [la, lo] = toGeo(p.x, p.z), u = U[p.union ?? 'municipality']; return { id: k, officialBengaliName: p.bn, englishName: p.name, type: 'landmark', union: u.name, unionBn: u.bn, latitude: +la.toFixed(5), longitude: +lo.toFixed(5), locationStatus: WORSHIP[k]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate'), locationSource: p.osm ? `OpenStreetMap ${p.osm}` : p.ov ? `Overture Maps place ${p.ov}` : WORSHIP[k]?.src ?? 'project estimate', verificationStatus: p.osm || p.ov ? 'verified in the named source' : 'approximate', notes: p.note }; });
+const marks = LANDMARK_IDS.filter((k) => !ids.has(k)).map((k) => { const p = had.get(k), [la, lo] = toGeo(p.x, p.z), u = U[p.union ?? 'municipality']; return { id: k, officialBengaliName: p.bn, englishName: p.name, type: 'landmark', union: u.name, unionBn: u.bn, latitude: +la.toFixed(5), longitude: +lo.toFixed(5), locationStatus: WORSHIP[k]?.conf ?? (p.osm ? 'exact' : p.ov || p.wd ? 'listed' : 'approximate'), locationSource: p.osm ? `OpenStreetMap ${p.osm}` : p.ov ? `Overture Maps place ${p.ov}` : p.wd ? `Wikidata ${p.wd}` : WORSHIP[k]?.src ?? 'project estimate', verificationStatus: p.osm || p.ov || p.wd ? 'verified in the named source' : 'approximate', notes: p.note }; });
 const cols = ['id', 'type', 'officialBengaliName', 'englishName', 'eiin', 'eiinSource', 'union', 'village', 'established', 'latitude', 'longitude', 'locationStatus', 'accuracyMetres', 'locationSource', 'nameSource', 'verificationStatus', 'notes'];
 const cell = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
 fs.writeFileSync(new URL('data/laksam-institutions-master.csv', root), `\uFEFF${[cols, ...[...all, ...marks].map((r) => cols.map((c) => r[c]))].map((r) => r.map(cell).join(',')).join('\n')}\n`);
@@ -84,12 +85,19 @@ for (const r of all) {
 }
 for (const [k, { src, ...v }] of Object.entries(WORSHIP)) info[k] = v;
 // --- Verified or not -------------------------------------------------------------------------
-// Verified: a mapped object still on OpenStreetMap, or a named reading of the government GPS survey. A lone public listing is not enough.
+// Verified: a mapped object still on OpenStreetMap, a named reading of the government GPS survey, two separately published points
+// within 60 m of each other, or several camera positions round the place. A lone public listing is not enough.
 const OSM = JSON.parse(fs.readFileSync(new URL('osm-check.json', import.meta.url))), check = {}, places = [...PLACES.filter((p) => !rows.some((r) => r.id === p.id) && !lost.some((l) => l.id === p.id)), ...rows];
 for (const p of places) {
   const s = SURVEY[p.id], [sx, sz] = s ? fromGeo(s[0], s[1]) : [], d = s ? Math.round(Math.hypot(sx - p.x, sz - p.z)) : null;
   if (p.osm && p.id in OSM.metresFromCentre) check[p.id] = `on OpenStreetMap${s && !s[3] && d <= 100 ? `, and ${d} m from the government GPS survey` : ''}`;
   else if (s && !s[3] && d <= 100) check[p.id] = p.ov ? `a public listing and the government GPS survey agree within ${Math.max(d, 1)} m` : 'government GPS survey at the school, 2006';
+  const w = WIKIDATA[p.id], cams = CAMERAS[p.id], off = (g) => { const [x, z] = fromGeo(...g); return Math.round(Math.hypot(x - p.x, z - p.z)); };
+  if (w && !check[p.id]) {
+    const [x, z] = fromGeo(...w.at), gap = Math.round(Math.hypot(x - w.listing[0], z - w.listing[1]));
+    if (gap <= 65 && off(w.at) <= 60) check[p.id] = `Wikidata ${w.q} and a public listing lie ${gap} m apart${w.track === undefined ? '' : w.track ? `; ${w.track} m from the mapped railway` : '; on the mapped railway'}`;
+  }
+  if (cams && !check[p.id]) { const l = cams.map(off).sort((a, b) => a - b); if (l.length >= 3 && l.at(-1) <= 80) check[p.id] = `${l.length} photographs of it, from 2022 and 2026, were taken ${l[0]} to ${l.at(-1)} m from here, by their GPS tags; which outline is the shrine is our reading`; }
 }
 fs.writeFileSync(out, `// GENERATED by tools/institutions/build.mjs from tools/institutions/list.mjs. Do not edit by hand.
 import type { Place, PlaceKind } from './places.ts';
@@ -163,17 +171,19 @@ console.log(`${rows.length} new places, ${lost.length} without a position`); con
 
 // --- Position check ---------------------------------------------------------------------------
 const recs = new Map([...all, ...marks].map((r) => [r.id, r])), good = places.filter((p) => check[p.id]), bad = places.filter((p) => !check[p.id]), both = good.filter((p) => /survey/.test(check[p.id]) && /OpenStreetMap|listing/.test(check[p.id]));
-const why = (p) => recs.get(p.id)?.locationSource ?? (p.ov ? `Overture Maps place ${p.ov}` : p.note);
+const why = (p) => recs.get(p.id)?.locationSource ?? (p.ov ? `Overture Maps place ${p.ov}` : p.wd ? `Wikidata ${p.wd}` : p.note);
 const cellOf = (s) => String(s ?? '').replaceAll('|', '/');
 fs.writeFileSync(new URL('LAKSAM_POSITION_CHECK.md', root), `# Laksam Rider: position check
 
 Written by \`node tools/institutions/build.mjs\`. ${places.length} places on the map: **${good.length} verified, ${bad.length} not verified**. ${lost.length} more are known by name only and have no marker.
 
-**Google Maps was not used.** Its terms do not allow another map's positions to be made or corrected from it. The references are open ones:
+**Google Maps was not used.** Its terms (27 January 2026) bar copying its content and making a new product based on it, so no position here was taken from it or corrected to it. The references are open ones:
 
 - **OpenStreetMap**, read again on ${OSM.read}. Every marker of this kind was compared with the live object.
 - **GPS survey of schools by the Local Government Engineering Department (LGED)**, May 2006, from the UN's data exchange (data.humdata.org, "Bangladesh - Education facilities by LGED"). The licence there is "HDX legacy terms of use"; that page would not open for us, so have it read before any commercial use. Only names and coordinates are used.
-- **Overture Maps listings** alone do not count as proof: some sit hundreds of metres off.
+- **Wikidata** (CC0), where its point and a separate listing lie within 65 m of each other. Wikidata does not say where its points come from, so this is weaker than the two above. For the stations the mapped track is a third check.
+- **Camera positions** in several photographs of the place itself.
+- **Overture Maps listings** alone do not count as proof. Tested on 26 December 2026 against places verified here, some were within 10 m and others more than 1 km off.
 
 The survey file gives two positions for each school. The GPS reading agrees with schools on OpenStreetMap; the other is shifted by about 210 m and is not used. ${both.length} places have both the survey and another source, and there the two are ${Math.min(...both.map((p) => +(check[p.id].match(/(\d+) m/)?.[1] ?? 0)))} to ${Math.max(...both.map((p) => +(check[p.id].match(/(\d+) m/)?.[1] ?? 0)))} m apart.
 
@@ -188,6 +198,12 @@ ${bad.map((p) => `| ${cellOf(p.name)} | ${U[p.union ?? 'municipality'].name} | $
 | Place | Union | Latitude, longitude | Checked against |
 |---|---|---|---|
 ${good.map((p) => { const [la, lo] = toGeo(p.x, p.z); return `| ${cellOf(p.name)} | ${U[p.union ?? 'municipality'].name} | ${la.toFixed(5)}, ${lo.toFixed(5)} | ${check[p.id]} |`; }).join('\n')}
+
+## Doubts found while checking
+
+Left as they are, because no open source settles them.
+
+${Object.entries(DOUBTS).map(([k, t]) => `- **${places.find((p) => p.id === k)?.name ?? k}**: ${t}`).join('\n')}
 
 ## No position
 

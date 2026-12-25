@@ -1,0 +1,1011 @@
+﻿group,id,name,type,union,latitude,longitude,source,previous position,"moved, metres",status,remark
+place,station,Laksam Junction,railway,Laksam Municipality,23.25486,91.12334,OpenStreetMap way 1205403453,"23.25486, 91.12334",0,Verified,on OpenStreetMap
+place,stadium,Laksam Stadium,public,Laksam Municipality,23.24746,91.12130,OpenStreetMap way 315571214,"23.24746, 91.12130",0,Verified,on OpenStreetMap
+place,dakatia,North Laksam Dakatia Bridge,landmark,Laksam Municipality,23.24347,91.11801,OpenStreetMap way 1303824855,"23.24347, 91.11801",0,Verified,on OpenStreetMap
+place,bazar,Laksam Bazaar,market,Laksam Municipality,23.24141,91.11967,"published address, photograph or estimate","23.24141, 91.11967",0,Not verified: approximate,
+place,bypass,"Laksam Bus Stop, Bypass",transport,Laksam Municipality,23.23822,91.12374,OpenStreetMap node 11282998667,"23.23822, 91.12374",0,Verified,on OpenStreetMap
+place,terminal,Laksam Bus Terminal,transport,Laksam Municipality,23.23722,91.12357,OpenStreetMap way 1217710217,"23.23722, 91.12357",0,Verified,on OpenStreetMap
+place,dighi,Jagannath Dighi,landmark,Laksam Municipality,23.23773,91.12097,OpenStreetMap way 361659749,"23.23773, 91.12097",0,Verified,on OpenStreetMap
+place,health,Upazila Health Complex,government,Laksam Municipality,23.23403,91.11746,OpenStreetMap way 660867780,"23.23403, 91.11746",0,Verified,on OpenStreetMap
+place,parishad,Upazila Parishad,government,Laksam Municipality,23.23216,91.11525,OpenStreetMap relation 18521559,"23.23216, 91.11525",0,Verified,on OpenStreetMap
+place,fatehpur,Fatehpur,market,Laksam Municipality,23.23122,91.12273,OpenStreetMap node 12167685612,"23.23122, 91.12273",0,Verified,on OpenStreetMap
+place,nawabbari,Nawab Faizunnesa House,landmark,Laksam Municipality,23.22979,91.11345,OpenStreetMap way 404534372,"23.22979, 91.11345",0,Verified,on OpenStreetMap
+place,college,Nawab Faizunnesa Govt. College,college,Laksam Municipality,23.22878,91.11237,OpenStreetMap node 12167685538,"23.22878, 91.11237",0,Verified,on OpenStreetMap
+place,jamemasjid,Nawab Faizunnesa Jame Masjid,landmark,Laksam Municipality,23.22961,91.11315,OpenStreetMap way 956367932,"23.22961, 91.11315",0,Verified,on OpenStreetMap
+place,playground,N.F.G. College Playground,public,Laksam Municipality,23.22869,91.11253,OpenStreetMap way 432344873,"23.22869, 91.11253",0,Verified,on OpenStreetMap
+place,gondamara,Gondamara Mosque,landmark,Laksam Municipality,23.24461,91.12872,OpenStreetMap way 315573030,"23.24461, 91.12872",0,Verified,on OpenStreetMap
+place,cinema,Palash Cinema Hall,public,Laksam Municipality,23.24852,91.12190,OpenStreetMap way 960722299,"23.24852, 91.12190",0,Verified,on OpenStreetMap
+place,fatehpurbridge,Fatehpur Road Bridge,landmark,Laksam Municipality,23.23070,91.12513,OpenStreetMap way 1193711829,"23.23070, 91.12513",0,Verified,on OpenStreetMap
+place,railbridge,Dhaka-Chittagong Railway Bridge,landmark,Laksam Municipality,23.23837,91.12779,OpenStreetMap way 1205403438,"23.23837, 91.12779",0,Verified,on OpenStreetMap
+place,daulatganj,Daulatganj Railway Station,railway,Laksam Municipality,23.23548,91.11957,Wikidata Q60454838,"23.23573, 91.11922",46,Verified,Wikidata Q60454838 and a public listing lie 45 m apart; on the mapped railway
+place,agtower,AG Tower,landmark,Laksam Municipality,23.23805,91.12492,"published address, photograph or estimate",not on the map,,Not verified: approximate,
+place,pilotmarket,Pilot School Market,landmark,Laksam Municipality,23.23866,91.12163,"published address, photograph or estimate",not on the map,,Not verified: approximate,
+place,thana,Laksam Police Station,government,Laksam Municipality,23.23977,91.11892,Overture listing aaeb92f7,"23.23977, 91.11892",0,Not verified: one public listing,
+place,fire,Laksam Fire Station,government,Laksam Municipality,23.23818,91.12665,Overture listing 64bc28f2,"23.23818, 91.12665",0,Not verified: one public listing,
+place,pilot,Laksam Govt. Pilot High School,high,Laksam Municipality,23.23808,91.12207,Overture listing 8fd8b722,"23.23808, 91.12207",0,Verified,Wikidata Q57633413 and a public listing lie 14 m apart
+place,mandir,Laksam Jagannath Temple,worship,Laksam Municipality,23.23733,91.12187,Overture listing 425654fe,"23.23733, 91.12187",0,Not verified: one public listing,
+place,general,Laksam General Hospital,public,Laksam Municipality,23.23555,91.12420,Overture listing c14d32d5,"23.23555, 91.12420",0,Not verified: one public listing,
+place,rajghat,Rajghat Bridge,landmark,Laksam Municipality,23.23943,91.11723,Overture listing 5b948ef3,"23.23943, 91.11723",0,Not verified: one public listing,
+place,gazimura,Gazimura Kamil Madrasah,madrasa,Laksam Municipality,23.22844,91.11934,Overture listing 5e24c317,"23.22844, 91.11934",0,Verified,a public listing and the government GPS survey agree within 37 m
+place,kanakshree,Kanakshree Govt. Primary School,primary,Laksam Municipality,23.25152,91.13749,Overture listing f0370790,"23.25152, 91.13749",0,Not verified: one public listing,
+place,kundra,Kundra Govt. Primary School,primary,Laksam Municipality,23.25785,91.13803,Overture listing 8fabd858,"23.25785, 91.13803",0,Verified,a public listing and the government GPS survey agree within 19 m
+place,batakhali,Batakhali Eidgah,worship,Laksam Municipality,23.22884,91.10100,Overture listing abc14177,"23.22884, 91.10100",0,Not verified: one public listing,
+place,muddabridge,Mudaffarganj Road Bridge,landmark,Laksam Municipality,23.26393,91.11606,OpenStreetMap way 549530718,"23.26393, 91.11606",0,Verified,on OpenStreetMap
+place,amana,Amana Medical Center,public,Laksam Municipality,23.24200,91.11998,OpenStreetMap way 315702331,not on the map,,Verified,on OpenStreetMap
+place,nfhostel,Nawab Faizunnesa Girls' Hostel,public,Laksam Municipality,23.23069,91.11477,OpenStreetMap way 432343103,not on the map,,Verified,on OpenStreetMap
+place,cambrian,Cambrian School Laksam,high,Laksam Municipality,23.24415,91.12791,OpenStreetMap way 315572958,"23.24415, 91.12791",0,Verified,on OpenStreetMap
+place,atimkhana,Laksam Atim Khana,public,Laksam Municipality,23.24466,91.12799,OpenStreetMap way 315574093,"23.24466, 91.12799",0,Verified,on OpenStreetMap
+place,bizra,Bizra Bazar,market,Bakoi,23.31110,91.08485,Overture listing 6ca38847,"23.31110, 91.08485",0,Not verified: one public listing,
+place,rahmania,Rahmania Chira Sabuj School and College,college,Bakoi,23.31177,91.08426,OpenStreetMap way 336060326,"23.31177, 91.08426",0,Verified,on OpenStreetMap
+place,bizraprimary,Bizra Govt. Primary School,primary,Bakoi,23.31137,91.08427,OpenStreetMap way 336061031,"23.31137, 91.08427",0,Verified,"on OpenStreetMap, and 13 m from the government GPS survey"
+place,poranpur,Poranpur Bazar,market,Bakoi,23.28842,91.06628,OpenStreetMap node 12169803398,"23.28842, 91.06628",0,Verified,on OpenStreetMap
+place,kapastala,Kapastala,village,Bakoi,23.32309,91.09671,OpenStreetMap node 12169803400,"23.32309, 91.09671",0,Verified,on OpenStreetMap
+place,bhabokpara,Bhabokpara Bazar,market,Bakoi,23.31317,91.11704,Overture listing 83f54d7e,"23.31317, 91.11704",0,Not verified: one public listing,
+place,moulobi,Mowlobi Bari Pond,landmark,Bakoi,23.31569,91.08316,OpenStreetMap way 337159769,"23.31569, 91.08316",0,Verified,on OpenStreetMap
+place,mudaffarganj,Mudaffarganj,market,Mudaffarganj North and South,23.26985,91.04599,OpenStreetMap node 2451682843,"23.26985, 91.04599",0,Verified,on OpenStreetMap
+place,mudastand,Mudaffarganj Bus Stand,transport,Mudaffarganj North and South,23.26977,91.04494,Overture listing b7cee9b5,"23.26977, 91.04494",0,Not verified: one public listing,
+place,mudahospital,Mudaffarganj Hospital,public,Mudaffarganj North and South,23.27219,91.04909,OpenStreetMap way 337159943,"23.27219, 91.04909",0,Verified,on OpenStreetMap
+place,alinowab,Ali Nowab School and College,college,Mudaffarganj North and South,23.27107,91.04381,Overture listing b2490e5b,"23.27107, 91.04381",0,Not verified: one public listing,
+place,mudabridge,Chandpur Highway Bridge,landmark,Mudaffarganj North and South,23.26916,91.04282,OpenStreetMap way 1243452700,"23.26916, 91.04282",0,Verified,on OpenStreetMap
+place,mudabrick,Mudaffarganj Brickfield,landmark,Mudaffarganj North and South,23.27343,91.04940,OpenStreetMap way 337160177,not on the map,,Verified,on OpenStreetMap
+place,bamonda,Bamonda Govt. Primary School,primary,Mudaffarganj North and South,23.25943,91.06924,OpenStreetMap way 1355127240,"23.25943, 91.06924",0,Verified,"on OpenStreetMap, and 26 m from the government GPS survey"
+place,aushpara,Aushpara Govt. Primary School,primary,Mudaffarganj North and South,23.24197,91.06374,Government GPS survey 2006,"23.24008, 91.06185",286,Verified,"government GPS survey at the school, 2006"
+place,torabali,Torab Ali High School,high,Mudaffarganj North and South,23.23183,91.05695,OpenStreetMap way 1306721402,"23.23183, 91.05695",0,Verified,on OpenStreetMap
+place,railwest,Chandpur Railway Bridge,landmark,Mudaffarganj North and South,23.23390,91.04489,OpenStreetMap way 355217662,"23.23390, 91.04489",0,Verified,on OpenStreetMap
+place,chitoshi,Chitoshi Station,railway,outside the boundary,23.23572,91.02936,OpenStreetMap node 2571319154,"23.23572, 91.02936",0,Verified,on OpenStreetMap
+place,jalal,Jalal Memorial High School,high,Mudaffarganj North and South,23.23618,91.03153,Overture listing 417b57e0,"23.23618, 91.03153",0,Not verified: one public listing,
+place,nurulamin,Nurul Amin Mazumder Degree College,college,Mudaffarganj North and South,23.22813,91.02981,Overture listing 1e409d82,"23.22813, 91.02981",0,Not verified: one public listing,
+place,noapara,Noapara,village,Mudaffarganj North and South,23.22083,91.03789,OpenStreetMap node 10229673289,"23.22083, 91.03789",0,Verified,on OpenStreetMap
+place,razapur,Razapur,village,Mudaffarganj North and South,23.21539,91.03615,OpenStreetMap node 10229661641,"23.21539, 91.03615",0,Verified,on OpenStreetMap
+place,razapurschool,Razapur High School,high,outside the boundary,23.21463,91.03490,OpenStreetMap node 11340735578,"23.21463, 91.03490",0,Verified,on OpenStreetMap
+place,sreeyang,Sreeyang Bazar,market,Mudaffarganj North and South,23.21657,91.05074,OpenStreetMap way 1118498178,"23.21657, 91.05074",0,Verified,on OpenStreetMap
+place,sreeyangschool,Sreeyang ASR High School,high,Mudaffarganj North and South,23.21644,91.05168,OpenStreetMap node 10229640990,"23.21644, 91.05168",0,Verified,on OpenStreetMap
+place,kaliapurdarbar,Kaliapur Darbar Sharif,worship,outside the boundary,23.20937,91.06110,"published address, photograph or estimate","23.20937, 91.06110",0,Verified,"4 photographs of it, from 2022 and 2026, were taken 25 to 61 m from here, by their GPS tags; which outline is the shrine is our reading"
+place,kaliapur,Kaliapur,village,Mudaffarganj North and South,23.20944,91.05851,OpenStreetMap node 10229661041,"23.20944, 91.05851",0,Verified,on OpenStreetMap
+place,chatitala,Chatitala,village,outside the boundary,23.21167,91.06434,OpenStreetMap node 10229687720,"23.21167, 91.06434",0,Verified,on OpenStreetMap
+place,rajapurprimary,Rajapur Govt. Primary School,primary,outside the boundary,23.21483,91.03510,OpenStreetMap node 11340735579,"23.21483, 91.03510",0,Verified,"on OpenStreetMap, and 5 m from the government GPS survey"
+place,fazil,Mudaffarganj Fazil Degree Madrasah,madrasa,Mudaffarganj North and South,23.26938,91.04463,Overture listing 8607adf9,"23.26938, 91.04463",0,Not verified: one public listing,
+place,sreeyangprimary,Sreeyang Govt. Primary School,primary,Mudaffarganj North and South,23.21660,91.05062,OpenStreetMap way 1118499263,"23.21660, 91.05062",0,Verified,"on OpenStreetMap, and 28 m from the government GPS survey"
+place,sreeyangvillage,Sreeyang Village,village,Mudaffarganj North and South,23.21536,91.05050,OpenStreetMap node 10229618393,"23.21536, 91.05050",0,Verified,on OpenStreetMap
+place,bhakadda,Bhakadda High School,high,Kandirpar,23.24518,91.08416,OpenStreetMap way 1243452669,"23.24518, 91.08416",0,Verified,on OpenStreetMap
+place,bhakaddaprimary,Bhakadda Govt. Primary School,primary,Kandirpar,23.24531,91.08355,OpenStreetMap way 1243452671,"23.24531, 91.08355",0,Verified,"on OpenStreetMap, and 53 m from the government GPS survey"
+place,bhakaddamosque,Bainnapara Jame Masjid,worship,Kandirpar,23.24510,91.08333,OpenStreetMap way 1243452676,"23.24510, 91.08333",0,Verified,on OpenStreetMap
+place,kamodda,Kamodda,village,Kandirpar,23.25104,91.07928,OpenStreetMap way 1443205611,"23.25154, 91.07980",76,Verified,on OpenStreetMap
+place,choto,Purna-Jyoti Buddhist Temple,worship,Kandirpar,23.25550,91.11100,Overture listing a0ad9801,"23.25550, 91.11100",0,Not verified: one public listing,
+place,anowara,Anowara Momin Dakhil Madrasah,madrasa,Kandirpar,23.23322,91.09116,Overture listing 10675019,"23.23322, 91.09116",0,Not verified: one public listing,
+place,keshtola,Bara Keshtola High School,high,Kandirpar,23.22669,91.08971,Overture listing 99be38c7,"23.22669, 91.08971",0,Not verified: one public listing,
+place,railkandir,Kandirpar Railway Bridge,landmark,Kandirpar,23.23105,91.07246,OpenStreetMap way 1315056007,"23.23105, 91.07246",0,Verified,on OpenStreetMap
+place,railbrick,Brickfields on the Mudaffarganj Road,landmark,Kandirpar,23.26250,91.10348,OpenStreetMap way 337160976,not on the map,,Verified,on OpenStreetMap
+place,bhakaddaeidgah,Bhakadda Eidgah,worship,Kandirpar,23.24431,91.08286,OpenStreetMap way 1243452680,"23.24431, 91.08286",0,Verified,on OpenStreetMap
+place,mohara,Mohara Ideal School and College,college,Kandirpar,23.26669,91.10000,Overture listing 3e36623a,"23.26669, 91.10000",0,Not verified: one public listing,"The listing shares its point with several others, so it is a rounded coordinate."
+place,gobindapur,Gobindapur,village,Gobindapur,23.21375,91.10757,OpenStreetMap node 12167826809,"23.21375, 91.10757",0,Verified,on OpenStreetMap
+place,mohammadpur,Mohammadpur,village,Gobindapur,23.22144,91.10315,OpenStreetMap node 12167826807,"23.22144, 91.10315",0,Verified,on OpenStreetMap
+place,ichapura,Ichapura Bazar,market,Gobindapur,23.21656,91.08099,OpenStreetMap node 12101758547,"23.21656, 91.08099",0,Verified,on OpenStreetMap
+place,ichapuraschool,Ichapura Govt. Primary School,primary,Gobindapur,23.21639,91.08233,OpenStreetMap way 1306721398,"23.21639, 91.08233",0,Verified,"on OpenStreetMap, and 63 m from the government GPS survey"
+place,shatghor,Shatghor,village,Gobindapur,23.21548,91.07762,OpenStreetMap node 12650354999,"23.21548, 91.07762",0,Verified,on OpenStreetMap
+place,polkot,Polkot,village,Gobindapur,23.18913,91.10585,OpenStreetMap node 11363584039,"23.18913, 91.10585",0,Verified,on OpenStreetMap
+place,angaria,Angaria,village,Gobindapur,23.18224,91.10306,OpenStreetMap node 11363583670,"23.18224, 91.10306",0,Verified,on OpenStreetMap
+place,chandpuri,Chandpuri Shah Darbar Sharif,worship,Gobindapur,23.18139,91.09378,Overture listing 81311242,"23.18139, 91.09378",0,Not verified: one public listing,Two listings agree within 40 m; a third stands about 1 km away.
+place,betihatimosque,Betihati Jame Mosque,worship,Gobindapur,23.20877,91.07972,village position only,"23.20877, 91.07972",0,Not verified: village only,
+place,mella,Mella,village,Gobindapur,23.17110,91.09550,OpenStreetMap node 10032776204,"23.17110, 91.09550",0,Verified,on OpenStreetMap
+place,ichapuravillage,Ichapura,village,Gobindapur,23.21610,91.08509,OpenStreetMap node 12167826808,"23.21610, 91.08509",0,Verified,on OpenStreetMap
+place,shatghormadrasa,Shatghor Ansaria Madrasah,madrasa,Gobindapur,23.21570,91.08044,OpenStreetMap way 1366028470,"23.21570, 91.08044",0,Verified,on OpenStreetMap
+place,polkotdighi,Polkot Dighi,landmark,Gobindapur,23.18841,91.10677,OpenStreetMap way 1225365636,"23.18841, 91.10677",0,Verified,on OpenStreetMap
+place,angariadighi,Angaria Choto Dighi,landmark,Gobindapur,23.17757,91.10143,OpenStreetMap way 1044416870,"23.17757, 91.10143",0,Verified,on OpenStreetMap
+place,uttarda,Uttarda Union Parishad,government,Uttarda,23.19936,91.13391,OpenStreetMap node 11283006201,"23.19936, 91.13391",0,Verified,on OpenStreetMap
+place,uttardaschool,Uttarda High School,high,Uttarda,23.19785,91.13397,OpenStreetMap way 1217710221,"23.19785, 91.13397",0,Verified,on OpenStreetMap
+place,substation,Laksam Grid Substation,landmark,Uttarda,23.20166,91.13336,OpenStreetMap way 1429610303,not on the map,,Verified,on OpenStreetMap
+place,uttardabrick,Uttarda Brickfield,landmark,Uttarda,23.20513,91.12968,OpenStreetMap way 1204927316,not on the map,,Verified,on OpenStreetMap
+place,ramarbag,Ramarbag,village,Uttarda,23.20092,91.11474,OpenStreetMap node 11363583936,"23.20092, 91.11474",0,Verified,on OpenStreetMap
+place,mamishwar,Mamishwar Baitun Noor Mosque,worship,Uttarda,23.19471,91.11509,OpenStreetMap node 11363583883,"23.19471, 91.11509",0,Verified,on OpenStreetMap
+place,atakora,Atakora,village,Uttarda,23.19443,91.10804,OpenStreetMap node 11363583820,"23.19443, 91.10804",0,Verified,on OpenStreetMap
+place,atakoraschool,Atakora High School and College,college,Uttarda,23.19589,91.11035,OpenStreetMap node 11363583957,"23.19589, 91.11035",0,Verified,on OpenStreetMap
+place,barakatbag,Barakatbag Bus Stop,transport,Uttarda,23.18681,91.13480,OpenStreetMap node 11283006240,"23.18681, 91.13480",0,Verified,on OpenStreetMap
+place,dighdair,Dighdair,village,Uttarda,23.18288,91.11001,OpenStreetMap node 11363583671,"23.18288, 91.11001",0,Verified,on OpenStreetMap
+place,khila,Khila Bazar and Station,market,outside the boundary,23.17044,91.12919,OpenStreetMap node 6226494132,"23.17044, 91.12919",0,Verified,on OpenStreetMap
+place,khilaschool,Khila Aziz Ullah High School,high,outside the boundary,23.16899,91.12931,OpenStreetMap way 1280096010,"23.17365, 91.12545",651,Verified,on OpenStreetMap
+place,jhikotia,Gana Uddog Girls' High School and College,college,Uttarda,23.17313,91.13138,Overture listing 9bf156b6,"23.17313, 91.13138",0,Not verified: one public listing,
+place,azgara,Azgara Bazar,market,Uttarda,23.20477,91.15130,Overture listing 95bff614,"23.20477, 91.15130",0,Not verified: one public listing,"The listing stands 700 m from the Ajgara village label of the BBS atlas, and just inside Uttarda on our union outline."
+place,krishnapur,Krishnapur Ashrayan,village,Azgara,23.18766,91.13366,OpenStreetMap way 1217710228,"23.18766, 91.13366",0,Verified,on OpenStreetMap
+place,naoti,Naoti Railway Station,railway,Azgara,23.20068,91.15915,Wikidata Q60474077,"23.20113, 91.15955",65,Verified,Wikidata Q60474077 and a public listing lie 64 m apart; 13 m from the mapped railway
+place,tulagaon,Tulagaon,village,Azgara,23.20018,91.17700,"published address, photograph or estimate","23.20018, 91.17700",0,Not verified: approximate,
+place,fulgaon,Fulgaon Bazar,market,Laksam East,23.22616,91.17781,OpenStreetMap node 12192559852,"23.22616, 91.17781",0,Verified,on OpenStreetMap
+place,pechra,Pechra Dakhil Madrasah,madrasa,Laksam East,23.23253,91.17176,Overture listing 7be6d3c2,"23.23253, 91.17176",0,Not verified: one public listing,
+place,shakera,Shakera Rajab Ali High School,high,outside the boundary,23.25122,91.16303,Overture listing 7c5932bc,"23.25122, 91.16303",0,Not verified: one public listing,
+place,gps1,Nurpur Govt. Primary School,primary,Bakoi,23.30123,91.10420,Government GPS survey 2006,"23.30136, 91.10361",62,Verified,"government GPS survey at the school, 2006"
+place,gps2,Kowar Govt. Primary School,primary,Bakoi,23.27422,91.08060,Government GPS survey 2006,"23.27416, 91.08019",42,Verified,"government GPS survey at the school, 2006"
+place,gps3,Boroi Govt. Primary School,primary,Bakoi,23.27552,91.10713,Government GPS survey 2006,"23.27572, 91.10680",40,Verified,"government GPS survey at the school, 2006"
+place,gps5,Bhabokpara Govt. Primary School,primary,Bakoi,23.31163,91.11133,Government GPS survey 2006,"23.31180, 91.11067",71,Verified,"government GPS survey at the school, 2006"
+place,gps6,Bakoi Govt. Primary School,primary,Bakoi,23.28415,91.10332,Government GPS survey 2006,"23.28427, 91.10288",47,Verified,"government GPS survey at the school, 2006"
+place,gps7,Koitra Govt. Primary School,primary,Bakoi,23.28740,91.07833,Government GPS survey 2006,"23.28735, 91.07774",60,Verified,"government GPS survey at the school, 2006"
+place,gps8,Kapastala Govt. Primary School,primary,Bakoi,23.31882,91.09832,Government GPS survey 2006,"23.31890, 91.09750",84,Verified,"government GPS survey at the school, 2006"
+place,gps9,Ashwadia Govt. Primary School,primary,Bakoi,23.29308,91.08762,Government GPS survey 2006,"23.29308, 91.08704",59,Verified,"government GPS survey at the school, 2006"
+place,gps10,North Gazipur Govt. Primary School,primary,Bakoi,23.29625,91.07142,"published address, photograph or estimate","23.30054, 91.07124",475,Not verified: approximate,
+place,gps11,Koitra Hamidia Govt. Primary School,primary,Bakoi,23.28312,91.07643,"published address, photograph or estimate","23.28713, 91.07952",545,Not verified: approximate,
+place,gps12,Shikaripara Govt. Primary School,primary,Bakoi,23.30357,91.11872,Government GPS survey 2006,not on the map,,Verified,"government GPS survey at the school, 2006"
+place,gps13,Chikonia Govt. Primary School,primary,Mudaffarganj North and South,23.26417,91.04857,Government GPS survey 2006,"23.26391, 91.04808",58,Verified,"government GPS survey at the school, 2006"
+place,gps17,Fulhara Govt. Primary School,primary,Mudaffarganj North and South,23.24183,91.04430,Government GPS survey 2006,"23.24155, 91.04403",41,Verified,"government GPS survey at the school, 2006"
+place,gps19,Kagoiya Govt. Primary School,primary,Mudaffarganj North and South,23.23432,91.04600,Government GPS survey 2006,"23.23545, 91.05449",878,Verified,"government GPS survey at the school, 2006"
+place,gps20,Baurtala Govt. Primary School,primary,Mudaffarganj North and South,23.27152,91.06072,Government GPS survey 2006,"23.27136, 91.06024",52,Verified,"government GPS survey at the school, 2006"
+place,gps21,Pashapur Govt. Primary School,primary,Mudaffarganj North and South,23.26102,91.05910,Government GPS survey 2006,"23.26080, 91.05868",49,Verified,"government GPS survey at the school, 2006"
+place,gps22,Poranpur Govt. Primary School,primary,Mudaffarganj North and South,23.23322,91.03710,Government GPS survey 2006,"23.23287, 91.03687",46,Verified,"government GPS survey at the school, 2006"
+place,gps23,Dhankuia Govt. Primary School,primary,Mudaffarganj North and South,23.25190,91.05568,Government GPS survey 2006,"23.25168, 91.05538",38,Verified,"government GPS survey at the school, 2006"
+place,gps24,West Jagatpur Govt. Primary School,primary,Mudaffarganj North and South,23.22623,91.04255,Government GPS survey 2006,"23.22594, 91.04240",35,Verified,"government GPS survey at the school, 2006"
+place,gps25,Borobam Govt. Primary School,primary,Azgara,23.20783,91.16700,Government GPS survey 2006,"23.20850, 91.16749",89,Verified,"government GPS survey at the school, 2006"
+place,gps26,Azgara Govt. Primary School,primary,Azgara,23.20762,91.14982,Government GPS survey 2006,"23.20817, 91.15024",74,Verified,"government GPS survey at the school, 2006"
+place,gps27,Ashkamta Govt. Primary School,primary,Azgara,23.19468,91.16378,Government GPS survey 2006,"23.19536, 91.16437",96,Verified,"government GPS survey at the school, 2006"
+place,gps28,Charbaria Govt. Primary School,primary,Azgara,23.18678,91.15575,Government GPS survey 2006,"23.18740, 91.15640",96,Verified,"government GPS survey at the school, 2006"
+place,gps29,Shuktala Govt. Primary School,primary,Azgara,23.21253,91.15640,Government GPS survey 2006,"23.21313, 91.15684",81,Verified,"government GPS survey at the school, 2006"
+place,gps30,Krishnapur Govt. Primary School,primary,Azgara,23.19210,91.14342,Government GPS survey 2006,"23.19261, 91.14401",83,Verified,"government GPS survey at the school, 2006"
+place,gps31,Ghatar Dargabari Govt. Primary School,primary,Azgara,23.21829,91.13304,village position only,"23.21829, 91.13304",0,Not verified: village only,
+place,gps32,Elaich Govt. Primary School,primary,Laksam East,23.23960,91.16628,Government GPS survey 2006,"23.24028, 91.16650",79,Verified,"government GPS survey at the school, 2006"
+place,gps33,Narpati Govt. Primary School,primary,Laksam East,23.22607,91.15767,Government GPS survey 2006,"23.22858, 91.15742",279,Verified,"government GPS survey at the school, 2006"
+place,gps34,Dombaria Govt. Primary School,primary,Laksam East,23.24108,91.15218,Government GPS survey 2006,"23.22858, 91.15742",1484,Verified,"government GPS survey at the school, 2006"
+place,gps35,Fulgaon Govt. Primary School,primary,Laksam East,23.22640,91.17827,Government GPS survey 2006,"23.22721, 91.17865",97,Verified,"government GPS survey at the school, 2006"
+place,gps36,Uttarda Govt. Primary School,primary,Uttarda,23.19747,91.13463,"published address, photograph or estimate","23.19806, 91.13784",334,Not verified: approximate,
+place,gps37,Rajapur North Govt. Primary School,primary,Uttarda,23.17863,91.12350,Government GPS survey 2006,"23.17896, 91.12588",246,Verified,"government GPS survey at the school, 2006"
+place,gps38,Atakara Govt. Primary School,primary,Uttarda,23.19585,91.10997,Government GPS survey 2006,"23.19605, 91.11036",45,Verified,"government GPS survey at the school, 2006"
+place,gps39,Naridia Govt. Primary School,primary,Uttarda,23.17212,91.10870,Government GPS survey 2006,"23.17233, 91.10929",64,Verified,"government GPS survey at the school, 2006"
+place,gps40,Batiabhita Govt. Primary School,primary,Laksam Municipality,23.21643,91.12732,Government GPS survey 2006,"23.21676, 91.12760",47,Verified,"government GPS survey at the school, 2006"
+place,gps41,Rampur Govt. Primary School,primary,Uttarda,23.19567,91.12205,Government GPS survey 2006,"23.19600, 91.12251",60,Verified,"government GPS survey at the school, 2006"
+place,gps42,Polaiya Govt. Primary School,primary,Uttarda,23.17713,91.13287,Government GPS survey 2006,"23.17896, 91.12588",743,Verified,"government GPS survey at the school, 2006"
+place,gps43,Harakhal Govt. Primary School,primary,Uttarda,23.17947,91.14465,Government GPS survey 2006,"23.18000, 91.14536",93,Verified,"government GPS survey at the school, 2006"
+place,gps44,Thengarpar Govt. Primary School,primary,Uttarda,23.20418,91.12115,village position only,"23.20418, 91.12115",0,Not verified: village only,
+place,gps45,South Chandpur Govt. Primary School,primary,Gobindapur,23.18590,91.09993,Government GPS survey 2006,not on the map,,Verified,"government GPS survey at the school, 2006"
+place,gps46,Gobindapur Govt. Primary School,primary,Gobindapur,23.21267,91.10780,"published address, photograph or estimate","23.21387, 91.11188",437,Not verified: approximate,
+place,gps48,Ichapura East Govt. Primary School,primary,Gobindapur,23.21668,91.09052,Government GPS survey 2006,"23.21676, 91.09065",16,Verified,"government GPS survey at the school, 2006"
+place,gps49,Mohammadpur Govt. Primary School,primary,Gobindapur,23.22658,91.10670,Government GPS survey 2006,"23.22628, 91.10747",86,Verified,"government GPS survey at the school, 2006"
+place,gps50,Mella Govt. Primary School,primary,Gobindapur,23.17082,91.09688,Government GPS survey 2006,"23.17094, 91.09745",59,Verified,"government GPS survey at the school, 2006"
+place,gps51,Gazirpar Govt. Primary School,primary,Gobindapur,23.19373,91.09483,Government GPS survey 2006,"23.19383, 91.09519",39,Verified,"government GPS survey at the school, 2006"
+place,gps52,Kandirpar Govt. Primary School,primary,Kandirpar,23.23648,91.09865,Government GPS survey 2006,"23.24369, 91.09740",808,Verified,"government GPS survey at the school, 2006"
+place,gps53,Monohorpur Govt. Primary School,primary,Kandirpar,23.25723,91.10568,Government GPS survey 2006,"23.25741, 91.10548",29,Verified,"government GPS survey at the school, 2006"
+place,gps55,Singjor Govt. Primary School,primary,Kandirpar,23.22062,91.08585,Government GPS survey 2006,"23.22067, 91.08592",9,Verified,"government GPS survey at the school, 2006"
+place,gps56,Chengachal Govt. Primary School,primary,Kandirpar,23.25908,91.08445,Government GPS survey 2006,"23.26555, 91.08064",815,Verified,"government GPS survey at the school, 2006"
+place,gps57,Salepur Govt. Primary School,primary,Kandirpar,23.22942,91.07693,"published address, photograph or estimate","23.22835, 91.07688",118,Not verified: approximate,
+place,gps58,Chhongaon Govt. Primary School,primary,Kandirpar,23.25112,91.10072,Government GPS survey 2006,"23.25122, 91.10057",19,Verified,"government GPS survey at the school, 2006"
+place,gps59,Hamirabag Govt. Primary School,primary,outside the boundary,23.21632,91.06920,Government GPS survey 2006,"23.22255, 91.06983",693,Verified,"government GPS survey at the school, 2006"
+place,gps60,Chandgaon Govt. Primary School,primary,Kandirpar,23.26863,91.09195,Government GPS survey 2006,"23.26867, 91.09159",37,Verified,"government GPS survey at the school, 2006"
+place,gps61,Ashwatala Govt. Primary School,primary,Kandirpar,23.25062,91.11077,Government GPS survey 2006,"23.25081, 91.11067",24,Verified,"government GPS survey at the school, 2006"
+place,gps62,Iruain Govt. Primary School,primary,Kandirpar,23.23740,91.09283,"published address, photograph or estimate","23.23758, 91.08891",401,Not verified: approximate,
+place,gps63,Kamodda Govt. Primary School,primary,Kandirpar,23.25433,91.08037,Government GPS survey 2006,"23.25433, 91.08013",25,Verified,"government GPS survey at the school, 2006"
+place,gps64,Nosratpur Govt. Primary School,primary,Laksam Municipality,23.25270,91.11973,Government GPS survey 2006,"23.25302, 91.11963",36,Verified,"government GPS survey at the school, 2006"
+place,gps66,Railway Govt. Primary School,primary,Laksam Municipality,23.25815,91.12663,"published address, photograph or estimate",not on the map,,Not verified: approximate,
+place,gps67,Komardoga Govt. Primary School,primary,Laksam Municipality,23.24840,91.13582,Government GPS survey 2006,"23.24881, 91.13583",45,Verified,"government GPS survey at the school, 2006"
+place,gps68,Paschimgaon Model Govt. Primary School,primary,Laksam Municipality,23.23055,91.11753,Government GPS survey 2006,"23.23378, 91.10415",1415,Verified,"government GPS survey at the school, 2006"
+place,gps69,Gazimura Govt. Primary School,primary,Laksam Municipality,23.22850,91.11627,Government GPS survey 2006,"23.22800, 91.11677",75,Verified,"government GPS survey at the school, 2006"
+place,gps70,Batakhali Govt. Primary School,primary,Laksam Municipality,23.22878,91.10102,Government GPS survey 2006,"23.22893, 91.10106",17,Verified,"government GPS survey at the school, 2006"
+place,gps71,Daulatganj Govt. Primary School,primary,Laksam Municipality,23.23817,91.12540,Government GPS survey 2006,"23.23729, 91.12007",554,Verified,"government GPS survey at the school, 2006"
+place,gps72,Gunti Govt. Primary School,primary,Laksam Municipality,23.23628,91.13960,Government GPS survey 2006,"23.23672, 91.13975",51,Verified,"government GPS survey at the school, 2006"
+place,gps73,Uttarkul Govt. Primary School,primary,Laksam Municipality,23.22362,91.13698,Government GPS survey 2006,"23.22405, 91.13721",54,Verified,"government GPS survey at the school, 2006"
+place,gps74,Kadra Govt. Primary School,primary,Laksam Municipality,23.23410,91.13435,Government GPS survey 2006,"23.23448, 91.13445",43,Verified,"government GPS survey at the school, 2006"
+place,gps75,Dhamoicha Govt. Primary School,primary,Laksam Municipality,23.22908,91.12918,"published address, photograph or estimate","23.23156, 91.12955",276,Not verified: approximate,
+place,gps76,Mishri Govt. Primary School,primary,Laksam Municipality,23.26402,91.11812,"published address, photograph or estimate","23.26322, 91.12033",243,Not verified: approximate,
+place,gps77,North Paschimgaon Govt. Primary School,primary,Laksam Municipality,23.24320,91.11257,Government GPS survey 2006,"23.24061, 91.10499",827,Verified,"government GPS survey at the school, 2006"
+place,pilotgirls,Laksam Pilot Girls' High School,high,Laksam Municipality,23.24153,91.12115,Government GPS survey 2006,not on the map,,Verified,"government GPS survey at the school, 2006"
+place,nfbn,Nawab Faizunnessa and Badrunnessa High School,high,Laksam Municipality,23.23097,91.11573,village position only,"23.23097, 91.11573",0,Not verified: village only,
+place,malek,A. Malek Institution (Railway High School),high,Laksam Municipality,23.23845,91.12730,Overture listing dd99687e,"23.23845, 91.12730",0,Not verified: one public listing,"Two unrelated shops share this listing point, so it may be a street address."
+place,alamin,Al-Amin Institute,high,Laksam Municipality,23.23476,91.11549,Overture listing 9092b3bc,"23.23476, 91.11549",0,Verified,a public listing and the government GPS survey agree within 11 m
+place,ashwadiahs,Ashwadia Ideal High School,high,Bakoi,23.29485,91.08349,village position only,"23.29485, 91.08349",0,Not verified: village only,
+place,jyotipal,Jyotipal Mahathero Buddhist Orphanage High School,high,Bakoi,23.27408,91.11407,village position only,"23.27408, 91.11407",0,Not verified: village only,
+place,baraigongirls,Boroigaon Girls' High School,high,Bakoi,23.27647,91.10123,village position only,"23.27647, 91.10123",0,Not verified: village only,
+place,bhabokparahs,Bhabokpara Janata High School,high,Bakoi,23.31220,91.10915,village position only,"23.31220, 91.10915",0,Not verified: village only,
+place,gobindapurhs,Gobindapur Union High School,high,Gobindapur,23.21582,91.11068,village position only,"23.21582, 91.11068",0,Not verified: village only,
+place,ichapurahs,Ichhapura Central High School,high,Gobindapur,23.21657,91.08203,village position only,"23.21657, 91.08203",0,Not verified: village only,
+place,mellahs,Mella J.C.C.K. High School,high,Gobindapur,23.17110,91.09550,village position only,"23.17110, 91.09550",0,Not verified: village only,
+place,narpatihs,Narpati High School,high,Laksam East,23.22858,91.15742,village position only,"23.22858, 91.15742",0,Not verified: village only,
+place,modelcollege,Laksam Model College,college,Laksam Municipality,23.25102,91.12218,village position only,"23.25102, 91.12218",0,Not verified: village only,
+place,azgaracollege,Azgara Haji Altap Ali High School and College,college,Azgara,23.21034,91.15456,village position only,"23.21034, 91.15456",0,Not verified: village only,
+place,hedayah,Al-Hedayah Women's Dakhil Madrasah,madrasa,Laksam Municipality,23.23468,91.11584,Overture listing 2a5b5a32,"23.23468, 91.11584",0,Not verified: one public listing,The listing calls it Al-Hedayah Islamia Mohila Madrasah and has a low confidence of 0.50.
+place,gopalpur,Gopalpur Dakhil Madrasah,madrasa,Laksam Municipality,23.25220,91.14735,village position only,"23.25220, 91.14735",0,Not verified: village only,
+place,hatilota,Hatilota Dakhil Madrasah,madrasa,Bakoi,23.32229,91.11086,village position only,"23.32229, 91.11086",0,Not verified: village only,
+place,mohanpur,Mohanpur Alim Madrasah,madrasa,Bakoi,23.29488,91.10774,village position only,"23.29488, 91.10774",0,Not verified: village only,
+place,naziria,Bizra Naziria Fazil Madrasah,madrasa,Bakoi,23.31105,91.08737,village position only,"23.31105, 91.08737",0,Not verified: village only,
+place,pashapurmohila,Pashapur Women's Dakhil Madrasah,madrasa,Mudaffarganj North and South,23.25909,91.06100,village position only,"23.25909, 91.06100",0,Not verified: village only,
+place,kaliapuralim,Kaliapur Alim Madrasah,madrasa,Mudaffarganj North and South,23.20747,91.05690,Government GPS survey 2006,"23.20731, 91.05699",20,Verified,"government GPS survey at the school, 2006"
+place,aushparafazil,Aushpara Fazil Madrasah,madrasa,Mudaffarganj North and South,23.24507,91.06557,village position only,"23.24507, 91.06557",0,Not verified: village only,
+place,mabari,M.A. Bari Dakhil Madrasah,madrasa,Kandirpar,23.24583,91.09222,Government GPS survey 2006,"23.24052, 91.08706",790,Verified,"government GPS survey at the school, 2006"
+place,abednagar,Abed Nagar Dakhil Madrasah,madrasa,Kandirpar,23.26590,91.09028,Government GPS survey 2006,not on the map,,Verified,"government GPS survey at the school, 2006"
+place,narayanpur,Narayanpur O.S. Dakhil Madrasah,madrasa,outside the boundary,23.19053,91.09540,OpenStreetMap node 6186165430,"23.19053, 91.09540",0,Verified,on OpenStreetMap
+place,dogaiya,Dogaiya Ashrafia Dakhil Madrasah,madrasa,Gobindapur,23.18183,91.09295,Government GPS survey 2006,"23.18196, 91.09340",48,Verified,"government GPS survey at the school, 2006"
+place,mojaddedia,Mojaddedia Barakatia Dakhil Madrasah,madrasa,Uttarda,23.17896,91.12588,village position only,"23.17896, 91.12588",0,Not verified: village only,
+place,fulgaonfazil,Fulgaon Fazil Madrasah,madrasa,Laksam East,23.22446,91.17781,village position only,"23.22446, 91.17781",0,Not verified: village only,
+place,chilain,Chilain Alim Madrasah,madrasa,Azgara,23.21331,91.17394,village position only,"23.21331, 91.17394",0,Not verified: village only,
+place,borobamfazil,Borobam Fazil Madrasah,madrasa,Azgara,23.21011,91.16365,village position only,"23.21011, 91.16365",0,Not verified: village only,
+place,betihatimadrasa,Betihati Madrasah,madrasa,Gobindapur,23.21096,91.07865,village position only,"23.21096, 91.07865",0,Not verified: village only,
+place,ummalqura,Laksam Umm Al Qura Madrasah,madrasa,Laksam Municipality,23.23864,91.12998,Overture listing 381797cd,"23.23864, 91.12998",0,Not verified: one public listing,
+place,polytechnic,Laksam Modern Polytechnic Institute,college,Laksam Municipality,23.23983,91.12346,Overture listing 7dbc9fba,"23.23983, 91.12346",0,Not verified: one public listing,
+place,municipalityhq,Laksam Municipality Building,government,Laksam Municipality,23.24150,91.12070,"published address, photograph or estimate","23.24150, 91.12070",0,Not verified: approximate,
+place,uno,UNO Office,government,Laksam Municipality,23.23216,91.11525,village position only,"23.23216, 91.11525",0,Not verified: village only,
+place,circle,Laksam Circle Police Office,government,Laksam Municipality,23.25535,91.12121,Overture listing a8a78a9c,"23.25535, 91.12121",0,Not verified: one public listing,Two listings of the same office lie 750 m apart.
+place,postoffice,Laksam Post Office,government,Laksam Municipality,23.24006,91.11927,Overture listing 8b9a1257,"23.24006, 91.11927",0,Not verified: one public listing,
+place,veterinary,Govt. Veterinary Hospital,government,Laksam Municipality,23.23737,91.12351,Overture listing e9d63e65,"23.23737, 91.12351",0,Not verified: one public listing,
+place,gobindapurup,Gobindapur Union Parishad,government,Gobindapur,23.22609,91.10727,village position only,"23.22609, 91.10727",0,Not verified: village only,
+road bridge,549507493,Road bridge 1,Road bridge,Bakoi,23.31333,91.11786,"OpenStreetMap way 549507493, tagged as a bridge",same,,Verified,0 m from the mapped road; 2 m from mapped water
+road bridge,549494228,Road bridge 2,Road bridge,Bakoi,23.30127,91.12164,"OpenStreetMap way 549494228, tagged as a bridge",same,,Verified,1 m from the mapped road; 2 m from mapped water
+road bridge,1549365038,Road bridge 3,Road bridge,Bakoi,23.28155,91.11416,"OpenStreetMap way 1549365038, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1217685493,Road bridge 4,Road bridge,Bakoi,23.28019,91.10609,"OpenStreetMap way 1217685493, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1554393394,Road bridge 5,Road bridge,Bakoi,23.27843,91.10011,"OpenStreetMap way 1554393394, tagged as a bridge",same,,Verified,0 m from the mapped road; 2 m from mapped water
+road bridge,549530720,Road bridge 6,Road bridge,Bakoi,23.27406,91.11699,"OpenStreetMap way 549530720, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,,"Road bridge 7, Cumilla - Chandpur Highway",Road bridge,Mudaffarganj North and South,23.26916,91.04284,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",1 m from the mapped road; 1 m from mapped water
+road bridge,549530718,"Road bridge 8, Laksam - Mudafarganj Rd",Road bridge,Laksam Municipality,23.26393,91.11603,"OpenStreetMap way 549530718, tagged as a bridge",same,,Verified,0 m from the mapped road; 4 m from mapped water
+road bridge,1549246727,Road bridge 9,Road bridge,Kandirpar,23.25866,91.11354,"OpenStreetMap way 1549246727, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1551051013,Road bridge 10,Road bridge,Mudaffarganj North and South,23.25407,91.06555,"OpenStreetMap way 1551051013, tagged as a bridge",same,,Verified,2 m from the mapped road; 0 m from mapped water
+road bridge,1303824858,Road bridge 11,Road bridge,Kandirpar,23.24960,91.11563,"OpenStreetMap way 1303824858, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,,Road bridge 12,Road bridge,Kandirpar,23.24536,91.09987,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",1 m from the mapped road; 1 m from mapped water
+road bridge,550074106,Road bridge 13,Road bridge,Laksam East,23.24424,91.16729,"OpenStreetMap way 550074106, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1205403448,Road bridge 14,Road bridge,Laksam Municipality,23.24414,91.13476,"OpenStreetMap way 1205403448, tagged as a bridge",same,,Verified,3 m from the mapped road; 0 m from mapped water
+road bridge,1205403452,Road bridge 15,Road bridge,Laksam East,23.24355,91.16239,"OpenStreetMap way 1205403452, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1307170588,Road bridge 16,Road bridge,Kandirpar,23.24349,91.08831,"OpenStreetMap way 1307170588, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1303824855,"Road bridge 17, উত্তর লাকসাম ডাকাতিয়া ব্রিজ",Road bridge,Laksam Municipality,23.24349,91.11803,"OpenStreetMap way 1303824855, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,,Road bridge 18,Road bridge,Laksam East,23.24332,91.15852,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",0 m from the mapped road; 3 m from mapped water
+road bridge,550019866,Road bridge 19,Road bridge,Laksam Municipality,23.24276,91.14342,"OpenStreetMap way 550019866, tagged as a bridge",same,,Verified,1 m from the mapped road; 2 m from mapped water
+road bridge,1243452693,Road bridge 20,Road bridge,Mudaffarganj North and South,23.24242,91.06658,"OpenStreetMap way 1243452693, tagged as a bridge",same,,Verified,5 m from the mapped road; 3 m from mapped water
+road bridge,1243452692,Road bridge 21,Road bridge,Mudaffarganj North and South,23.24213,91.06642,"OpenStreetMap way 1243452692, tagged as a bridge",same,,Verified,10 m from the mapped road; 1 m from mapped water
+road bridge,550019870,Road bridge 22,Road bridge,Laksam Municipality,23.24202,91.14566,"OpenStreetMap way 550019870, tagged as a bridge",same,,Verified,0 m from the mapped road; 2 m from mapped water
+road bridge,1553123468,Road bridge 23,Road bridge,Mudaffarganj North and South,23.24156,91.04472,"OpenStreetMap way 1553123468, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1331250566,Road bridge 24,Road bridge,Laksam Municipality,23.23971,91.11717,"OpenStreetMap way 1331250566, tagged as a bridge",same,,Verified,6 m from the mapped road; 0 m from mapped water
+road bridge,,Road bridge 25,Road bridge,Laksam East,23.23970,91.15407,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",0 m from the mapped road; 2 m from mapped water
+road bridge,660867777,Road bridge 26,Road bridge,Laksam Municipality,23.23944,91.11719,"OpenStreetMap way 660867777, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1243452686,Road bridge 27,Road bridge,Kandirpar,23.23929,91.07867,"OpenStreetMap way 1243452686, tagged as a bridge",same,,Verified,0 m from the mapped road; 3 m from mapped water
+road bridge,1205403442,Road bridge 28,Road bridge,Laksam Municipality,23.23887,91.12831,"OpenStreetMap way 1205403442, tagged as a bridge",same,,Verified,6 m from the mapped road; 1 m from mapped water
+road bridge,1192572098,"Road bridge 29, Laksam - Chauddagram Road",Road bridge,Laksam Municipality,23.23790,91.12731,"OpenStreetMap way 1192572098, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1307170581,Road bridge 30,Road bridge,Laksam Municipality,23.23512,91.10618,"OpenStreetMap way 1307170581, tagged as a bridge",same,,Verified,0 m from the mapped road; 4 m from mapped water
+road bridge,236529699,"Road bridge 31, কুমিল্লা - নোয়াখালী মহাসড়ক",Road bridge,Laksam Municipality,23.23496,91.12534,"OpenStreetMap way 236529699, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,,Road bridge 32,Road bridge,Laksam Municipality,23.23461,91.10625,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",8 m from the mapped road; 3 m from mapped water
+road bridge,660867781,"Road bridge 33, Hospital Road",Road bridge,Laksam Municipality,23.23458,91.11875,"OpenStreetMap way 660867781, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1546086299,Road bridge 34,Road bridge,Laksam Municipality,23.23382,91.11886,"OpenStreetMap way 1546086299, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1243422390,Road bridge 35,Road bridge,Mudaffarganj North and South,23.23335,91.04489,"OpenStreetMap way 1243422390, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1095594013,Road bridge 36,Road bridge,Laksam Municipality,23.23143,91.12046,"OpenStreetMap way 1095594013, tagged as a bridge",same,,Verified,5 m from the mapped road; 0 m from mapped water
+road bridge,1307170592,Road bridge 37,Road bridge,Kandirpar,23.23089,91.08345,"OpenStreetMap way 1307170592, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1307170578,Road bridge 38,Road bridge,Laksam Municipality,23.23070,91.10657,"OpenStreetMap way 1307170578, tagged as a bridge",same,,Verified,1 m from the mapped road; 3 m from mapped water
+road bridge,1193711829,"Road bridge 39, ফতেপুর সড়ক",Road bridge,Laksam Municipality,23.23068,91.12517,"OpenStreetMap way 1193711829, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1315056010,Road bridge 40,Road bridge,Kandirpar,23.22971,91.07941,"OpenStreetMap way 1315056010, tagged as a bridge",same,,Verified,0 m from the mapped road; 3 m from mapped water
+road bridge,1356367533,Road bridge 41,Road bridge,Kandirpar,23.22959,91.06588,"OpenStreetMap way 1356367533, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1043756316,Road bridge 42,Road bridge,Laksam Municipality,23.22943,91.11462,"OpenStreetMap way 1043756316, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1307170576,Road bridge 43,Road bridge,Gobindapur,23.22778,91.10633,"OpenStreetMap way 1307170576, tagged as a bridge",same,,Verified,8 m from the mapped road; 1 m from mapped water
+road bridge,1546279436,Road bridge 44,Road bridge,Laksam Municipality,23.22731,91.12442,"OpenStreetMap way 1546279436, tagged as a bridge",same,,Verified,1 m from the mapped road; 2 m from mapped water
+road bridge,1193711831,Road bridge 45,Road bridge,Laksam Municipality,23.22613,91.12332,"OpenStreetMap way 1193711831, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1546071491,Road bridge 46,Road bridge,Gobindapur,23.22484,91.11347,"OpenStreetMap way 1546071491, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1548523182,Road bridge 47,Road bridge,Kandirpar,23.22362,91.09779,"OpenStreetMap way 1548523182, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water (ডাকাতিয়া নদী)
+road bridge,1204927314,Road bridge 48,Road bridge,Laksam Municipality,23.22225,91.11826,"OpenStreetMap way 1204927314, tagged as a bridge",same,,Verified,0 m from the mapped road; 4 m from mapped water
+road bridge,1203165056,Road bridge 49,Road bridge,Gobindapur,23.21944,91.09499,"OpenStreetMap way 1203165056, tagged as a bridge",same,,Verified,1 m from the mapped road; 2 m from mapped water
+road bridge,1314581558,Road bridge 50,Road bridge,Gobindapur,23.21907,91.11645,"OpenStreetMap way 1314581558, tagged as a bridge",same,,Verified,0 m from the mapped road; 6 m from mapped water
+road bridge,1101868399,Road bridge 51,Road bridge,Gobindapur,23.21823,91.08092,"OpenStreetMap way 1101868399, tagged as a bridge",same,,Verified,4 m from the mapped road; 1 m from mapped water (ডাকাতিয়া নদী)
+road bridge,1306721391,"Road bridge 52, Shat Gohor - Islampur Road",Road bridge,Gobindapur,23.21784,91.08084,"OpenStreetMap way 1306721391, tagged as a bridge",same,,Verified,5 m from the mapped road; 0 m from mapped water
+road bridge,1307170595,Road bridge 53,Road bridge,Gobindapur,23.21644,91.08085,"OpenStreetMap way 1307170595, tagged as a bridge",same,,Verified,9 m from the mapped road; 2 m from mapped water
+road bridge,1118497646,"Road bridge 54, Shreeyang - Laksam Road, Laksam",Road bridge,Mudaffarganj North and South,23.21621,91.05220,"OpenStreetMap way 1118497646, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water (কার্জন)
+road bridge,1118500874,"Road bridge 55, Kaliapur - Hamirabag Road, Laksam",Road bridge,Mudaffarganj North and South,23.21589,91.06522,"OpenStreetMap way 1118500874, tagged as a bridge",same,,Verified,4 m from the mapped road; 1 m from mapped water
+road bridge,1222670156,"Road bridge 56, Razapur - Sreeyang Road, Laksam",Road bridge,Mudaffarganj North and South,23.21313,91.04374,"OpenStreetMap way 1222670156, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1203165090,"Road bridge 57, Shat Gohor - Islampur Road",Road bridge,Mudaffarganj North and South,23.21246,91.06428,"OpenStreetMap way 1203165090, tagged as a bridge",same,,Verified,2 m from the mapped road; 1 m from mapped water
+road bridge,1203165073,Road bridge 58,Road bridge,Gobindapur,23.21211,91.08058,"OpenStreetMap way 1203165073, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1203165082,Road bridge 59,Road bridge,Mudaffarganj North and South,23.20738,91.05639,"OpenStreetMap way 1203165082, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water (কার্জন)
+road bridge,1225367800,Road bridge 60,Road bridge,Uttarda,23.20670,91.11928,"OpenStreetMap way 1225367800, tagged as a bridge",same,,Verified,3 m from the mapped road; 2 m from mapped water
+road bridge,1101528766,Road bridge 61,Road bridge,Uttarda,23.20651,91.11955,"OpenStreetMap way 1101528766, tagged as a bridge",same,,Verified,10 m from the mapped road; 1 m from mapped water
+road bridge,1203165053,Road bridge 62,Road bridge,Gobindapur,23.20610,91.09478,"OpenStreetMap way 1203165053, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,,Road bridge 63,Road bridge,Uttarda,23.20584,91.12382,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",4 m from the mapped road; 3 m from mapped water
+road bridge,1204927319,Road bridge 64,Road bridge,Uttarda,23.20559,91.12389,"OpenStreetMap way 1204927319, tagged as a bridge",same,,Verified,11 m from the mapped road; 5 m from mapped water
+road bridge,1547457838,Road bridge 65,Road bridge,Uttarda,23.20264,91.11966,"OpenStreetMap way 1547457838, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1550787953,Road bridge 66,Road bridge,Gobindapur,23.19829,91.08824,"OpenStreetMap way 1550787953, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1552503928,Road bridge 67,Road bridge,Uttarda,23.19749,91.13648,"OpenStreetMap way 1552503928, tagged as a bridge",same,,Verified,2 m from the mapped road; 0 m from mapped water
+road bridge,1204821131,"Road bridge 68, কুমিল্লা- লাকসাম- সোনাইমুড়ি- চৌমুহনী- নোয়াখালী হাইওয়ে",Road bridge,Uttarda,23.19735,91.13370,"OpenStreetMap way 1204821131, tagged as a bridge",same,,Verified,7 m from the mapped road; 0 m from mapped water
+road bridge,1204927321,Road bridge 69,Road bridge,Uttarda,23.19718,91.13400,"OpenStreetMap way 1204927321, tagged as a bridge",same,,Verified,13 m from the mapped road; 0 m from mapped water
+road bridge,1552503941,Road bridge 70,Road bridge,Uttarda,23.19703,91.13267,"OpenStreetMap way 1552503941, tagged as a bridge",same,,Verified,6 m from the mapped road; 0 m from mapped water
+road bridge,1552503945,Road bridge 71,Road bridge,Uttarda,23.19610,91.12963,"OpenStreetMap way 1552503945, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1204821114,Road bridge 72,Road bridge,Uttarda,23.19592,91.12516,"OpenStreetMap way 1204821114, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,1552503936,Road bridge 73,Road bridge,Uttarda,23.19537,91.13416,"OpenStreetMap way 1552503936, tagged as a bridge",same,,Verified,16 m from the mapped road; 0 m from mapped water
+road bridge,1203080250,Road bridge 74,Road bridge,Uttarda,23.19505,91.11529,"OpenStreetMap way 1203080250, tagged as a bridge",same,,Verified,1 m from the mapped road; 0 m from mapped water
+road bridge,1203165058,"Road bridge 75, Laksam-Monohorganj Road",Road bridge,Gobindapur,23.19319,91.09555,"OpenStreetMap way 1203165058, tagged as a bridge",same,,Verified,5 m from the mapped road; 0 m from mapped water
+road bridge,1552360118,Road bridge 76,Road bridge,Azgara,23.19110,91.13453,"OpenStreetMap way 1552360118, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,,"Road bridge 77, Gazirpar-Narayanpur Road",Road bridge,Gobindapur,23.18989,91.09585,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",1 m from the mapped road; 3 m from mapped water
+road bridge,1203080252,Road bridge 78,Road bridge,Uttarda,23.18736,91.11416,"OpenStreetMap way 1203080252, tagged as a bridge",same,,Verified,0 m from the mapped road; 0 m from mapped water
+road bridge,1217710225,Road bridge 79,Road bridge,Uttarda,23.18690,91.13491,"OpenStreetMap way 1217710225, tagged as a bridge",same,,Verified,9 m from the mapped road; 0 m from mapped water
+road bridge,1314602927,Road bridge 80,Road bridge,Gobindapur,23.18673,91.09550,"OpenStreetMap way 1314602927, tagged as a bridge",same,,Verified,2 m from the mapped road; 1 m from mapped water
+road bridge,1204821117,Road bridge 81,Road bridge,Uttarda,23.18554,91.12852,"OpenStreetMap way 1204821117, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1203080255,Road bridge 82,Road bridge,Uttarda,23.18320,91.11279,"OpenStreetMap way 1203080255, tagged as a bridge",same,,Verified,2 m from the mapped road; 2 m from mapped water
+road bridge,1314602931,"Road bridge 83, Khila -Mella - Ashirpar Road",Road bridge,Gobindapur,23.18100,91.09965,"OpenStreetMap way 1314602931, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1545821085,Road bridge 84,Road bridge,Uttarda,23.18061,91.13529,"OpenStreetMap way 1545821085, tagged as a bridge",same,,Verified,0 m from the mapped road; 1 m from mapped water
+road bridge,1545753466,Road bridge 85,Road bridge,Uttarda,23.17554,91.13251,"OpenStreetMap way 1545753466, tagged as a bridge",same,,Verified,7 m from the mapped road; 0 m from mapped water
+road bridge,1280096015,"Road bridge 86, Cumilla-Laksham-Sonaimuri-Chowmuhani-Noakhali Highway",Road bridge,Uttarda,23.17537,91.13210,"OpenStreetMap way 1280096015, tagged as a bridge",same,,Verified,5 m from the mapped road; 1 m from mapped water (Ghagoriya KHAL)
+road bridge,1549634690,Road bridge 87,Road bridge,Uttarda,23.17372,91.10960,"OpenStreetMap way 1549634690, tagged as a bridge",same,,Verified,1 m from the mapped road; 1 m from mapped water
+road bridge,,"Road bridge 88, Rajapur - Naridia Road",Road bridge,Uttarda,23.17222,91.11120,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",0 m from the mapped road; 0 m from mapped water
+road bridge,,"Road bridge 89, Naridia - Mella Road",Road bridge,Gobindapur,23.17049,91.09389,where a mapped line crosses mapped water,same,,"Position verified, bridge not mapped",1 m from the mapped road; 3 m from mapped water
+culvert,1548849624,Culvert 1,Culvert,Kandirpar,23.25334,91.09337,"OpenStreetMap way 1548849624, tagged as a bridge",not on the map,,Verified,6 m from the mapped road; no water is mapped under it
+culvert,1556804097,Culvert 2,Culvert,Mudaffarganj North and South,23.23660,91.03334,"OpenStreetMap way 1556804097, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; no water is mapped under it
+culvert,1307170583,Culvert 3,Culvert,Laksam Municipality,23.23470,91.09961,"OpenStreetMap way 1307170583, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 1 m from mapped water
+culvert,1548515160,Culvert 4,Culvert,Kandirpar,23.23339,91.09339,"OpenStreetMap way 1548515160, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 12 m from mapped water
+culvert,1315056012,Culvert 5,Culvert,Mudaffarganj North and South,23.22931,91.06275,"OpenStreetMap way 1315056012, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; 1 m from mapped water
+culvert,1546362471,Culvert 6,Culvert,Laksam Municipality,23.22407,91.12458,"OpenStreetMap way 1546362471, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; no water is mapped under it
+culvert,613842907,"Culvert 7, লাকসাম-নাঙ্গলকোট সড়ক",Culvert,Azgara,23.21980,91.14324,"OpenStreetMap way 613842907, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; no water is mapped under it
+culvert,1557918368,Culvert 8,Culvert,Azgara,23.21597,91.14780,"OpenStreetMap way 1557918368, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; no water is mapped under it
+culvert,1550803941,Culvert 9,Culvert,Gobindapur,23.21257,91.10976,"OpenStreetMap way 1550803941, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; no water is mapped under it
+culvert,1550803938,"Culvert 10, Laksam-Monohorganj Road",Culvert,Gobindapur,23.21236,91.10692,"OpenStreetMap way 1550803938, tagged as a bridge",not on the map,,Verified,9 m from the mapped road; no water is mapped under it
+culvert,1203165077,Culvert 11,Culvert,Gobindapur,23.21112,91.08077,"OpenStreetMap way 1203165077, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 2 m from mapped water
+culvert,1552495534,"Culvert 12, Cumilla-Laksham-Sonaimuri-Chowmuhani-Noakhali Highway",Culvert,Uttarda,23.20232,91.13240,"OpenStreetMap way 1552495534, tagged as a bridge",not on the map,,Verified,2 m from the mapped road; no water is mapped under it
+culvert,1203080240,Culvert 13,Culvert,Uttarda,23.20203,91.11962,"OpenStreetMap way 1203080240, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 2 m from mapped water
+culvert,1225365624,Culvert 14,Culvert,Uttarda,23.20050,91.11505,"OpenStreetMap way 1225365624, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 2 m from mapped water
+culvert,1552358550,Culvert 15,Culvert,Uttarda,23.19990,91.13328,"OpenStreetMap way 1552358550, tagged as a bridge",not on the map,,Verified,9 m from the mapped road; no water is mapped under it
+culvert,1552503948,Culvert 16,Culvert,Uttarda,23.19915,91.13356,"OpenStreetMap way 1552503948, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; no water is mapped under it
+culvert,1203165047,Culvert 17,Culvert,Gobindapur,23.19823,91.08598,"OpenStreetMap way 1203165047, tagged as a bridge",not on the map,,Verified,1 m from the mapped road; 8 m from mapped water
+culvert,1552503932,Culvert 18,Culvert,Uttarda,23.19741,91.13580,"OpenStreetMap way 1552503932, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; 7 m from mapped water
+culvert,1095555417,"Culvert 19, Naridia - Mella Road",Culvert,Gobindapur,23.17199,91.10522,"OpenStreetMap way 1095555417, tagged as a bridge",not on the map,,Verified,0 m from the mapped road; 1 m from mapped water (KHAL)
+railway bridge,1303824853,Railway bridge 1,Railway bridge,Laksam Municipality,23.24333,91.11805,"OpenStreetMap way 1303824853, tagged as a bridge",same,,Verified,0 m from the mapped railway; 1 m from mapped water
+railway bridge,1205403438,Railway bridge 2,Railway bridge,Laksam Municipality,23.23839,91.12775,"OpenStreetMap way 1205403438, tagged as a bridge",not on the map,,Verified,0 m from the mapped railway; 4 m from mapped water
+railway bridge,355217662,Railway bridge 3,Railway bridge,Mudaffarganj North and South,23.23390,91.04487,"OpenStreetMap way 355217662, tagged as a bridge",same,,Verified,0 m from the mapped railway; 0 m from mapped water
+railway bridge,1095594011,Railway bridge 4,Railway bridge,Laksam Municipality,23.23134,91.12023,"OpenStreetMap way 1095594011, tagged as a bridge",same,,Verified,0 m from the mapped railway; 1 m from mapped water
+railway bridge,1315056007,Railway bridge 5,Railway bridge,Kandirpar,23.23105,91.07243,"OpenStreetMap way 1315056007, tagged as a bridge",not on the map,,Verified,0 m from the mapped railway; 4 m from mapped water
+railway bridge,1203080243,Railway bridge 6,Railway bridge,Laksam Municipality,23.22590,91.12313,"OpenStreetMap way 1203080243, tagged as a bridge",same,,Verified,0 m from the mapped railway; 1 m from mapped water
+railway bridge,1204821129,Railway bridge 7,Railway bridge,Uttarda,23.19724,91.13311,"OpenStreetMap way 1204821129, tagged as a bridge",not on the map,,Verified,0 m from the mapped railway; 6 m from mapped water
+level crossing,7557116507,Level crossing 1,Level crossing,Laksam Municipality,23.26772,91.12517,OpenStreetMap node 7557116507,same,,Verified,3 m from the nearest mapped crossing
+level crossing,7557116503,Level crossing 2,Level crossing,Laksam Municipality,23.26284,91.12499,OpenStreetMap node 7557116503,same,,Verified,3 m from the nearest mapped crossing
+level crossing,7557115552,Level crossing 3,Level crossing,Laksam Municipality,23.25808,91.12454,OpenStreetMap node 7557115552,same,,Verified,4 m from the nearest mapped crossing
+level crossing,,Level crossing 4,Level crossing,Laksam Municipality,23.24509,91.12144,where a mapped road meets the mapped railway,same,,"Position verified, crossing not mapped",35 m from the nearest mapped crossing
+level crossing,3608185610,"Level crossing 5, কুমিল্লা - নোয়াখালী মহাসড়ক",Level crossing,Laksam Municipality,23.24490,91.12125,OpenStreetMap node 3608185610,same,,Verified,7 m from the nearest mapped crossing
+level crossing,,"Level crossing 6, উত্তর লাকসাম ডাকাতিয়া ব্রিজ",Level crossing,Laksam Municipality,23.24453,91.12077,where a mapped road meets the mapped railway,same,,"Position verified, crossing not mapped",57 m from the nearest mapped crossing
+level crossing,7057466044,"Level crossing 7, কুমিল্লা - নোয়াখালী মহাসড়ক",Level crossing,Laksam Municipality,23.24391,91.12187,OpenStreetMap node 7057466044,same,,Verified,6 m from the nearest mapped crossing
+level crossing,7057466029,Level crossing 8,Level crossing,Laksam Municipality,23.24343,91.12172,OpenStreetMap node 7057466029,same,,Verified,3 m from the nearest mapped crossing
+level crossing,7557116542,"Level crossing 9, Atim Khana Road",Level crossing,Laksam Municipality,23.24337,91.12293,OpenStreetMap node 7557116542,same,,Verified,3 m from the nearest mapped crossing
+level crossing,7557118722,Level crossing 10,Level crossing,Laksam Municipality,23.24223,91.11387,OpenStreetMap node 7557118722,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557071284,Level crossing 11,Level crossing,Laksam Municipality,23.24146,91.12114,OpenStreetMap node 7557071284,same,,Verified,6 m from the nearest mapped crossing
+level crossing,,Level crossing 12,Level crossing,Laksam Municipality,23.24083,91.12097,where a mapped road meets the mapped railway,same,,"Position verified, crossing not mapped",65 m from the nearest mapped crossing
+level crossing,7557118346,Level crossing 13,Level crossing,Kandirpar,23.23889,91.10016,OpenStreetMap node 7557118346,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557107381,Level crossing 14,Level crossing,Laksam Municipality,23.23880,91.12036,OpenStreetMap node 7557107381,same,,Verified,1 m from the nearest mapped crossing
+level crossing,7557116541,Level crossing 15,Level crossing,Laksam Municipality,23.23868,91.12750,OpenStreetMap node 7557116541,same,,Verified,3 m from the nearest mapped crossing
+level crossing,12105590511,Level crossing 16,Level crossing,Kandirpar,23.23681,91.09337,OpenStreetMap node 12105590511,same,,Verified,3 m from the nearest mapped crossing
+level crossing,7057466040,"Level crossing 17, Laksam - Chauddagram Road",Level crossing,Laksam Municipality,23.23648,91.12915,OpenStreetMap node 7057466040,same,,Verified,2 m from the nearest mapped crossing
+level crossing,3608290031,"Level crossing 18, কুমিল্লা - মুদাফরগঞ্জ - লক্ষ্মীপুর মহাসড়ক",Level crossing,Mudaffarganj North and South,23.23525,91.03268,OpenStreetMap node 3608290031,same,,Verified,5 m from the nearest mapped crossing
+level crossing,,Level crossing 19,Level crossing,Mudaffarganj North and South,23.23518,91.03336,where a mapped road meets the mapped railway,same,,"Position verified, crossing not mapped",65 m from the nearest mapped crossing
+level crossing,3661889660,Level crossing 20,Level crossing,Laksam Municipality,23.23461,91.11952,OpenStreetMap node 3661889660,same,,Verified,0 m from the nearest mapped crossing
+level crossing,,Level crossing 21,Level crossing,Mudaffarganj North and South,23.23391,91.04471,where a mapped road meets the mapped railway,same,,"Position verified, crossing not mapped",1147 m from the nearest mapped crossing
+level crossing,7557117199,Level crossing 22,Level crossing,Kandirpar,23.23227,91.07864,OpenStreetMap node 7557117199,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557117993,"Level crossing 23, Laksam-Monohorganj Road",Level crossing,Laksam Municipality,23.23108,91.12035,OpenStreetMap node 7557117993,same,,Verified,11 m from the nearest mapped crossing
+level crossing,3431716509,"Level crossing 24, লাকসাম-নাঙ্গলকোট সড়ক",Level crossing,Laksam Municipality,23.22715,91.13174,OpenStreetMap node 3431716509,same,,Verified,2 m from the nearest mapped crossing
+level crossing,11167120344,Level crossing 25,Level crossing,Laksam Municipality,23.22575,91.12321,OpenStreetMap node 11167120344,same,,Verified,4 m from the nearest mapped crossing
+level crossing,7557118305,Level crossing 26,Level crossing,Laksam Municipality,23.21805,91.12708,OpenStreetMap node 7557118305,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557118737,Level crossing 27,Level crossing,Azgara,23.21328,91.12856,OpenStreetMap node 7557118737,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557118251,Level crossing 28,Level crossing,Uttarda,23.20959,91.12972,OpenStreetMap node 7557118251,same,,Verified,1 m from the nearest mapped crossing
+level crossing,7557118104,Level crossing 29,Level crossing,Azgara,23.20764,91.15109,OpenStreetMap node 7557118104,same,,Verified,4 m from the nearest mapped crossing
+level crossing,7557118874,Level crossing 30,Level crossing,Uttarda,23.20618,91.13079,OpenStreetMap node 7557118874,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557118061,Level crossing 31,Level crossing,Uttarda,23.19934,91.13291,OpenStreetMap node 7557118061,same,,Verified,0 m from the nearest mapped crossing
+level crossing,7557116916,Level crossing 32,Level crossing,Uttarda,23.19696,91.13309,OpenStreetMap node 7557116916,same,,Verified,16 m from the nearest mapped crossing
+level crossing,14059131027,Level crossing 33,Level crossing,Uttarda,23.18582,91.13122,OpenStreetMap node 14059131027,same,,Verified,2 m from the nearest mapped crossing
+water,549481189,Dakatia River,"river, water area, ditch",Laksam Municipality,23.24482,91.11657,OpenStreetMap ways 549481189 659852758 937450661 937450660 1315056014,same,,Verified,95% within 4 m
+water,1203120615,unnamed canal,canal,Gobindapur,23.17083,91.09450,OpenStreetMap ways 1203120615,same,,Verified,95% within 5 m
+water,1203120621,unnamed canal,canal,Gobindapur,23.17329,91.08711,OpenStreetMap ways 1203120621,same,,Verified,95% within 0 m
+water,1203120621,unnamed canal,canal,Gobindapur,23.17368,91.08741,OpenStreetMap ways 1203120621 1203203068,same,,Verified,95% within 6 m
+water,1043802292,unnamed ditch,ditch,Gobindapur,23.17570,91.10539,OpenStreetMap ways 1043802292,same,,Verified,95% within 5 m
+water,1043802292,unnamed ditch,ditch,Gobindapur,23.17976,91.10084,OpenStreetMap ways 1043802292,same,,Verified,95% within 5 m
+water,1043802293,Ghagoriya KHAL,"canal, water area",Uttarda,23.17532,91.13275,OpenStreetMap ways 1043802293 1309533012,same,,Verified,95% within 2 m
+water,1203080239,unnamed canal,canal,Uttarda,23.20744,91.11924,OpenStreetMap ways 1203080239,same,,Verified,95% within 8 m
+water,1203080239,unnamed canal,canal,Uttarda,23.19984,91.11513,OpenStreetMap ways 1203080239,same,,Verified,95% within 8 m
+water,1203080239,unnamed canal,canal,Uttarda,23.19321,91.11483,OpenStreetMap ways 1203080239,same,,Verified,95% within 9 m
+water,1203080239,unnamed canal,canal,Uttarda,23.18635,91.11422,OpenStreetMap ways 1203080239,same,,Verified,95% within 10 m
+water,1203080239,unnamed canal,canal,Uttarda,23.17696,91.10910,OpenStreetMap ways 1203080239,same,,Verified,95% within 6 m
+water,1204893368,unnamed canal,canal,Mudaffarganj North and South,23.21339,91.04396,OpenStreetMap ways 1204893368,same,,Verified,95% within 5 m
+water,1204893368,unnamed canal,canal,Mudaffarganj North and South,23.21431,91.04697,OpenStreetMap ways 1204893368,same,,Verified,95% within 6 m
+water,1222670154,unnamed canal,canal,Mudaffarganj North and South,23.21106,91.04279,OpenStreetMap ways 1222670154,same,,Verified,95% within 6 m
+water,1044439641,unnamed ditch,ditch,Gobindapur,23.19837,91.08448,OpenStreetMap ways 1044439641,same,,Verified,95% within 5 m
+water,937450660,Dakatia River / Curzon,river,Mudaffarganj North and South,23.21843,91.05078,OpenStreetMap ways 937450660 1101868396,same,,Verified,95% within 7 m
+water,1203165088,unnamed canal,canal,Mudaffarganj North and South,23.21249,91.06423,OpenStreetMap ways 1203165088,same,,Verified,95% within 1 m
+water,1044439640,unnamed ditch,ditch,Gobindapur,23.19769,91.09014,OpenStreetMap ways 1044439640,same,,Verified,95% within 8 m
+water,1044439640,unnamed ditch,ditch,Gobindapur,23.20353,91.08820,OpenStreetMap ways 1044439640 1203165050,same,,Verified,95% within 6 m
+water,1203165050,unnamed ditch,ditch,Gobindapur,23.20675,91.08907,OpenStreetMap ways 1203165050 1203165051,same,,Verified,95% within 5 m
+water,1203165051,unnamed ditch,ditch,Gobindapur,23.20584,91.09208,OpenStreetMap ways 1203165051,same,,Verified,95% within 8 m
+water,937450660,Dakatia River,"river, ditch",Gobindapur,23.21327,91.09538,OpenStreetMap ways 937450660 1203165054,same,,Verified,95% within 8 m
+water,1203165054,unnamed ditch,ditch,Gobindapur,23.20061,91.09504,OpenStreetMap ways 1203165054,same,,Verified,95% within 7 m
+water,1203165054,unnamed ditch,ditch,Gobindapur,23.19214,91.09567,OpenStreetMap ways 1203165054,same,,Verified,95% within 5 m
+water,1203165068,unnamed ditch,ditch,Gobindapur,23.21183,91.07941,OpenStreetMap ways 1203165068,same,,Verified,95% within 5 m
+water,1203165054,unnamed ditch,ditch,Gobindapur,23.18689,91.09529,OpenStreetMap ways 1203165054 1314602925,same,,Verified,95% within 5 m
+water,1043802292,unnamed ditch,ditch,Gobindapur,23.18185,91.09972,OpenStreetMap ways 1043802292 1314602929,same,,Verified,95% within 2 m
+water,1204821112,unnamed canal,canal,Uttarda,23.18861,91.12767,OpenStreetMap ways 1204821112,same,,Verified,95% within 1 m
+water,1204821118,unnamed canal,canal,Uttarda,23.20628,91.12207,OpenStreetMap ways 1204821118,same,,Verified,95% within 8 m
+water,1204821118,unnamed canal,canal,Uttarda,23.20596,91.12743,OpenStreetMap ways 1204821118,same,,Verified,95% within 8 m
+water,1204821119,unnamed canal,canal,Azgara,23.20599,91.13499,OpenStreetMap ways 1204821119,same,,Verified,95% within 9 m
+water,1203080239,unnamed canal,canal,Uttarda,23.20096,91.12026,OpenStreetMap ways 1203080239 1204821123,same,,Verified,95% within 7 m
+water,1043802293,Ghagoriya KHAL,canal,Uttarda,23.18373,91.13522,OpenStreetMap ways 1043802293 1204821124,same,,Verified,95% within 6 m
+water,1204821124,unnamed canal,canal,Azgara,23.19211,91.13444,OpenStreetMap ways 1204821124 1204821125 1204821127,same,,Verified,95% within 2 m
+water,1204821126,unnamed canal,canal,Azgara,23.19113,91.13527,OpenStreetMap ways 1204821126,same,,Verified,95% within 6 m
+water,1204821112,unnamed canal,canal,Uttarda,23.19625,91.13008,OpenStreetMap ways 1204821112 1204821127,same,,Verified,95% within 9 m
+water,1204821127,unnamed canal,canal,Uttarda,23.19749,91.13641,OpenStreetMap ways 1204821127,same,,Verified,95% within 7 m
+water,1204927317,unnamed canal,canal,Uttarda,23.20446,91.12386,OpenStreetMap ways 1204927317,same,,Verified,95% within 10 m
+water,1203080239,unnamed canal,canal,Uttarda,23.20628,91.11382,OpenStreetMap ways 1203080239 1225367798,same,,Verified,95% within 11 m
+water,1204893371,unnamed canal,canal,Mudaffarganj North and South,23.23194,91.03060,OpenStreetMap ways 1204893371,same,,Verified,95% within 3 m
+water,1044526943,unnamed canal,canal,Mudaffarganj North and South,23.26565,91.04233,OpenStreetMap ways 1044526943,same,,Verified,95% within 2 m
+water,1044526943,unnamed canal,canal,Mudaffarganj North and South,23.24896,91.04371,OpenStreetMap ways 1044526943,same,,Verified,95% within 2 m
+water,1044526943,unnamed canal,canal,Mudaffarganj North and South,23.24498,91.04414,OpenStreetMap ways 1044526943,same,,Verified,95% within 1 m
+water,1044526943,unnamed canal,canal,Mudaffarganj North and South,23.23725,91.04504,OpenStreetMap ways 1044526943,same,,Verified,95% within 1 m
+water,1243452690,unnamed canal,canal,Mudaffarganj North and South,23.24212,91.06642,OpenStreetMap ways 1243452690,same,,Verified,95% within 9 m
+water,1315056013,unnamed ditch,ditch,Kandirpar,23.22987,91.06775,OpenStreetMap ways 1315056013,same,,Verified,95% within 2 m
+water,1315056013,unnamed ditch,ditch,Mudaffarganj North and South,23.22388,91.06330,OpenStreetMap ways 1315056013,same,,Verified,95% within 4 m
+water,1315056014,unnamed ditch,ditch,Mudaffarganj North and South,23.21607,91.06509,OpenStreetMap ways 1315056014,same,,Verified,95% within 2 m
+water,1315056014,unnamed ditch,ditch,Mudaffarganj North and South,23.21699,91.06326,OpenStreetMap ways 1315056014,same,,Verified,95% within 4 m
+water,1315056013,unnamed ditch,ditch,Kandirpar,23.22335,91.06735,OpenStreetMap ways 1315056013 1356367531,same,,Verified,95% within 2 m
+water,1203165075,unnamed ditch,ditch,Gobindapur,23.21165,91.08064,OpenStreetMap ways 1203165075,same,,Verified,95% within 1 m
+water,1243452666,unnamed ditch,ditch,Kandirpar,23.24428,91.10699,OpenStreetMap ways 1243452666,same,,Verified,95% within 3 m
+water,1243452666,unnamed ditch,ditch,Kandirpar,23.24527,91.10089,OpenStreetMap ways 1243452666,same,,Verified,95% within 6 m
+water,1243452666,unnamed ditch,ditch,Kandirpar,23.24610,91.09467,OpenStreetMap ways 1243452666,same,,Verified,95% within 3 m
+water,1243452683,unnamed ditch,ditch,Kandirpar,23.23862,91.07705,OpenStreetMap ways 1243452683,same,,Verified,95% within 3 m
+water,937450660,Dakatia River,"river, ditch",Gobindapur,23.22881,91.10633,OpenStreetMap ways 937450660 1307170574,same,,Verified,95% within 3 m
+water,1307170574,unnamed ditch,ditch,Laksam Municipality,23.23062,91.10658,OpenStreetMap ways 1307170574,same,,Verified,95% within 3 m
+water,1307170574,unnamed ditch,ditch,Laksam Municipality,23.23285,91.10664,OpenStreetMap ways 1307170574,same,,Verified,95% within 8 m
+water,1307170574,unnamed ditch,ditch,Laksam Municipality,23.23563,91.10501,OpenStreetMap ways 1307170574,same,,Verified,95% within 4 m
+water,1548515157,unnamed ditch,ditch,Kandirpar,23.22942,91.07624,OpenStreetMap ways 1548515157 1315056008,same,,Verified,95% within 5 m
+water,1203165075,unnamed ditch,ditch,Gobindapur,23.21502,91.08076,OpenStreetMap ways 1203165075 1366028469,same,,Verified,95% within 4 m
+water,1548515155,unnamed ditch,ditch,Laksam Municipality,23.23435,91.09824,OpenStreetMap ways 1548515155,same,,Verified,95% within 3 m
+water,1548515155,unnamed ditch,ditch,Laksam Municipality,23.23369,91.09524,OpenStreetMap ways 1548515155,same,,Verified,95% within 3 m
+water,1548515157,unnamed ditch,ditch,Kandirpar,23.23189,91.08641,OpenStreetMap ways 1548515157,same,,Verified,95% within 1 m
+water,1548516800,unnamed ditch,ditch,Laksam Municipality,23.23513,91.10136,OpenStreetMap ways 1548516800,same,,Verified,95% within 2 m
+water,550019871,unnamed canal,canal,Laksam Municipality,23.24266,91.14112,OpenStreetMap ways 550019871,same,,Verified,95% within 6 m
+water,1044267770,unnamed canal,canal,Laksam Municipality,23.22402,91.12042,OpenStreetMap ways 1044267770 1044267769,same,,Verified,95% within 9 m
+water,1044267769,unnamed canal,canal,Gobindapur,23.21276,91.11816,OpenStreetMap ways 1044267769 1203080239,same,,Verified,95% within 4 m
+water,1044267770,unnamed canal,canal,Laksam Municipality,23.23690,91.12651,OpenStreetMap ways 1044267770,same,,Verified,95% within 2 m
+water,1044267770,unnamed canal,canal,Laksam Municipality,23.24091,91.13016,OpenStreetMap ways 1044267770,same,,Verified,95% within 1 m
+water,1044267770,unnamed canal,canal,Laksam Municipality,23.24229,91.13137,OpenStreetMap ways 1044267770,same,,Verified,95% within 1 m
+water,1204927315,unnamed canal,canal,Laksam Municipality,23.23208,91.12202,OpenStreetMap ways 1204927315 1044267770,same,,Verified,95% within 4 m
+water,550019871,unnamed canal,canal,Laksam Municipality,23.24413,91.13441,OpenStreetMap ways 550019871 1205403444,same,,Verified,95% within 5 m
+water,1314581556,unnamed ditch,ditch,Gobindapur,23.22268,91.11474,OpenStreetMap ways 1314581556,same,,Verified,95% within 3 m
+water,1549381709,unnamed canal,canal,Laksam Municipality,23.24369,91.13256,OpenStreetMap ways 1549381709,same,,Verified,95% within 6 m
+water,550060753,unnamed canal,canal,Laksam East,23.24374,91.16344,OpenStreetMap ways 550060753,same,,Verified,95% within 4 m
+water,1044413276,unnamed canal,canal,Laksam East,23.24035,91.15056,OpenStreetMap ways 1044413276,same,,Verified,95% within 7 m
+water,1355127234,unnamed canal,canal,Mudaffarganj North and South,23.25671,91.06545,OpenStreetMap ways 1355127234,same,,Verified,95% within 9 m
+water,1355127234,"unnamed canal, ditch","canal, ditch",Mudaffarganj North and South,23.25419,91.06701,OpenStreetMap ways 1355127234 1355127235,same,,Verified,95% within 7 m
+water,1243452690,"unnamed canal, ditch","canal, ditch",Mudaffarganj North and South,23.24807,91.06768,OpenStreetMap ways 1243452690 1355127236,same,,Verified,95% within 1 m
+water,1217685491,unnamed canal,canal,Bakoi,23.28005,91.10457,OpenStreetMap ways 1217685491,same,,Verified,95% within 7 m
+water,1203120618,unnamed canal,canal,Gobindapur,23.17138,91.09541,OpenStreetMap ways 1203120618,not on the map,,Verified,95% within 0 m
+water,1204821111,unnamed canal,canal,Uttarda,23.17457,91.12898,OpenStreetMap ways 1204821111,not on the map,,Verified,95% within 0 m
+water,1204821121,unnamed canal,canal,Uttarda,23.20633,91.13095,OpenStreetMap ways 1204821121,not on the map,,Verified,95% within 0 m
+water,1225365622,unnamed canal,canal,Uttarda,23.20088,91.11505,OpenStreetMap ways 1225365622,not on the map,,Verified,95% within 0 m
+water,1203165075,unnamed ditch,ditch,Gobindapur,23.21107,91.08091,OpenStreetMap ways 1203165075,not on the map,,Verified,95% within 0 m
+pond,1044276567,unnamed pond,pond,Gobindapur,23.17129,91.09860,OpenStreetMap way 1044276567,same,,Verified,outline 0 m from the mapped one
+pond,1044416862,unnamed pond,pond,Gobindapur,23.17131,91.09743,OpenStreetMap way 1044416862,same,,Verified,outline 0 m from the mapped one
+pond,1044416865,unnamed pond,pond,Gobindapur,23.17432,91.09585,OpenStreetMap way 1044416865,same,,Verified,outline 0 m from the mapped one
+pond,1044423732,unnamed pond,pond,Gobindapur,23.17452,91.08826,OpenStreetMap way 1044423732,same,,Verified,outline 0 m from the mapped one
+pond,1203120620,unnamed pond,pond,Gobindapur,23.17085,91.09241,OpenStreetMap way 1203120620,same,,Verified,outline 0 m from the mapped one
+pond,1044416874,unnamed pond,pond,Gobindapur,23.17391,91.10604,OpenStreetMap way 1044416874,same,,Verified,outline 0 m from the mapped one
+pond,1044270404,unnamed pond,pond,Gobindapur,23.18739,91.09783,OpenStreetMap way 1044270404,same,,Verified,outline 0 m from the mapped one
+pond,1044276569,unnamed pond,pond,Gobindapur,23.17883,91.09819,OpenStreetMap way 1044276569,same,,Verified,outline 0 m from the mapped one
+pond,1044416866,unnamed pond,pond,Gobindapur,23.17565,91.09801,OpenStreetMap way 1044416866,same,,Verified,outline 0 m from the mapped one
+pond,1044416867,unnamed pond,pond,Gobindapur,23.17709,91.09798,OpenStreetMap way 1044416867,same,,Verified,outline 0 m from the mapped one
+pond,1044416868,unnamed pond,pond,Gobindapur,23.17906,91.09927,OpenStreetMap way 1044416868,same,,Verified,outline 0 m from the mapped one
+pond,1044416869,unnamed pond,pond,Gobindapur,23.17812,91.09660,OpenStreetMap way 1044416869,same,,Verified,outline 0 m from the mapped one
+pond,1044416870,Angaria Choto Digi,pond,Gobindapur,23.17752,91.10141,OpenStreetMap way 1044416870,same,,Verified,outline 0 m from the mapped one
+pond,1044416871,unnamed pond,pond,Gobindapur,23.17978,91.10248,OpenStreetMap way 1044416871,same,,Verified,outline 0 m from the mapped one
+pond,1044416872,unnamed pond,pond,Gobindapur,23.17990,91.10406,OpenStreetMap way 1044416872,same,,Verified,outline 0 m from the mapped one
+pond,1044416873,unnamed pond,pond,Gobindapur,23.18004,91.10320,OpenStreetMap way 1044416873,same,,Verified,outline 0 m from the mapped one
+pond,1044419559,unnamed pond,pond,Gobindapur,23.18022,91.09487,OpenStreetMap way 1044419559,same,,Verified,outline 0 m from the mapped one
+pond,1044419560,unnamed pond,pond,Gobindapur,23.18074,91.09498,OpenStreetMap way 1044419560,same,,Verified,outline 0 m from the mapped one
+pond,1044419561,unnamed pond,pond,Gobindapur,23.18161,91.09601,OpenStreetMap way 1044419561,same,,Verified,outline 0 m from the mapped one
+pond,1044423734,unnamed pond,pond,Gobindapur,23.18738,91.09671,OpenStreetMap way 1044423734,same,,Verified,outline 0 m from the mapped one
+pond,1044423735,unnamed pond,pond,Gobindapur,23.18612,91.09785,OpenStreetMap way 1044423735,same,,Verified,outline 0 m from the mapped one
+pond,1044423736,unnamed pond,pond,Gobindapur,23.18568,91.09941,OpenStreetMap way 1044423736,same,,Verified,outline 0 m from the mapped one
+pond,1225365636,Polkot Dighi,pond,Gobindapur,23.18837,91.10676,OpenStreetMap way 1225365636,same,,Verified,outline 0 m from the mapped one
+pond,1044526951,unnamed pond,pond,Mudaffarganj North and South,23.24509,91.04574,OpenStreetMap way 1044526951,same,,Verified,outline 0 m from the mapped one
+pond,1044526952,unnamed pond,pond,Mudaffarganj North and South,23.24385,91.04493,OpenStreetMap way 1044526952,same,,Verified,outline 0 m from the mapped one
+pond,1044526953,unnamed pond,pond,Mudaffarganj North and South,23.24326,91.04548,OpenStreetMap way 1044526953,same,,Verified,outline 0 m from the mapped one
+pond,1044526954,unnamed pond,pond,Mudaffarganj North and South,23.24340,91.04640,OpenStreetMap way 1044526954,same,,Verified,outline 0 m from the mapped one
+pond,1044526955,unnamed pond,pond,Mudaffarganj North and South,23.24479,91.04950,OpenStreetMap way 1044526955,same,,Verified,outline 0 m from the mapped one
+pond,1044526957,unnamed pond,pond,Mudaffarganj North and South,23.24234,91.04777,OpenStreetMap way 1044526957,same,,Verified,outline 0 m from the mapped one
+pond,1044526958,unnamed pond,pond,Mudaffarganj North and South,23.24246,91.04685,OpenStreetMap way 1044526958,same,,Verified,outline 0 m from the mapped one
+pond,1044526959,unnamed pond,pond,Mudaffarganj North and South,23.24166,91.04722,OpenStreetMap way 1044526959,same,,Verified,outline 0 m from the mapped one
+pond,1044526960,unnamed pond,pond,Mudaffarganj North and South,23.24089,91.04548,OpenStreetMap way 1044526960,same,,Verified,outline 0 m from the mapped one
+pond,1044526961,unnamed pond,pond,Mudaffarganj North and South,23.24109,91.04301,OpenStreetMap way 1044526961,same,,Verified,outline 0 m from the mapped one
+pond,1044526962,unnamed pond,pond,Mudaffarganj North and South,23.24258,91.04132,OpenStreetMap way 1044526962,same,,Verified,outline 0 m from the mapped one
+pond,1044526963,unnamed pond,pond,Mudaffarganj North and South,23.24250,91.04212,OpenStreetMap way 1044526963,same,,Verified,outline 0 m from the mapped one
+pond,1044526964,unnamed pond,pond,Mudaffarganj North and South,23.24334,91.04312,OpenStreetMap way 1044526964,same,,Verified,outline 0 m from the mapped one
+pond,1044526965,unnamed pond,pond,Mudaffarganj North and South,23.24199,91.04240,OpenStreetMap way 1044526965,same,,Verified,outline 0 m from the mapped one
+pond,1044526966,unnamed pond,pond,Mudaffarganj North and South,23.24086,91.04159,OpenStreetMap way 1044526966,same,,Verified,outline 0 m from the mapped one
+pond,1044526967,unnamed pond,pond,Mudaffarganj North and South,23.24401,91.04270,OpenStreetMap way 1044526967,same,,Verified,outline 0 m from the mapped one
+pond,1044526968,unnamed pond,pond,Mudaffarganj North and South,23.24346,91.04402,OpenStreetMap way 1044526968,same,,Verified,outline 0 m from the mapped one
+pond,1044526969,unnamed pond,pond,Mudaffarganj North and South,23.24169,91.04320,OpenStreetMap way 1044526969,same,,Verified,outline 0 m from the mapped one
+pond,1044526970,unnamed pond,pond,Mudaffarganj North and South,23.24222,91.04403,OpenStreetMap way 1044526970,same,,Verified,outline 0 m from the mapped one
+pond,1044526971,unnamed pond,pond,Mudaffarganj North and South,23.24206,91.04339,OpenStreetMap way 1044526971,same,,Verified,outline 0 m from the mapped one
+pond,1044526972,unnamed pond,pond,Mudaffarganj North and South,23.24108,91.04396,OpenStreetMap way 1044526972,same,,Verified,outline 0 m from the mapped one
+pond,1044526973,unnamed pond,pond,Mudaffarganj North and South,23.24231,91.04598,OpenStreetMap way 1044526973,same,,Verified,outline 0 m from the mapped one
+pond,1044526974,unnamed pond,pond,Mudaffarganj North and South,23.24488,91.04678,OpenStreetMap way 1044526974,same,,Verified,outline 0 m from the mapped one
+pond,1044526975,unnamed pond,pond,Mudaffarganj North and South,23.24424,91.04819,OpenStreetMap way 1044526975,same,,Verified,outline 0 m from the mapped one
+pond,1044526977,unnamed pond,pond,Mudaffarganj North and South,23.24475,91.04750,OpenStreetMap way 1044526977,same,,Verified,outline 0 m from the mapped one
+pond,1044526978,unnamed pond,pond,Mudaffarganj North and South,23.23959,91.04536,OpenStreetMap way 1044526978,same,,Verified,outline 0 m from the mapped one
+pond,1044526979,unnamed pond,pond,Mudaffarganj North and South,23.23677,91.04569,OpenStreetMap way 1044526979,same,,Verified,outline 0 m from the mapped one
+pond,1044526980,unnamed pond,pond,Mudaffarganj North and South,23.23553,91.04558,OpenStreetMap way 1044526980,same,,Verified,outline 0 m from the mapped one
+pond,1044526981,unnamed pond,pond,Mudaffarganj North and South,23.23506,91.04685,OpenStreetMap way 1044526981,same,,Verified,outline 0 m from the mapped one
+pond,1044526982,unnamed pond,pond,Mudaffarganj North and South,23.23496,91.04582,OpenStreetMap way 1044526982,same,,Verified,outline 0 m from the mapped one
+pond,1044526983,unnamed pond,pond,Mudaffarganj North and South,23.23411,91.04560,OpenStreetMap way 1044526983,same,,Verified,outline 0 m from the mapped one
+pond,1044526984,unnamed pond,pond,Mudaffarganj North and South,23.23389,91.04704,OpenStreetMap way 1044526984,same,,Verified,outline 0 m from the mapped one
+pond,1044526985,unnamed pond,pond,Mudaffarganj North and South,23.23303,91.04560,OpenStreetMap way 1044526985,same,,Verified,outline 0 m from the mapped one
+pond,1044526986,unnamed pond,pond,Mudaffarganj North and South,23.23304,91.04366,OpenStreetMap way 1044526986,same,,Verified,outline 0 m from the mapped one
+pond,1044526987,unnamed pond,pond,Mudaffarganj North and South,23.23357,91.04338,OpenStreetMap way 1044526987,same,,Verified,outline 0 m from the mapped one
+pond,1044526988,unnamed pond,pond,Mudaffarganj North and South,23.23397,91.04152,OpenStreetMap way 1044526988,same,,Verified,outline 0 m from the mapped one
+pond,1044526989,unnamed pond,pond,Mudaffarganj North and South,23.23383,91.03956,OpenStreetMap way 1044526989,same,,Verified,outline 0 m from the mapped one
+pond,1044526990,unnamed pond,pond,Mudaffarganj North and South,23.23420,91.03987,OpenStreetMap way 1044526990,same,,Verified,outline 0 m from the mapped one
+pond,1044526991,unnamed pond,pond,Mudaffarganj North and South,23.23381,91.04066,OpenStreetMap way 1044526991,same,,Verified,outline 0 m from the mapped one
+pond,1044526992,unnamed pond,pond,Mudaffarganj North and South,23.23230,91.03915,OpenStreetMap way 1044526992,same,,Verified,outline 0 m from the mapped one
+pond,1044526993,unnamed pond,pond,Mudaffarganj North and South,23.23202,91.04090,OpenStreetMap way 1044526993,same,,Verified,outline 0 m from the mapped one
+pond,1044526994,unnamed pond,pond,Mudaffarganj North and South,23.23323,91.04076,OpenStreetMap way 1044526994,same,,Verified,outline 0 m from the mapped one
+pond,1044526995,unnamed pond,pond,Mudaffarganj North and South,23.23273,91.04073,OpenStreetMap way 1044526995,same,,Verified,outline 0 m from the mapped one
+pond,1044526996,unnamed pond,pond,Mudaffarganj North and South,23.23409,91.03838,OpenStreetMap way 1044526996,same,,Verified,outline 0 m from the mapped one
+pond,1044526997,unnamed pond,pond,Mudaffarganj North and South,23.23371,91.03725,OpenStreetMap way 1044526997,same,,Verified,outline 0 m from the mapped one
+pond,1044526998,unnamed pond,pond,Mudaffarganj North and South,23.23728,91.03927,OpenStreetMap way 1044526998,same,,Verified,outline 0 m from the mapped one
+pond,1044526999,unnamed pond,pond,Mudaffarganj North and South,23.23827,91.03885,OpenStreetMap way 1044526999,same,,Verified,outline 0 m from the mapped one
+pond,1044527000,unnamed pond,pond,Mudaffarganj North and South,23.23767,91.03831,OpenStreetMap way 1044527000,same,,Verified,outline 0 m from the mapped one
+pond,1044527001,unnamed pond,pond,Mudaffarganj North and South,23.23842,91.04074,OpenStreetMap way 1044527001,same,,Verified,outline 0 m from the mapped one
+pond,1044527002,unnamed pond,pond,Mudaffarganj North and South,23.23844,91.03966,OpenStreetMap way 1044527002,same,,Verified,outline 0 m from the mapped one
+pond,1044527003,unnamed pond,pond,Mudaffarganj North and South,23.23938,91.03858,OpenStreetMap way 1044527003,same,,Verified,outline 0 m from the mapped one
+pond,1044527004,unnamed pond,pond,Mudaffarganj North and South,23.24071,91.03853,OpenStreetMap way 1044527004,same,,Verified,outline 0 m from the mapped one
+pond,1044527005,unnamed pond,pond,Mudaffarganj North and South,23.23896,91.03766,OpenStreetMap way 1044527005,same,,Verified,outline 0 m from the mapped one
+pond,1044527006,unnamed pond,pond,Mudaffarganj North and South,23.23800,91.03658,OpenStreetMap way 1044527006,same,,Verified,outline 0 m from the mapped one
+pond,1044527007,unnamed pond,pond,Mudaffarganj North and South,23.23558,91.03930,OpenStreetMap way 1044527007,same,,Verified,outline 0 m from the mapped one
+pond,1044527008,unnamed pond,pond,Mudaffarganj North and South,23.23584,91.04129,OpenStreetMap way 1044527008,same,,Verified,outline 0 m from the mapped one
+pond,1044527009,unnamed pond,pond,Mudaffarganj North and South,23.23762,91.04104,OpenStreetMap way 1044527009,same,,Verified,outline 0 m from the mapped one
+pond,1044527010,unnamed pond,pond,Mudaffarganj North and South,23.23660,91.04148,OpenStreetMap way 1044527010,same,,Verified,outline 0 m from the mapped one
+pond,1044527011,unnamed pond,pond,Mudaffarganj North and South,23.23660,91.03926,OpenStreetMap way 1044527011,same,,Verified,outline 0 m from the mapped one
+pond,1044527012,unnamed pond,pond,Mudaffarganj North and South,23.23662,91.04011,OpenStreetMap way 1044527012,same,,Verified,outline 0 m from the mapped one
+pond,1044527013,unnamed pond,pond,Mudaffarganj North and South,23.23139,91.04569,OpenStreetMap way 1044527013,same,,Verified,outline 0 m from the mapped one
+pond,1044527014,unnamed pond,pond,Mudaffarganj North and South,23.23100,91.04569,OpenStreetMap way 1044527014,same,,Verified,outline 0 m from the mapped one
+pond,1118499071,unnamed pond,pond,Mudaffarganj North and South,23.21500,91.05163,OpenStreetMap way 1118499071,same,,Verified,outline 0 m from the mapped one
+pond,1353083218,unnamed pond,pond,Kandirpar,23.23707,91.08952,OpenStreetMap way 1353083218,same,,Verified,outline 0 m from the mapped one
+pond,361659749,"Jagannath Dighi, Laksam",pond,Laksam Municipality,23.23757,91.12109,OpenStreetMap way 361659749,same,,Verified,outline 0 m from the mapped one
+pond,432341710,unnamed pond,pond,Laksam Municipality,23.23565,91.11188,OpenStreetMap way 432341710,same,,Verified,outline 0 m from the mapped one
+pond,432342226,unnamed pond,pond,Laksam Municipality,23.23576,91.11472,OpenStreetMap way 432342226,same,,Verified,outline 0 m from the mapped one
+pond,432343736,unnamed pond,pond,Laksam Municipality,23.23041,91.11557,OpenStreetMap way 432343736,same,,Verified,outline 0 m from the mapped one
+pond,432345071,unnamed pond,pond,Laksam Municipality,23.22956,91.11275,OpenStreetMap way 432345071,same,,Verified,outline 0 m from the mapped one
+pond,542083192,unnamed pond,pond,Laksam Municipality,23.23798,91.12259,OpenStreetMap way 542083192,same,,Verified,outline 0 m from the mapped one
+pond,1044267768,unnamed pond,pond,Laksam Municipality,23.23383,91.12258,OpenStreetMap way 1044267768,same,,Verified,outline 0 m from the mapped one
+pond,1044267771,unnamed pond,pond,Laksam Municipality,23.22931,91.11958,OpenStreetMap way 1044267771,same,,Verified,outline 0 m from the mapped one
+pond,1044267772,unnamed pond,pond,Laksam Municipality,23.24026,91.12892,OpenStreetMap way 1044267772,same,,Verified,outline 0 m from the mapped one
+pond,1044267773,unnamed pond,pond,Laksam Municipality,23.23287,91.12090,OpenStreetMap way 1044267773,same,,Verified,outline 0 m from the mapped one
+pond,1044267774,unnamed pond,pond,Gobindapur,23.22222,91.10793,OpenStreetMap way 1044267774,same,,Verified,outline 0 m from the mapped one
+pond,1044413270,unnamed pond,pond,Laksam Municipality,23.24532,91.13724,OpenStreetMap way 1044413270,same,,Verified,outline 0 m from the mapped one
+pond,1307170570,unnamed pond,pond,Laksam Municipality,23.23039,91.11273,OpenStreetMap way 1307170570,same,,Verified,outline 0 m from the mapped one
+pond,1353899079,unnamed pond,pond,Laksam Municipality,23.24280,91.12346,OpenStreetMap way 1353899079,same,,Verified,outline 0 m from the mapped one
+pond,1353899080,unnamed pond,pond,Laksam Municipality,23.24473,91.12283,OpenStreetMap way 1353899080,same,,Verified,outline 0 m from the mapped one
+pond,1353899081,unnamed pond,pond,Laksam Municipality,23.24388,91.12305,OpenStreetMap way 1353899081,same,,Verified,outline 0 m from the mapped one
+pond,549506764,unnamed pond,pond,Laksam East,23.22383,91.17104,OpenStreetMap way 549506764,same,,Verified,outline 0 m from the mapped one
+pond,549506765,unnamed pond,pond,Laksam East,23.22463,91.17222,OpenStreetMap way 549506765,same,,Verified,outline 0 m from the mapped one
+pond,549506766,unnamed pond,pond,Laksam East,23.22496,91.17290,OpenStreetMap way 549506766,same,,Verified,outline 0 m from the mapped one
+pond,549506768,unnamed pond,pond,Laksam East,23.23063,91.17314,OpenStreetMap way 549506768,same,,Verified,outline 0 m from the mapped one
+pond,549506769,unnamed pond,pond,Laksam East,23.23100,91.17283,OpenStreetMap way 549506769,same,,Verified,outline 0 m from the mapped one
+pond,549506770,unnamed pond,pond,Laksam East,23.23086,91.17225,OpenStreetMap way 549506770,same,,Verified,outline 0 m from the mapped one
+pond,549509352,unnamed pond,pond,Laksam East,23.22159,91.17367,OpenStreetMap way 549509352,same,,Verified,outline 0 m from the mapped one
+pond,549509353,unnamed pond,pond,Laksam East,23.22179,91.17308,OpenStreetMap way 549509353,same,,Verified,outline 0 m from the mapped one
+pond,549509354,unnamed pond,pond,Laksam East,23.22242,91.17356,OpenStreetMap way 549509354,same,,Verified,outline 0 m from the mapped one
+pond,549509552,unnamed pond,pond,Laksam East,23.22474,91.16629,OpenStreetMap way 549509552,same,,Verified,outline 0 m from the mapped one
+pond,549509553,unnamed pond,pond,Laksam East,23.22518,91.16460,OpenStreetMap way 549509553,same,,Verified,outline 0 m from the mapped one
+pond,549509554,unnamed pond,pond,Laksam East,23.22675,91.16623,OpenStreetMap way 549509554,same,,Verified,outline 0 m from the mapped one
+pond,549509555,unnamed pond,pond,Laksam East,23.22856,91.16929,OpenStreetMap way 549509555,same,,Verified,outline 0 m from the mapped one
+pond,549509556,unnamed pond,pond,Laksam East,23.22605,91.16873,OpenStreetMap way 549509556,same,,Verified,outline 0 m from the mapped one
+pond,549509557,unnamed pond,pond,Laksam East,23.22372,91.16924,OpenStreetMap way 549509557,same,,Verified,outline 0 m from the mapped one
+pond,549509558,unnamed pond,pond,Laksam East,23.22194,91.17152,OpenStreetMap way 549509558,same,,Verified,outline 0 m from the mapped one
+pond,549509559,unnamed pond,pond,Laksam East,23.22270,91.17233,OpenStreetMap way 549509559,same,,Verified,outline 0 m from the mapped one
+pond,549512350,unnamed pond,pond,Laksam East,23.22933,91.16836,OpenStreetMap way 549512350,same,,Verified,outline 0 m from the mapped one
+pond,549512351,unnamed pond,pond,Laksam East,23.22795,91.17122,OpenStreetMap way 549512351,same,,Verified,outline 0 m from the mapped one
+pond,550019657,unnamed pond,pond,Laksam East,23.24154,91.15251,OpenStreetMap way 550019657,same,,Verified,outline 0 m from the mapped one
+pond,550019658,unnamed pond,pond,Laksam East,23.24512,91.15319,OpenStreetMap way 550019658,same,,Verified,outline 0 m from the mapped one
+pond,550019662,unnamed pond,pond,Laksam East,23.24510,91.15054,OpenStreetMap way 550019662,same,,Verified,outline 0 m from the mapped one
+pond,550019663,unnamed pond,pond,Laksam East,23.24464,91.15092,OpenStreetMap way 550019663,same,,Verified,outline 0 m from the mapped one
+pond,550019664,unnamed pond,pond,Laksam East,23.24378,91.15062,OpenStreetMap way 550019664,same,,Verified,outline 0 m from the mapped one
+pond,550019665,unnamed pond,pond,Laksam East,23.24444,91.14929,OpenStreetMap way 550019665,same,,Verified,outline 0 m from the mapped one
+pond,550019666,unnamed pond,pond,Laksam East,23.24469,91.14827,OpenStreetMap way 550019666,same,,Verified,outline 0 m from the mapped one
+pond,550019667,unnamed pond,pond,Laksam East,23.24323,91.14755,OpenStreetMap way 550019667,same,,Verified,outline 0 m from the mapped one
+pond,550019668,unnamed pond,pond,Laksam East,23.24343,91.14784,OpenStreetMap way 550019668,same,,Verified,outline 0 m from the mapped one
+pond,550019670,unnamed pond,pond,Laksam Municipality,23.24232,91.14367,OpenStreetMap way 550019670,same,,Verified,outline 0 m from the mapped one
+pond,550036751,unnamed pond,pond,Laksam East,23.23504,91.17173,OpenStreetMap way 550036751,same,,Verified,outline 0 m from the mapped one
+pond,550036752,unnamed pond,pond,Laksam East,23.23568,91.17278,OpenStreetMap way 550036752,same,,Verified,outline 0 m from the mapped one
+pond,550036753,unnamed pond,pond,Laksam East,23.23526,91.16900,OpenStreetMap way 550036753,same,,Verified,outline 0 m from the mapped one
+pond,550036754,unnamed pond,pond,Laksam East,23.23695,91.16752,OpenStreetMap way 550036754,same,,Verified,outline 0 m from the mapped one
+pond,550036755,unnamed pond,pond,Laksam East,23.23465,91.16665,OpenStreetMap way 550036755,same,,Verified,outline 0 m from the mapped one
+pond,550036756,unnamed pond,pond,Laksam East,23.23635,91.16600,OpenStreetMap way 550036756,same,,Verified,outline 0 m from the mapped one
+pond,550036757,unnamed pond,pond,Laksam East,23.23849,91.16861,OpenStreetMap way 550036757,same,,Verified,outline 0 m from the mapped one
+pond,550036758,unnamed pond,pond,Laksam East,23.23883,91.17003,OpenStreetMap way 550036758,same,,Verified,outline 0 m from the mapped one
+pond,550045318,unnamed pond,pond,Laksam East,23.24056,91.16609,OpenStreetMap way 550045318,same,,Verified,outline 0 m from the mapped one
+pond,550060260,unnamed pond,pond,Laksam East,23.24288,91.15498,OpenStreetMap way 550060260,same,,Verified,outline 0 m from the mapped one
+pond,550060261,unnamed pond,pond,Laksam East,23.24354,91.15362,OpenStreetMap way 550060261,same,,Verified,outline 0 m from the mapped one
+pond,550060262,unnamed pond,pond,Laksam East,23.24367,91.15432,OpenStreetMap way 550060262,same,,Verified,outline 0 m from the mapped one
+pond,550060263,unnamed pond,pond,Laksam East,23.24439,91.15465,OpenStreetMap way 550060263,same,,Verified,outline 0 m from the mapped one
+pond,550060264,unnamed pond,pond,Laksam East,23.24481,91.15425,OpenStreetMap way 550060264,same,,Verified,outline 0 m from the mapped one
+pond,550060754,unnamed pond,pond,Laksam East,23.24499,91.15921,OpenStreetMap way 550060754,same,,Verified,outline 0 m from the mapped one
+pond,656420920,unnamed pond,pond,Laksam East,23.22841,91.16616,OpenStreetMap way 656420920,same,,Verified,outline 0 m from the mapped one
+pond,656420921,unnamed pond,pond,Laksam East,23.22806,91.16635,OpenStreetMap way 656420921,same,,Verified,outline 0 m from the mapped one
+pond,656420922,unnamed pond,pond,Laksam East,23.22776,91.16616,OpenStreetMap way 656420922,same,,Verified,outline 0 m from the mapped one
+pond,656420923,unnamed pond,pond,Laksam East,23.22748,91.16807,OpenStreetMap way 656420923,same,,Verified,outline 0 m from the mapped one
+pond,656420924,unnamed pond,pond,Laksam East,23.22745,91.16781,OpenStreetMap way 656420924,same,,Verified,outline 0 m from the mapped one
+pond,656420925,unnamed pond,pond,Laksam East,23.22744,91.16737,OpenStreetMap way 656420925,same,,Verified,outline 0 m from the mapped one
+pond,656420926,unnamed pond,pond,Laksam East,23.22157,91.16660,OpenStreetMap way 656420926,same,,Verified,outline 0 m from the mapped one
+pond,656420927,unnamed pond,pond,Laksam East,23.22139,91.16599,OpenStreetMap way 656420927,same,,Verified,outline 0 m from the mapped one
+pond,656420928,unnamed pond,pond,Laksam East,23.22166,91.16947,OpenStreetMap way 656420928,same,,Verified,outline 0 m from the mapped one
+pond,656420929,unnamed pond,pond,Laksam East,23.22157,91.16856,OpenStreetMap way 656420929,same,,Verified,outline 0 m from the mapped one
+pond,656420930,unnamed pond,pond,Laksam East,23.22193,91.16702,OpenStreetMap way 656420930,same,,Verified,outline 0 m from the mapped one
+pond,656420931,unnamed pond,pond,Laksam East,23.22480,91.16783,OpenStreetMap way 656420931,same,,Verified,outline 0 m from the mapped one
+pond,656420932,unnamed pond,pond,Laksam East,23.22482,91.16695,OpenStreetMap way 656420932,same,,Verified,outline 0 m from the mapped one
+pond,656420933,unnamed pond,pond,Laksam East,23.22550,91.16786,OpenStreetMap way 656420933,same,,Verified,outline 0 m from the mapped one
+pond,656420934,unnamed pond,pond,Laksam East,23.22550,91.16721,OpenStreetMap way 656420934,same,,Verified,outline 0 m from the mapped one
+pond,656420935,unnamed pond,pond,Laksam East,23.22597,91.16730,OpenStreetMap way 656420935,same,,Verified,outline 0 m from the mapped one
+pond,656450555,unnamed pond,pond,Laksam East,23.24323,91.17511,OpenStreetMap way 656450555,same,,Verified,outline 0 m from the mapped one
+pond,656450556,unnamed pond,pond,Laksam East,23.24474,91.16759,OpenStreetMap way 656450556,same,,Verified,outline 0 m from the mapped one
+pond,656450557,unnamed pond,pond,Laksam East,23.24290,91.16674,OpenStreetMap way 656450557,same,,Verified,outline 0 m from the mapped one
+pond,656450558,unnamed pond,pond,Laksam East,23.24207,91.16608,OpenStreetMap way 656450558,same,,Verified,outline 0 m from the mapped one
+pond,656450559,unnamed pond,pond,Laksam East,23.24157,91.16839,OpenStreetMap way 656450559,same,,Verified,outline 0 m from the mapped one
+pond,656450560,unnamed pond,pond,Laksam East,23.24157,91.16738,OpenStreetMap way 656450560,same,,Verified,outline 0 m from the mapped one
+pond,656450561,unnamed pond,pond,Laksam East,23.24302,91.16798,OpenStreetMap way 656450561,same,,Verified,outline 0 m from the mapped one
+pond,656451726,unnamed pond,pond,Laksam East,23.24498,91.16112,OpenStreetMap way 656451726,same,,Verified,outline 0 m from the mapped one
+pond,656451727,unnamed pond,pond,Laksam East,23.24501,91.16078,OpenStreetMap way 656451727,same,,Verified,outline 0 m from the mapped one
+pond,656451728,unnamed pond,pond,Laksam East,23.24443,91.16207,OpenStreetMap way 656451728,same,,Verified,outline 0 m from the mapped one
+pond,656451729,unnamed pond,pond,Laksam East,23.24155,91.16363,OpenStreetMap way 656451729,same,,Verified,outline 0 m from the mapped one
+pond,656451731,unnamed pond,pond,Laksam East,23.24376,91.16203,OpenStreetMap way 656451731,same,,Verified,outline 0 m from the mapped one
+pond,656451732,unnamed pond,pond,Laksam East,23.24418,91.16283,OpenStreetMap way 656451732,same,,Verified,outline 0 m from the mapped one
+pond,656451734,unnamed pond,pond,Laksam East,23.24490,91.16289,OpenStreetMap way 656451734,same,,Verified,outline 0 m from the mapped one
+pond,656451737,unnamed pond,pond,Laksam East,23.24299,91.16015,OpenStreetMap way 656451737,same,,Verified,outline 0 m from the mapped one
+pond,656451738,unnamed pond,pond,Laksam East,23.24292,91.15964,OpenStreetMap way 656451738,same,,Verified,outline 0 m from the mapped one
+pond,656451739,unnamed pond,pond,Laksam East,23.24248,91.15966,OpenStreetMap way 656451739,same,,Verified,outline 0 m from the mapped one
+pond,656451740,unnamed pond,pond,Laksam East,23.24169,91.15992,OpenStreetMap way 656451740,same,,Verified,outline 0 m from the mapped one
+pond,656451741,unnamed pond,pond,Laksam East,23.24171,91.15922,OpenStreetMap way 656451741,same,,Verified,outline 0 m from the mapped one
+pond,656451742,unnamed pond,pond,Laksam East,23.24151,91.15798,OpenStreetMap way 656451742,same,,Verified,outline 0 m from the mapped one
+pond,656451743,unnamed pond,pond,Laksam East,23.24365,91.15521,OpenStreetMap way 656451743,same,,Verified,outline 0 m from the mapped one
+pond,656453661,unnamed pond,pond,Laksam East,23.24208,91.15799,OpenStreetMap way 656453661,same,,Verified,outline 0 m from the mapped one
+pond,656453663,unnamed pond,pond,Laksam East,23.24267,91.15617,OpenStreetMap way 656453663,same,,Verified,outline 0 m from the mapped one
+pond,656453666,unnamed pond,pond,Laksam East,23.24203,91.16238,OpenStreetMap way 656453666,same,,Verified,outline 0 m from the mapped one
+pond,656453667,unnamed pond,pond,Laksam East,23.24286,91.16075,OpenStreetMap way 656453667,same,,Verified,outline 0 m from the mapped one
+pond,656454547,unnamed pond,pond,Laksam East,23.24171,91.15447,OpenStreetMap way 656454547,same,,Verified,outline 0 m from the mapped one
+pond,656455270,unnamed pond,pond,Laksam East,23.24438,91.15572,OpenStreetMap way 656455270,same,,Verified,outline 0 m from the mapped one
+pond,1044413275,unnamed pond,pond,Laksam East,23.24032,91.15189,OpenStreetMap way 1044413275,same,,Verified,outline 0 m from the mapped one
+pond,1044413277,unnamed pond,pond,Laksam East,23.24095,91.15832,OpenStreetMap way 1044413277,same,,Verified,outline 0 m from the mapped one
+pond,1044413278,unnamed pond,pond,Laksam East,23.23783,91.16417,OpenStreetMap way 1044413278,same,,Verified,outline 0 m from the mapped one
+pond,549506767,unnamed pond,pond,Laksam East,23.22776,91.17552,OpenStreetMap way 549506767,same,,Verified,outline 0 m from the mapped one
+pond,549519521,unnamed pond,pond,Laksam East,23.22597,91.17644,OpenStreetMap way 549519521,same,,Verified,outline 0 m from the mapped one
+pond,549519522,unnamed pond,pond,Laksam East,23.22549,91.18005,OpenStreetMap way 549519522,same,,Verified,outline 0 m from the mapped one
+pond,656418922,unnamed pond,pond,Laksam East,23.22377,91.17779,OpenStreetMap way 656418922,same,,Verified,outline 0 m from the mapped one
+pond,656418923,unnamed pond,pond,Laksam East,23.22440,91.17644,OpenStreetMap way 656418923,same,,Verified,outline 0 m from the mapped one
+pond,656418924,unnamed pond,pond,Laksam East,23.22363,91.18046,OpenStreetMap way 656418924,same,,Verified,outline 0 m from the mapped one
+pond,656418925,unnamed pond,pond,Laksam East,23.22442,91.18003,OpenStreetMap way 656418925,same,,Verified,outline 0 m from the mapped one
+pond,656418926,unnamed pond,pond,Laksam East,23.22371,91.17998,OpenStreetMap way 656418926,same,,Verified,outline 0 m from the mapped one
+pond,656418927,unnamed pond,pond,Laksam East,23.22387,91.17857,OpenStreetMap way 656418927,same,,Verified,outline 0 m from the mapped one
+pond,656418928,unnamed pond,pond,Laksam East,23.22593,91.17727,OpenStreetMap way 656418928,same,,Verified,outline 0 m from the mapped one
+pond,656420919,unnamed pond,pond,Laksam East,23.22292,91.17531,OpenStreetMap way 656420919,same,,Verified,outline 0 m from the mapped one
+pond,656421077,unnamed pond,pond,Laksam East,23.22394,91.17547,OpenStreetMap way 656421077,same,,Verified,outline 0 m from the mapped one
+pond,1044526939,unnamed pond,pond,Mudaffarganj North and South,23.27065,91.04336,OpenStreetMap way 1044526939,same,,Verified,outline 0 m from the mapped one
+pond,1044526940,unnamed pond,pond,Mudaffarganj North and South,23.27042,91.04463,OpenStreetMap way 1044526940,same,,Verified,outline 0 m from the mapped one
+pond,1044526941,unnamed pond,pond,Mudaffarganj North and South,23.27162,91.04541,OpenStreetMap way 1044526941,same,,Verified,outline 0 m from the mapped one
+pond,1044526942,unnamed pond,pond,Mudaffarganj North and South,23.27174,91.04602,OpenStreetMap way 1044526942,same,,Verified,outline 0 m from the mapped one
+pond,1044526947,unnamed pond,pond,Mudaffarganj North and South,23.25162,91.04201,OpenStreetMap way 1044526947,same,,Verified,outline 0 m from the mapped one
+pond,1044526949,unnamed pond,pond,Mudaffarganj North and South,23.24765,91.04487,OpenStreetMap way 1044526949,same,,Verified,outline 0 m from the mapped one
+pond,1044526950,unnamed pond,pond,Mudaffarganj North and South,23.24688,91.04488,OpenStreetMap way 1044526950,same,,Verified,outline 0 m from the mapped one
+pond,1044526956,unnamed pond,pond,Mudaffarganj North and South,23.24562,91.04796,OpenStreetMap way 1044526956,same,,Verified,outline 0 m from the mapped one
+pond,1044526976,unnamed pond,pond,Mudaffarganj North and South,23.24631,91.04930,OpenStreetMap way 1044526976,same,,Verified,outline 0 m from the mapped one
+pond,550024093,unnamed pond,pond,Laksam Municipality,23.25832,91.13744,OpenStreetMap way 550024093,same,,Verified,outline 0 m from the mapped one
+pond,550024094,unnamed pond,pond,Laksam Municipality,23.25788,91.13769,OpenStreetMap way 550024094,same,,Verified,outline 0 m from the mapped one
+pond,550024095,unnamed pond,pond,Laksam Municipality,23.25570,91.13292,OpenStreetMap way 550024095,same,,Verified,outline 0 m from the mapped one
+pond,550024096,unnamed pond,pond,Laksam Municipality,23.25523,91.13306,OpenStreetMap way 550024096,same,,Verified,outline 0 m from the mapped one
+pond,550024100,unnamed pond,pond,Laksam Municipality,23.25361,91.13783,OpenStreetMap way 550024100,same,,Verified,outline 0 m from the mapped one
+pond,550024101,unnamed pond,pond,Laksam Municipality,23.25287,91.13476,OpenStreetMap way 550024101,same,,Verified,outline 0 m from the mapped one
+pond,550024102,unnamed pond,pond,Laksam Municipality,23.25505,91.13584,OpenStreetMap way 550024102,same,,Verified,outline 0 m from the mapped one
+pond,550024103,unnamed pond,pond,Laksam Municipality,23.25503,91.13534,OpenStreetMap way 550024103,same,,Verified,outline 0 m from the mapped one
+pond,550024104,unnamed pond,pond,Laksam Municipality,23.25508,91.13451,OpenStreetMap way 550024104,same,,Verified,outline 0 m from the mapped one
+pond,550024105,unnamed pond,pond,Laksam Municipality,23.25511,91.13490,OpenStreetMap way 550024105,same,,Verified,outline 0 m from the mapped one
+pond,550024106,unnamed pond,pond,Laksam Municipality,23.25571,91.13490,OpenStreetMap way 550024106,same,,Verified,outline 0 m from the mapped one
+pond,550024107,unnamed pond,pond,Laksam Municipality,23.25725,91.13532,OpenStreetMap way 550024107,same,,Verified,outline 0 m from the mapped one
+pond,550024478,unnamed pond,pond,Laksam Municipality,23.25710,91.13695,OpenStreetMap way 550024478,same,,Verified,outline 0 m from the mapped one
+pond,550024481,unnamed pond,pond,Laksam Municipality,23.25692,91.13747,OpenStreetMap way 550024481,same,,Verified,outline 0 m from the mapped one
+pond,550024500,unnamed pond,pond,Laksam Municipality,23.25339,91.13713,OpenStreetMap way 550024500,same,,Verified,outline 0 m from the mapped one
+pond,550024860,unnamed pond,pond,Laksam Municipality,23.26068,91.13885,OpenStreetMap way 550024860,same,,Verified,outline 0 m from the mapped one
+pond,550024862,unnamed pond,pond,Laksam Municipality,23.25435,91.13619,OpenStreetMap way 550024862,same,,Verified,outline 0 m from the mapped one
+pond,550024916,unnamed pond,pond,Laksam Municipality,23.25940,91.13959,OpenStreetMap way 550024916,same,,Verified,outline 0 m from the mapped one
+pond,550024917,unnamed pond,pond,Laksam Municipality,23.25962,91.14002,OpenStreetMap way 550024917,same,,Verified,outline 0 m from the mapped one
+pond,550024918,unnamed pond,pond,Laksam Municipality,23.25987,91.13983,OpenStreetMap way 550024918,same,,Verified,outline 0 m from the mapped one
+pond,550031346,unnamed pond,pond,Laksam Municipality,23.26232,91.13811,OpenStreetMap way 550031346,same,,Verified,outline 0 m from the mapped one
+pond,550031356,unnamed pond,pond,Laksam Municipality,23.26409,91.13198,OpenStreetMap way 550031356,same,,Verified,outline 0 m from the mapped one
+pond,550032364,unnamed pond,pond,Laksam Municipality,23.26237,91.13239,OpenStreetMap way 550032364,same,,Verified,outline 0 m from the mapped one
+pond,550033355,unnamed pond,pond,Laksam Municipality,23.25589,91.13398,OpenStreetMap way 550033355,same,,Verified,outline 0 m from the mapped one
+pond,550033356,unnamed pond,pond,Laksam Municipality,23.25623,91.13635,OpenStreetMap way 550033356,same,,Verified,outline 0 m from the mapped one
+pond,550033357,unnamed pond,pond,Laksam Municipality,23.25363,91.13959,OpenStreetMap way 550033357,same,,Verified,outline 0 m from the mapped one
+pond,550033358,unnamed pond,pond,Laksam Municipality,23.25906,91.13804,OpenStreetMap way 550033358,same,,Verified,outline 0 m from the mapped one
+pond,550033467,unnamed pond,pond,Laksam Municipality,23.25164,91.13833,OpenStreetMap way 550033467,same,,Verified,outline 0 m from the mapped one
+pond,550033469,unnamed pond,pond,Laksam Municipality,23.26116,91.13378,OpenStreetMap way 550033469,same,,Verified,outline 0 m from the mapped one
+pond,550034172,unnamed pond,pond,Laksam Municipality,23.26306,91.13324,OpenStreetMap way 550034172,same,,Verified,outline 0 m from the mapped one
+pond,550034174,unnamed pond,pond,Laksam Municipality,23.26277,91.13321,OpenStreetMap way 550034174,same,,Verified,outline 0 m from the mapped one
+pond,550035015,unnamed pond,pond,Laksam Municipality,23.26068,91.13958,OpenStreetMap way 550035015,same,,Verified,outline 0 m from the mapped one
+pond,550083730,unnamed pond,pond,Bakoi,23.28023,91.11284,OpenStreetMap way 550083730,same,,Verified,outline 0 m from the mapped one
+pond,550083731,unnamed pond,pond,Bakoi,23.27855,91.11286,OpenStreetMap way 550083731,same,,Verified,outline 0 m from the mapped one
+pond,550083732,unnamed pond,pond,Bakoi,23.27953,91.11378,OpenStreetMap way 550083732,same,,Verified,outline 0 m from the mapped one
+pond,550083733,unnamed pond,pond,Bakoi,23.27912,91.11426,OpenStreetMap way 550083733,same,,Verified,outline 0 m from the mapped one
+pond,550083734,unnamed pond,pond,Bakoi,23.27968,91.11577,OpenStreetMap way 550083734,same,,Verified,outline 0 m from the mapped one
+pond,550083735,unnamed pond,pond,Bakoi,23.27780,91.11598,OpenStreetMap way 550083735,same,,Verified,outline 0 m from the mapped one
+pond,550083736,unnamed pond,pond,Bakoi,23.27712,91.11427,OpenStreetMap way 550083736,same,,Verified,outline 0 m from the mapped one
+pond,550083737,unnamed pond,pond,Bakoi,23.27533,91.11530,OpenStreetMap way 550083737,same,,Verified,outline 0 m from the mapped one
+pond,550083738,unnamed pond,pond,Bakoi,23.27483,91.11418,OpenStreetMap way 550083738,same,,Verified,outline 0 m from the mapped one
+pond,550083739,unnamed pond,pond,Bakoi,23.27340,91.11363,OpenStreetMap way 550083739,same,,Verified,outline 0 m from the mapped one
+pond,550083740,unnamed pond,pond,Bakoi,23.27286,91.11486,OpenStreetMap way 550083740,same,,Verified,outline 0 m from the mapped one
+pond,550083741,unnamed pond,pond,Kandirpar,23.27242,91.11017,OpenStreetMap way 550083741,same,,Verified,outline 0 m from the mapped one
+pond,550083742,unnamed pond,pond,Bakoi,23.27234,91.11563,OpenStreetMap way 550083742,same,,Verified,outline 0 m from the mapped one
+pond,550083749,unnamed pond,pond,Bakoi,23.27302,91.11745,OpenStreetMap way 550083749,same,,Verified,outline 0 m from the mapped one
+pond,656905074,unnamed pond,pond,Laksam Municipality,23.25833,91.13611,OpenStreetMap way 656905074,same,,Verified,outline 0 m from the mapped one
+pond,657136117,unnamed pond,pond,Laksam Municipality,23.26236,91.13862,OpenStreetMap way 657136117,same,,Verified,outline 0 m from the mapped one
+pond,657136118,unnamed pond,pond,Laksam Municipality,23.26306,91.13879,OpenStreetMap way 657136118,same,,Verified,outline 0 m from the mapped one
+pond,657136126,unnamed pond,pond,Laksam Municipality,23.26350,91.13953,OpenStreetMap way 657136126,same,,Verified,outline 0 m from the mapped one
+pond,657136130,unnamed pond,pond,Laksam Municipality,23.26206,91.13979,OpenStreetMap way 657136130,same,,Verified,outline 0 m from the mapped one
+pond,657137476,unnamed pond,pond,Laksam Municipality,23.26192,91.12437,OpenStreetMap way 657137476,same,,Verified,outline 0 m from the mapped one
+pond,657137477,unnamed pond,pond,Laksam Municipality,23.26272,91.12369,OpenStreetMap way 657137477,same,,Verified,outline 0 m from the mapped one
+pond,657137478,unnamed pond,pond,Laksam Municipality,23.26134,91.12349,OpenStreetMap way 657137478,same,,Verified,outline 0 m from the mapped one
+pond,657137479,unnamed pond,pond,Laksam Municipality,23.26245,91.12288,OpenStreetMap way 657137479,same,,Verified,outline 0 m from the mapped one
+pond,657137480,unnamed pond,pond,Laksam Municipality,23.26379,91.12389,OpenStreetMap way 657137480,same,,Verified,outline 0 m from the mapped one
+pond,657137481,unnamed pond,pond,Laksam Municipality,23.26497,91.12480,OpenStreetMap way 657137481,same,,Verified,outline 0 m from the mapped one
+pond,657143738,unnamed pond,pond,Kandirpar,23.27016,91.11006,OpenStreetMap way 657143738,same,,Verified,outline 0 m from the mapped one
+pond,657143740,unnamed pond,pond,Kandirpar,23.26928,91.11000,OpenStreetMap way 657143740,same,,Verified,outline 0 m from the mapped one
+pond,657143742,unnamed pond,pond,Kandirpar,23.26867,91.11570,OpenStreetMap way 657143742,same,,Verified,outline 0 m from the mapped one
+pond,657143748,unnamed pond,pond,Kandirpar,23.26355,91.11067,OpenStreetMap way 657143748,same,,Verified,outline 0 m from the mapped one
+pond,657143749,unnamed pond,pond,Kandirpar,23.26310,91.11230,OpenStreetMap way 657143749,same,,Verified,outline 0 m from the mapped one
+pond,657143750,unnamed pond,pond,Kandirpar,23.26347,91.11407,OpenStreetMap way 657143750,same,,Verified,outline 0 m from the mapped one
+pond,657143751,unnamed pond,pond,Kandirpar,23.26283,91.11288,OpenStreetMap way 657143751,same,,Verified,outline 0 m from the mapped one
+pond,657143752,unnamed pond,pond,Kandirpar,23.26269,91.11096,OpenStreetMap way 657143752,same,,Verified,outline 0 m from the mapped one
+pond,657143754,unnamed pond,pond,Kandirpar,23.26635,91.11368,OpenStreetMap way 657143754,same,,Verified,outline 0 m from the mapped one
+pond,657143756,unnamed pond,pond,Kandirpar,23.26461,91.11287,OpenStreetMap way 657143756,same,,Verified,outline 0 m from the mapped one
+pond,657143757,unnamed pond,pond,Kandirpar,23.26398,91.11299,OpenStreetMap way 657143757,same,,Verified,outline 0 m from the mapped one
+pond,657143759,unnamed pond,pond,Kandirpar,23.26398,91.11115,OpenStreetMap way 657143759,same,,Verified,outline 0 m from the mapped one
+pond,657143763,unnamed pond,pond,Kandirpar,23.26475,91.11055,OpenStreetMap way 657143763,same,,Verified,outline 0 m from the mapped one
+pond,657143764,unnamed pond,pond,Kandirpar,23.26495,91.11035,OpenStreetMap way 657143764,same,,Verified,outline 0 m from the mapped one
+pond,657143766,unnamed pond,pond,Kandirpar,23.26649,91.11044,OpenStreetMap way 657143766,same,,Verified,outline 0 m from the mapped one
+pond,657143768,unnamed pond,pond,Kandirpar,23.26461,91.11021,OpenStreetMap way 657143768,same,,Verified,outline 0 m from the mapped one
+pond,657143770,unnamed pond,pond,Kandirpar,23.26457,91.10967,OpenStreetMap way 657143770,same,,Verified,outline 0 m from the mapped one
+pond,657143772,unnamed pond,pond,Kandirpar,23.26516,91.11086,OpenStreetMap way 657143772,same,,Verified,outline 0 m from the mapped one
+pond,657143774,unnamed pond,pond,Kandirpar,23.26582,91.11084,OpenStreetMap way 657143774,same,,Verified,outline 0 m from the mapped one
+pond,657143776,unnamed pond,pond,Kandirpar,23.26597,91.11253,OpenStreetMap way 657143776,same,,Verified,outline 0 m from the mapped one
+pond,657143777,unnamed pond,pond,Kandirpar,23.26587,91.11365,OpenStreetMap way 657143777,same,,Verified,outline 0 m from the mapped one
+pond,657143780,unnamed pond,pond,Kandirpar,23.26598,91.11328,OpenStreetMap way 657143780,same,,Verified,outline 0 m from the mapped one
+pond,657143782,unnamed pond,pond,Kandirpar,23.26590,91.11594,OpenStreetMap way 657143782,same,,Verified,outline 0 m from the mapped one
+pond,657143783,unnamed pond,pond,Kandirpar,23.26651,91.11707,OpenStreetMap way 657143783,same,,Verified,outline 0 m from the mapped one
+pond,657143785,unnamed pond,pond,Laksam Municipality,23.26538,91.11707,OpenStreetMap way 657143785,same,,Verified,outline 0 m from the mapped one
+pond,657143786,unnamed pond,pond,Laksam Municipality,23.26219,91.12058,OpenStreetMap way 657143786,same,,Verified,outline 0 m from the mapped one
+pond,657150217,unnamed pond,pond,Kandirpar,23.26922,91.11296,OpenStreetMap way 657150217,same,,Verified,outline 0 m from the mapped one
+pond,660869325,unnamed pond,pond,Laksam Municipality,23.25282,91.12275,OpenStreetMap way 660869325,same,,Verified,outline 0 m from the mapped one
+pond,660869327,unnamed pond,pond,Laksam Municipality,23.25098,91.12273,OpenStreetMap way 660869327,same,,Verified,outline 0 m from the mapped one
+pond,1044413271,unnamed pond,pond,Laksam Municipality,23.24656,91.13704,OpenStreetMap way 1044413271,same,,Verified,outline 0 m from the mapped one
+pond,1352298261,unnamed pond,pond,Laksam Municipality,23.25544,91.12484,OpenStreetMap way 1352298261,same,,Verified,outline 0 m from the mapped one
+pond,1352298262,unnamed pond,pond,Laksam Municipality,23.25700,91.12525,OpenStreetMap way 1352298262,same,,Verified,outline 0 m from the mapped one
+pond,1353899078,unnamed pond,pond,Laksam Municipality,23.25142,91.12398,OpenStreetMap way 1353899078,same,,Verified,outline 0 m from the mapped one
+pond,1353936630,unnamed pond,pond,Laksam Municipality,23.25374,91.12478,OpenStreetMap way 1353936630,same,,Verified,outline 0 m from the mapped one
+pond,550019653,unnamed pond,pond,Laksam Municipality,23.25127,91.14674,OpenStreetMap way 550019653,same,,Verified,outline 0 m from the mapped one
+pond,550019654,unnamed pond,pond,Laksam Municipality,23.25041,91.14579,OpenStreetMap way 550019654,same,,Verified,outline 0 m from the mapped one
+pond,550019655,unnamed pond,pond,Laksam Municipality,23.25032,91.14418,OpenStreetMap way 550019655,same,,Verified,outline 0 m from the mapped one
+pond,550019656,unnamed pond,pond,Laksam Municipality,23.24996,91.14310,OpenStreetMap way 550019656,same,,Verified,outline 0 m from the mapped one
+pond,550019659,unnamed pond,pond,Laksam East,23.24612,91.15318,OpenStreetMap way 550019659,same,,Verified,outline 0 m from the mapped one
+pond,550019660,unnamed pond,pond,Laksam East,23.24569,91.15223,OpenStreetMap way 550019660,same,,Verified,outline 0 m from the mapped one
+pond,550019661,unnamed pond,pond,Laksam East,23.24597,91.15223,OpenStreetMap way 550019661,same,,Verified,outline 0 m from the mapped one
+pond,550024097,unnamed pond,pond,Laksam Municipality,23.25171,91.14218,OpenStreetMap way 550024097,same,,Verified,outline 0 m from the mapped one
+pond,550024098,unnamed pond,pond,Laksam Municipality,23.25450,91.14250,OpenStreetMap way 550024098,same,,Verified,outline 0 m from the mapped one
+pond,550024099,unnamed pond,pond,Laksam Municipality,23.25339,91.14137,OpenStreetMap way 550024099,same,,Verified,outline 0 m from the mapped one
+pond,550024493,unnamed pond,pond,Laksam Municipality,23.25673,91.14019,OpenStreetMap way 550024493,same,,Verified,outline 0 m from the mapped one
+pond,550024495,unnamed pond,pond,Laksam Municipality,23.25791,91.14049,OpenStreetMap way 550024495,same,,Verified,outline 0 m from the mapped one
+pond,550024497,unnamed pond,pond,Laksam Municipality,23.25891,91.14138,OpenStreetMap way 550024497,same,,Verified,outline 0 m from the mapped one
+pond,550024499,unnamed pond,pond,Laksam Municipality,23.25919,91.14070,OpenStreetMap way 550024499,same,,Verified,outline 0 m from the mapped one
+pond,550029484,unnamed pond,pond,Laksam Municipality,23.25236,91.14885,OpenStreetMap way 550029484,same,,Verified,outline 0 m from the mapped one
+pond,550029486,unnamed pond,pond,Laksam Municipality,23.25279,91.14642,OpenStreetMap way 550029486,same,,Verified,outline 0 m from the mapped one
+pond,550029489,unnamed pond,pond,Laksam Municipality,23.25241,91.14474,OpenStreetMap way 550029489,same,,Verified,outline 0 m from the mapped one
+pond,550029491,unnamed pond,pond,Laksam Municipality,23.25214,91.14414,OpenStreetMap way 550029491,same,,Verified,outline 0 m from the mapped one
+pond,550029493,unnamed pond,pond,Laksam Municipality,23.25152,91.14381,OpenStreetMap way 550029493,same,,Verified,outline 0 m from the mapped one
+pond,550031335,unnamed pond,pond,Laksam Municipality,23.26254,91.14251,OpenStreetMap way 550031335,same,,Verified,outline 0 m from the mapped one
+pond,550031338,unnamed pond,pond,Laksam Municipality,23.26311,91.14025,OpenStreetMap way 550031338,same,,Verified,outline 0 m from the mapped one
+pond,550031349,unnamed pond,pond,Laksam Municipality,23.26470,91.14050,OpenStreetMap way 550031349,same,,Verified,outline 0 m from the mapped one
+pond,550031351,unnamed pond,pond,Laksam Municipality,23.26337,91.14057,OpenStreetMap way 550031351,same,,Verified,outline 0 m from the mapped one
+pond,550033365,unnamed pond,pond,Laksam Municipality,23.26141,91.14249,OpenStreetMap way 550033365,same,,Verified,outline 0 m from the mapped one
+pond,550035016,unnamed pond,pond,Laksam Municipality,23.26014,91.14080,OpenStreetMap way 550035016,same,,Verified,outline 0 m from the mapped one
+pond,550060265,unnamed pond,pond,Laksam East,23.24584,91.15485,OpenStreetMap way 550060265,same,,Verified,outline 0 m from the mapped one
+pond,550060267,unnamed pond,pond,Laksam East,23.24692,91.15644,OpenStreetMap way 550060267,same,,Verified,outline 0 m from the mapped one
+pond,550060269,unnamed pond,pond,Laksam East,23.24765,91.15621,OpenStreetMap way 550060269,same,,Verified,outline 0 m from the mapped one
+pond,550060755,unnamed pond,pond,Laksam East,23.24582,91.15898,OpenStreetMap way 550060755,same,,Verified,outline 0 m from the mapped one
+pond,550079571,unnamed pond,pond,Laksam Municipality,23.26402,91.14430,OpenStreetMap way 550079571,same,,Verified,outline 0 m from the mapped one
+pond,550079574,unnamed pond,pond,Laksam Municipality,23.26320,91.14309,OpenStreetMap way 550079574,same,,Verified,outline 0 m from the mapped one
+pond,550079575,unnamed pond,pond,Laksam Municipality,23.26206,91.14274,OpenStreetMap way 550079575,same,,Verified,outline 0 m from the mapped one
+pond,656451730,unnamed pond,pond,Laksam East,23.24727,91.16157,OpenStreetMap way 656451730,same,,Verified,outline 0 m from the mapped one
+pond,656451733,unnamed pond,pond,Laksam East,23.24533,91.16208,OpenStreetMap way 656451733,same,,Verified,outline 0 m from the mapped one
+pond,656451735,unnamed pond,pond,Laksam East,23.24590,91.16022,OpenStreetMap way 656451735,same,,Verified,outline 0 m from the mapped one
+pond,656451744,unnamed pond,pond,Laksam East,23.24569,91.15563,OpenStreetMap way 656451744,same,,Verified,outline 0 m from the mapped one
+pond,656453649,unnamed pond,pond,Laksam East,23.24980,91.16149,OpenStreetMap way 656453649,same,,Verified,outline 0 m from the mapped one
+pond,656453650,unnamed pond,pond,Laksam East,23.24945,91.16157,OpenStreetMap way 656453650,same,,Verified,outline 0 m from the mapped one
+pond,656453670,unnamed pond,pond,Laksam East,23.24901,91.16286,OpenStreetMap way 656453670,same,,Verified,outline 0 m from the mapped one
+pond,656453672,unnamed pond,pond,Laksam East,23.24791,91.16139,OpenStreetMap way 656453672,same,,Verified,outline 0 m from the mapped one
+pond,656453673,unnamed pond,pond,Laksam East,23.24796,91.16042,OpenStreetMap way 656453673,same,,Verified,outline 0 m from the mapped one
+pond,656453678,unnamed pond,pond,Laksam East,23.24708,91.15525,OpenStreetMap way 656453678,same,,Verified,outline 0 m from the mapped one
+pond,656453679,unnamed pond,pond,Laksam East,23.24685,91.15539,OpenStreetMap way 656453679,same,,Verified,outline 0 m from the mapped one
+pond,656903073,unnamed pond,pond,Laksam Municipality,23.25459,91.14721,OpenStreetMap way 656903073,same,,Verified,outline 0 m from the mapped one
+pond,656903074,unnamed pond,pond,Laksam Municipality,23.25464,91.14687,OpenStreetMap way 656903074,same,,Verified,outline 0 m from the mapped one
+pond,656903075,unnamed pond,pond,Laksam Municipality,23.25420,91.14692,OpenStreetMap way 656903075,same,,Verified,outline 0 m from the mapped one
+pond,656903441,unnamed pond,pond,Laksam Municipality,23.25252,91.14786,OpenStreetMap way 656903441,same,,Verified,outline 0 m from the mapped one
+pond,656903442,unnamed pond,pond,Laksam Municipality,23.25236,91.14758,OpenStreetMap way 656903442,same,,Verified,outline 0 m from the mapped one
+pond,656903443,unnamed pond,pond,Laksam Municipality,23.25215,91.14739,OpenStreetMap way 656903443,same,,Verified,outline 0 m from the mapped one
+pond,656903450,unnamed pond,pond,Laksam Municipality,23.25308,91.14298,OpenStreetMap way 656903450,same,,Verified,outline 0 m from the mapped one
+pond,1044413272,unnamed pond,pond,Laksam Municipality,23.24634,91.14192,OpenStreetMap way 1044413272,same,,Verified,outline 0 m from the mapped one
+pond,1044413273,unnamed pond,pond,Laksam Municipality,23.24661,91.14281,OpenStreetMap way 1044413273,same,,Verified,outline 0 m from the mapped one
+pond,1044413274,unnamed pond,pond,Laksam Municipality,23.24686,91.14221,OpenStreetMap way 1044413274,same,,Verified,outline 0 m from the mapped one
+pond,1044526914,unnamed pond,pond,Bakoi,23.28102,91.06415,OpenStreetMap way 1044526914,same,,Verified,outline 0 m from the mapped one
+pond,1044526915,unnamed pond,pond,Bakoi,23.28250,91.06468,OpenStreetMap way 1044526915,same,,Verified,outline 0 m from the mapped one
+pond,336058091,Bizra School Pond,pond,Bakoi,23.31147,91.08461,OpenStreetMap way 336058091,same,,Verified,outline 0 m from the mapped one
+pond,1044526916,unnamed pond,pond,Bakoi,23.28719,91.07250,OpenStreetMap way 1044526916,same,,Verified,outline 0 m from the mapped one
+pond,1044526917,unnamed pond,pond,Bakoi,23.28707,91.07717,OpenStreetMap way 1044526917,same,,Verified,outline 0 m from the mapped one
+pond,1044526918,unnamed pond,pond,Bakoi,23.28592,91.07531,OpenStreetMap way 1044526918,same,,Verified,outline 0 m from the mapped one
+pond,1044526919,unnamed pond,pond,Bakoi,23.28629,91.07028,OpenStreetMap way 1044526919,same,,Verified,outline 0 m from the mapped one
+pond,549490556,unnamed pond,pond,Bakoi,23.30711,91.11764,OpenStreetMap way 549490556,same,,Verified,outline 0 m from the mapped one
+pond,549490570,unnamed pond,pond,Bakoi,23.30576,91.11732,OpenStreetMap way 549490570,same,,Verified,outline 0 m from the mapped one
+pond,549490580,unnamed pond,pond,Bakoi,23.31103,91.11730,OpenStreetMap way 549490580,same,,Verified,outline 0 m from the mapped one
+pond,549490583,unnamed pond,pond,Bakoi,23.30904,91.11463,OpenStreetMap way 549490583,same,,Verified,outline 0 m from the mapped one
+pond,549490585,unnamed pond,pond,Bakoi,23.30883,91.11490,OpenStreetMap way 549490585,same,,Verified,outline 0 m from the mapped one
+pond,549490587,unnamed pond,pond,Bakoi,23.30860,91.11566,OpenStreetMap way 549490587,same,,Verified,outline 0 m from the mapped one
+pond,549490590,unnamed pond,pond,Bakoi,23.30901,91.11709,OpenStreetMap way 549490590,same,,Verified,outline 0 m from the mapped one
+pond,549490592,unnamed pond,pond,Bakoi,23.30699,91.11849,OpenStreetMap way 549490592,same,,Verified,outline 0 m from the mapped one
+pond,549490594,unnamed pond,pond,Bakoi,23.30577,91.11965,OpenStreetMap way 549490594,same,,Verified,outline 0 m from the mapped one
+pond,549490596,unnamed pond,pond,Bakoi,23.30566,91.11866,OpenStreetMap way 549490596,same,,Verified,outline 0 m from the mapped one
+pond,549490599,unnamed pond,pond,Bakoi,23.30224,91.11838,OpenStreetMap way 549490599,same,,Verified,outline 0 m from the mapped one
+pond,549490600,unnamed pond,pond,Bakoi,23.30385,91.11856,OpenStreetMap way 549490600,same,,Verified,outline 0 m from the mapped one
+pond,549490601,unnamed pond,pond,Bakoi,23.30376,91.11792,OpenStreetMap way 549490601,same,,Verified,outline 0 m from the mapped one
+pond,549490602,unnamed pond,pond,Bakoi,23.31162,91.11640,OpenStreetMap way 549490602,same,,Verified,outline 0 m from the mapped one
+pond,549490604,unnamed pond,pond,Bakoi,23.31154,91.11452,OpenStreetMap way 549490604,same,,Verified,outline 0 m from the mapped one
+pond,549490606,unnamed pond,pond,Bakoi,23.31173,91.11370,OpenStreetMap way 549490606,same,,Verified,outline 0 m from the mapped one
+pond,549490607,unnamed pond,pond,Bakoi,23.31224,91.11273,OpenStreetMap way 549490607,same,,Verified,outline 0 m from the mapped one
+pond,549490609,unnamed pond,pond,Bakoi,23.31198,91.11118,OpenStreetMap way 549490609,same,,Verified,outline 0 m from the mapped one
+pond,549490610,unnamed pond,pond,Bakoi,23.31128,91.11147,OpenStreetMap way 549490610,same,,Verified,outline 0 m from the mapped one
+pond,549490611,unnamed pond,pond,Bakoi,23.31098,91.11093,OpenStreetMap way 549490611,same,,Verified,outline 0 m from the mapped one
+pond,549490612,unnamed pond,pond,Bakoi,23.31054,91.11035,OpenStreetMap way 549490612,same,,Verified,outline 0 m from the mapped one
+pond,549490613,unnamed pond,pond,Bakoi,23.30984,91.11205,OpenStreetMap way 549490613,same,,Verified,outline 0 m from the mapped one
+pond,549490614,unnamed pond,pond,Bakoi,23.30919,91.11217,OpenStreetMap way 549490614,same,,Verified,outline 0 m from the mapped one
+pond,549490616,unnamed pond,pond,Bakoi,23.30797,91.10957,OpenStreetMap way 549490616,same,,Verified,outline 0 m from the mapped one
+pond,549490617,unnamed pond,pond,Bakoi,23.30833,91.10959,OpenStreetMap way 549490617,same,,Verified,outline 0 m from the mapped one
+pond,549490618,unnamed pond,pond,Bakoi,23.30794,91.11114,OpenStreetMap way 549490618,same,,Verified,outline 0 m from the mapped one
+pond,549490619,unnamed pond,pond,Bakoi,23.30781,91.11042,OpenStreetMap way 549490619,same,,Verified,outline 0 m from the mapped one
+pond,549490626,unnamed pond,pond,Bakoi,23.30728,91.11137,OpenStreetMap way 549490626,same,,Verified,outline 0 m from the mapped one
+pond,549490627,unnamed pond,pond,Bakoi,23.30638,91.11098,OpenStreetMap way 549490627,same,,Verified,outline 0 m from the mapped one
+pond,549511513,unnamed pond,pond,Bakoi,23.31377,91.11437,OpenStreetMap way 549511513,same,,Verified,outline 0 m from the mapped one
+pond,549511517,unnamed pond,pond,Bakoi,23.31417,91.11272,OpenStreetMap way 549511517,same,,Verified,outline 0 m from the mapped one
+pond,549511525,unnamed pond,pond,Bakoi,23.31430,91.11035,OpenStreetMap way 549511525,same,,Verified,outline 0 m from the mapped one
+pond,549513882,unnamed pond,pond,Bakoi,23.30801,91.12173,OpenStreetMap way 549513882,same,,Verified,outline 0 m from the mapped one
+pond,549869435,unnamed pond,pond,Bakoi,23.31511,91.10593,OpenStreetMap way 549869435,same,,Verified,outline 0 m from the mapped one
+pond,549896189,unnamed pond,pond,Bakoi,23.28639,91.11536,OpenStreetMap way 549896189,same,,Verified,outline 0 m from the mapped one
+pond,549896190,unnamed pond,pond,Bakoi,23.28463,91.11599,OpenStreetMap way 549896190,same,,Verified,outline 0 m from the mapped one
+pond,549896191,unnamed pond,pond,Bakoi,23.28275,91.11833,OpenStreetMap way 549896191,same,,Verified,outline 0 m from the mapped one
+pond,549896192,unnamed pond,pond,Bakoi,23.28277,91.11526,OpenStreetMap way 549896192,same,,Verified,outline 0 m from the mapped one
+pond,549896193,unnamed pond,pond,Bakoi,23.28267,91.11411,OpenStreetMap way 549896193,same,,Verified,outline 0 m from the mapped one
+pond,549896194,unnamed pond,pond,Bakoi,23.29254,91.11578,OpenStreetMap way 549896194,same,,Verified,outline 0 m from the mapped one
+pond,550083727,unnamed pond,pond,Bakoi,23.28109,91.11597,OpenStreetMap way 550083727,same,,Verified,outline 0 m from the mapped one
+pond,550083728,unnamed pond,pond,Bakoi,23.28108,91.11680,OpenStreetMap way 550083728,same,,Verified,outline 0 m from the mapped one
+pond,550083729,unnamed pond,pond,Bakoi,23.28090,91.11447,OpenStreetMap way 550083729,same,,Verified,outline 0 m from the mapped one
+pond,550083743,unnamed pond,pond,Bakoi,23.28116,91.11868,OpenStreetMap way 550083743,same,,Verified,outline 0 m from the mapped one
+pond,658363972,unnamed pond,pond,Bakoi,23.28785,91.11490,OpenStreetMap way 658363972,same,,Verified,outline 0 m from the mapped one
+pond,658363973,unnamed pond,pond,Bakoi,23.28572,91.11338,OpenStreetMap way 658363973,same,,Verified,outline 0 m from the mapped one
+pond,658363974,unnamed pond,pond,Bakoi,23.28552,91.11562,OpenStreetMap way 658363974,same,,Verified,outline 0 m from the mapped one
+pond,658363975,unnamed pond,pond,Bakoi,23.28542,91.11511,OpenStreetMap way 658363975,same,,Verified,outline 0 m from the mapped one
+pond,658363976,unnamed pond,pond,Bakoi,23.28616,91.11472,OpenStreetMap way 658363976,same,,Verified,outline 0 m from the mapped one
+pond,658363977,unnamed pond,pond,Bakoi,23.28370,91.11688,OpenStreetMap way 658363977,same,,Verified,outline 0 m from the mapped one
+pond,658363978,unnamed pond,pond,Bakoi,23.28308,91.11660,OpenStreetMap way 658363978,same,,Verified,outline 0 m from the mapped one
+pond,658363979,unnamed pond,pond,Bakoi,23.28268,91.11965,OpenStreetMap way 658363979,same,,Verified,outline 0 m from the mapped one
+pond,658363980,unnamed pond,pond,Bakoi,23.28308,91.11760,OpenStreetMap way 658363980,same,,Verified,outline 0 m from the mapped one
+pond,658363981,unnamed pond,pond,Bakoi,23.28266,91.11921,OpenStreetMap way 658363981,same,,Verified,outline 0 m from the mapped one
+pond,658363982,unnamed pond,pond,Bakoi,23.28363,91.11869,OpenStreetMap way 658363982,same,,Verified,outline 0 m from the mapped one
+pond,658363983,unnamed pond,pond,Bakoi,23.28423,91.11993,OpenStreetMap way 658363983,same,,Verified,outline 0 m from the mapped one
+pond,658363984,unnamed pond,pond,Bakoi,23.28447,91.11888,OpenStreetMap way 658363984,same,,Verified,outline 0 m from the mapped one
+pond,658363985,unnamed pond,pond,Bakoi,23.28566,91.11733,OpenStreetMap way 658363985,same,,Verified,outline 0 m from the mapped one
+pond,658363986,unnamed pond,pond,Bakoi,23.28439,91.11687,OpenStreetMap way 658363986,same,,Verified,outline 0 m from the mapped one
+pond,658363987,unnamed pond,pond,Bakoi,23.28489,91.11706,OpenStreetMap way 658363987,same,,Verified,outline 0 m from the mapped one
+pond,658363990,unnamed pond,pond,Bakoi,23.28400,91.11522,OpenStreetMap way 658363990,same,,Verified,outline 0 m from the mapped one
+pond,658363991,unnamed pond,pond,Bakoi,23.28426,91.11445,OpenStreetMap way 658363991,same,,Verified,outline 0 m from the mapped one
+pond,658364990,unnamed pond,pond,Bakoi,23.29045,91.11044,OpenStreetMap way 658364990,same,,Verified,outline 0 m from the mapped one
+pond,658364991,unnamed pond,pond,Bakoi,23.29065,91.11010,OpenStreetMap way 658364991,same,,Verified,outline 0 m from the mapped one
+pond,658364992,unnamed pond,pond,Bakoi,23.29074,91.10960,OpenStreetMap way 658364992,same,,Verified,outline 0 m from the mapped one
+pond,658364995,unnamed pond,pond,Bakoi,23.28490,91.11413,OpenStreetMap way 658364995,same,,Verified,outline 0 m from the mapped one
+pond,658365003,unnamed pond,pond,Bakoi,23.28977,91.11554,OpenStreetMap way 658365003,same,,Verified,outline 0 m from the mapped one
+pond,658365004,unnamed pond,pond,Bakoi,23.28981,91.11475,OpenStreetMap way 658365004,same,,Verified,outline 0 m from the mapped one
+pond,658365005,unnamed pond,pond,Bakoi,23.29061,91.11551,OpenStreetMap way 658365005,same,,Verified,outline 0 m from the mapped one
+pond,658365006,unnamed pond,pond,Bakoi,23.28455,91.11057,OpenStreetMap way 658365006,same,,Verified,outline 0 m from the mapped one
+pond,659852821,unnamed pond,pond,Bakoi,23.29757,91.11642,OpenStreetMap way 659852821,same,,Verified,outline 0 m from the mapped one
+pond,659852825,unnamed pond,pond,Bakoi,23.29743,91.11704,OpenStreetMap way 659852825,same,,Verified,outline 0 m from the mapped one
+pond,659852828,unnamed pond,pond,Bakoi,23.29551,91.11672,OpenStreetMap way 659852828,same,,Verified,outline 0 m from the mapped one
+pond,659852831,unnamed pond,pond,Bakoi,23.29584,91.11675,OpenStreetMap way 659852831,same,,Verified,outline 0 m from the mapped one
+pond,659852833,unnamed pond,pond,Bakoi,23.29624,91.11610,OpenStreetMap way 659852833,same,,Verified,outline 0 m from the mapped one
+pond,659852836,unnamed pond,pond,Bakoi,23.29625,91.11549,OpenStreetMap way 659852836,same,,Verified,outline 0 m from the mapped one
+pond,659852839,unnamed pond,pond,Bakoi,23.29572,91.11584,OpenStreetMap way 659852839,same,,Verified,outline 0 m from the mapped one
+pond,659852848,unnamed pond,pond,Bakoi,23.29449,91.11867,OpenStreetMap way 659852848,same,,Verified,outline 0 m from the mapped one
+pond,659852850,unnamed pond,pond,Bakoi,23.29445,91.11773,OpenStreetMap way 659852850,same,,Verified,outline 0 m from the mapped one
+pond,659852853,unnamed pond,pond,Bakoi,23.29688,91.11963,OpenStreetMap way 659852853,same,,Verified,outline 0 m from the mapped one
+pond,659852875,unnamed pond,pond,Bakoi,23.30135,91.11062,OpenStreetMap way 659852875,same,,Verified,outline 0 m from the mapped one
+pond,659852877,unnamed pond,pond,Bakoi,23.30129,91.11276,OpenStreetMap way 659852877,same,,Verified,outline 0 m from the mapped one
+pond,659852879,unnamed pond,pond,Bakoi,23.30006,91.11342,OpenStreetMap way 659852879,same,,Verified,outline 0 m from the mapped one
+pond,659852882,unnamed pond,pond,Bakoi,23.30022,91.11258,OpenStreetMap way 659852882,same,,Verified,outline 0 m from the mapped one
+pond,659852884,unnamed pond,pond,Bakoi,23.30035,91.11052,OpenStreetMap way 659852884,same,,Verified,outline 0 m from the mapped one
+pond,659852887,unnamed pond,pond,Bakoi,23.30001,91.10970,OpenStreetMap way 659852887,same,,Verified,outline 0 m from the mapped one
+pond,659852919,unnamed pond,pond,Bakoi,23.30106,91.11997,OpenStreetMap way 659852919,same,,Verified,outline 0 m from the mapped one
+pond,659899086,unnamed pond,pond,Bakoi,23.30424,91.11990,OpenStreetMap way 659899086,same,,Verified,outline 0 m from the mapped one
+pond,660085599,unnamed pond,pond,Bakoi,23.30259,91.12079,OpenStreetMap way 660085599,same,,Verified,outline 0 m from the mapped one
+pond,660085944,unnamed pond,pond,Bakoi,23.30414,91.12112,OpenStreetMap way 660085944,same,,Verified,outline 0 m from the mapped one
+pond,660085945,unnamed pond,pond,Bakoi,23.30446,91.12077,OpenStreetMap way 660085945,same,,Verified,outline 0 m from the mapped one
+pond,660656101,unnamed pond,pond,Bakoi,23.31201,91.11646,OpenStreetMap way 660656101,same,,Verified,outline 0 m from the mapped one
+pond,660656102,unnamed pond,pond,Bakoi,23.31230,91.11639,OpenStreetMap way 660656102,same,,Verified,outline 0 m from the mapped one
+pond,660656110,unnamed pond,pond,Bakoi,23.31287,91.11525,OpenStreetMap way 660656110,same,,Verified,outline 0 m from the mapped one
+pond,660656128,unnamed pond,pond,Bakoi,23.31484,91.11888,OpenStreetMap way 660656128,same,,Verified,outline 0 m from the mapped one
+pond,660656143,unnamed pond,pond,Bakoi,23.31352,91.11626,OpenStreetMap way 660656143,same,,Verified,outline 0 m from the mapped one
+pond,660660779,unnamed pond,pond,Bakoi,23.31349,91.11053,OpenStreetMap way 660660779,same,,Verified,outline 0 m from the mapped one
+pond,660660780,unnamed pond,pond,Bakoi,23.31343,91.11132,OpenStreetMap way 660660780,same,,Verified,outline 0 m from the mapped one
+pond,660660781,unnamed pond,pond,Bakoi,23.31365,91.11196,OpenStreetMap way 660660781,same,,Verified,outline 0 m from the mapped one
+pond,660663523,unnamed pond,pond,Bakoi,23.31454,91.10941,OpenStreetMap way 660663523,same,,Verified,outline 0 m from the mapped one
+pond,660663528,unnamed pond,pond,Bakoi,23.31392,91.10820,OpenStreetMap way 660663528,same,,Verified,outline 0 m from the mapped one
+pond,660663529,unnamed pond,pond,Bakoi,23.31437,91.10779,OpenStreetMap way 660663529,same,,Verified,outline 0 m from the mapped one
+pond,660663530,unnamed pond,pond,Bakoi,23.31279,91.10941,OpenStreetMap way 660663530,same,,Verified,outline 0 m from the mapped one
+pond,660663531,unnamed pond,pond,Bakoi,23.31239,91.10935,OpenStreetMap way 660663531,same,,Verified,outline 0 m from the mapped one
+pond,660663532,unnamed pond,pond,Bakoi,23.31218,91.10811,OpenStreetMap way 660663532,same,,Verified,outline 0 m from the mapped one
+pond,337159769,Mowlobi Bari Pond,pond,Bakoi,23.31564,91.08319,OpenStreetMap way 337159769,same,,Verified,outline 0 m from the mapped one
+pond,549543964,unnamed pond,pond,Bakoi,23.32255,91.09917,OpenStreetMap way 549543964,same,,Verified,outline 0 m from the mapped one
+pond,549543965,unnamed pond,pond,Bakoi,23.32272,91.10034,OpenStreetMap way 549543965,same,,Verified,outline 0 m from the mapped one
+pond,549543966,unnamed pond,pond,Bakoi,23.32339,91.10154,OpenStreetMap way 549543966,same,,Verified,outline 0 m from the mapped one
+pond,549543967,unnamed pond,pond,Bakoi,23.32424,91.10046,OpenStreetMap way 549543967,same,,Verified,outline 0 m from the mapped one
+pond,549869436,unnamed pond,pond,Bakoi,23.31741,91.09899,OpenStreetMap way 549869436,same,,Verified,outline 0 m from the mapped one
+pond,549869437,unnamed pond,pond,Bakoi,23.31868,91.09933,OpenStreetMap way 549869437,same,,Verified,outline 0 m from the mapped one
+pond,549869438,unnamed pond,pond,Bakoi,23.32066,91.09988,OpenStreetMap way 549869438,same,,Verified,outline 0 m from the mapped one
+pond,549869439,unnamed pond,pond,Bakoi,23.32063,91.10421,OpenStreetMap way 549869439,same,,Verified,outline 0 m from the mapped one
+pond,549869440,unnamed pond,pond,Bakoi,23.32066,91.10119,OpenStreetMap way 549869440,same,,Verified,outline 0 m from the mapped one
+pond,660663513,unnamed pond,pond,Bakoi,23.31837,91.10450,OpenStreetMap way 660663513,same,,Verified,outline 0 m from the mapped one
+pond,660665720,unnamed pond,pond,Bakoi,23.31950,91.10400,OpenStreetMap way 660665720,same,,Verified,outline 0 m from the mapped one
+pond,660665721,unnamed pond,pond,Bakoi,23.32138,91.10157,OpenStreetMap way 660665721,same,,Verified,outline 0 m from the mapped one
+pond,660665722,unnamed pond,pond,Bakoi,23.32204,91.10231,OpenStreetMap way 660665722,same,,Verified,outline 0 m from the mapped one
+pond,660665729,unnamed pond,pond,Bakoi,23.31962,91.09935,OpenStreetMap way 660665729,same,,Verified,outline 0 m from the mapped one
+pond,660665731,unnamed pond,pond,Bakoi,23.31929,91.09944,OpenStreetMap way 660665731,same,,Verified,outline 0 m from the mapped one
+pond,660665732,unnamed pond,pond,Bakoi,23.31770,91.10010,OpenStreetMap way 660665732,same,,Verified,outline 0 m from the mapped one
+pond,660665733,unnamed pond,pond,Bakoi,23.31789,91.10089,OpenStreetMap way 660665733,same,,Verified,outline 0 m from the mapped one
+pond,660665734,unnamed pond,pond,Bakoi,23.31900,91.10081,OpenStreetMap way 660665734,same,,Verified,outline 0 m from the mapped one
+pond,660666560,unnamed pond,pond,Bakoi,23.31675,91.10071,OpenStreetMap way 660666560,same,,Verified,outline 0 m from the mapped one
+pond,660667720,unnamed pond,pond,Bakoi,23.31838,91.10314,OpenStreetMap way 660667720,same,,Verified,outline 0 m from the mapped one
+pond,660667721,unnamed pond,pond,Bakoi,23.31821,91.10154,OpenStreetMap way 660667721,same,,Verified,outline 0 m from the mapped one
+pond,660667722,unnamed pond,pond,Bakoi,23.31845,91.10248,OpenStreetMap way 660667722,same,,Verified,outline 0 m from the mapped one
+pond,549511514,unnamed pond,pond,Bakoi,23.31640,91.11918,OpenStreetMap way 549511514,same,,Verified,outline 0 m from the mapped one
+pond,549511515,unnamed pond,pond,Bakoi,23.31597,91.11890,OpenStreetMap way 549511515,same,,Verified,outline 0 m from the mapped one
+pond,549511516,unnamed pond,pond,Bakoi,23.32094,91.11252,OpenStreetMap way 549511516,same,,Verified,outline 0 m from the mapped one
+pond,549511521,unnamed pond,pond,Bakoi,23.31805,91.11064,OpenStreetMap way 549511521,same,,Verified,outline 0 m from the mapped one
+pond,549511522,unnamed pond,pond,Bakoi,23.31628,91.11166,OpenStreetMap way 549511522,same,,Verified,outline 0 m from the mapped one
+pond,549511523,unnamed pond,pond,Bakoi,23.31540,91.10972,OpenStreetMap way 549511523,same,,Verified,outline 0 m from the mapped one
+pond,549511524,unnamed pond,pond,Bakoi,23.31534,91.11087,OpenStreetMap way 549511524,same,,Verified,outline 0 m from the mapped one
+pond,549511889,unnamed pond,pond,Bakoi,23.31899,91.11272,OpenStreetMap way 549511889,same,,Verified,outline 0 m from the mapped one
+pond,549511891,unnamed pond,pond,Bakoi,23.31570,91.11092,OpenStreetMap way 549511891,same,,Verified,outline 0 m from the mapped one
+pond,549512404,unnamed pond,pond,Bakoi,23.31678,91.11743,OpenStreetMap way 549512404,same,,Verified,outline 0 m from the mapped one
+pond,549522474,unnamed pond,pond,Bakoi,23.32409,91.11120,OpenStreetMap way 549522474,same,,Verified,outline 0 m from the mapped one
+pond,549522476,unnamed pond,pond,Bakoi,23.32274,91.11020,OpenStreetMap way 549522476,same,,Verified,outline 0 m from the mapped one
+pond,660116815,unnamed pond,pond,Bakoi,23.32224,91.11126,OpenStreetMap way 660116815,same,,Verified,outline 0 m from the mapped one
+pond,660656127,unnamed pond,pond,Bakoi,23.31640,91.11416,OpenStreetMap way 660656127,same,,Verified,outline 0 m from the mapped one
+pond,660656130,unnamed pond,pond,Bakoi,23.31522,91.11876,OpenStreetMap way 660656130,same,,Verified,outline 0 m from the mapped one
+pond,660656131,unnamed pond,pond,Bakoi,23.31559,91.11887,OpenStreetMap way 660656131,same,,Verified,outline 0 m from the mapped one
+pond,660656141,unnamed pond,pond,Bakoi,23.31749,91.11539,OpenStreetMap way 660656141,same,,Verified,outline 0 m from the mapped one
+pond,660660766,unnamed pond,pond,Bakoi,23.31945,91.11003,OpenStreetMap way 660660766,same,,Verified,outline 0 m from the mapped one
+pond,660663512,unnamed pond,pond,Bakoi,23.31774,91.10548,OpenStreetMap way 660663512,same,,Verified,outline 0 m from the mapped one
+pond,660663514,unnamed pond,pond,Bakoi,23.31919,91.10881,OpenStreetMap way 660663514,same,,Verified,outline 0 m from the mapped one
+pond,660663515,unnamed pond,pond,Bakoi,23.31888,91.10923,OpenStreetMap way 660663515,same,,Verified,outline 0 m from the mapped one
+pond,660663516,unnamed pond,pond,Bakoi,23.31914,91.10936,OpenStreetMap way 660663516,same,,Verified,outline 0 m from the mapped one
+pond,660663517,unnamed pond,pond,Bakoi,23.31879,91.10980,OpenStreetMap way 660663517,same,,Verified,outline 0 m from the mapped one
+pond,660663524,unnamed pond,pond,Bakoi,23.31538,91.10763,OpenStreetMap way 660663524,same,,Verified,outline 0 m from the mapped one
+pond,660663525,unnamed pond,pond,Bakoi,23.31559,91.10844,OpenStreetMap way 660663525,same,,Verified,outline 0 m from the mapped one
+pond,660663526,unnamed pond,pond,Bakoi,23.31546,91.10678,OpenStreetMap way 660663526,same,,Verified,outline 0 m from the mapped one
+pond,660663527,unnamed pond,pond,Bakoi,23.31551,91.10643,OpenStreetMap way 660663527,same,,Verified,outline 0 m from the mapped one
+mosque building,,Village mosque 1,mosque,Bakoi,23.32288,91.09674,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 2,mosque,Bakoi,23.31319,91.11691,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 3,mosque,Bakoi,23.31152,91.08507,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 4,mosque,Bakoi,23.28826,91.06654,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 5,mosque,Mudaffarganj North and South,23.26993,91.04588,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 6,mosque,Laksam Municipality,23.25345,91.12782,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 7,mosque,Kandirpar,23.25120,91.07946,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 8,mosque,Kandirpar,23.24972,91.11532,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 9,mosque,Laksam Municipality,23.24806,91.12124,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 10,mosque,Laksam Municipality,23.24427,91.12820,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 11,mosque,Laksam Municipality,23.24412,91.11108,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 12,mosque,Laksam Municipality,23.23853,91.11529,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 13,mosque,Laksam Municipality,23.23342,91.11808,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 14,mosque,Laksam Municipality,23.23172,91.12883,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,432343755,Mosque,mosque,Laksam Municipality,23.23084,91.11583,OpenStreetMap way 432343755,drawn as a house,,Verified,
+mosque building,,Village mosque 16,mosque,Laksam Municipality,23.23022,91.11321,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 17,mosque,Laksam East,23.22591,91.17784,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 18,mosque,Gobindapur,23.22093,91.10329,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 19,mosque,Mudaffarganj North and South,23.22040,91.03811,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 20,mosque,Mudaffarganj North and South,23.21694,91.05093,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 21,mosque,Gobindapur,23.21625,91.08052,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 22,mosque,Gobindapur,23.21595,91.07770,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 23,mosque,Gobindapur,23.21577,91.08480,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 24,mosque,Mudaffarganj North and South,23.21559,91.03575,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 25,mosque,Gobindapur,23.21406,91.10731,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 26,mosque,Mudaffarganj North and South,23.20920,91.05881,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 27,mosque,Uttarda,23.20543,91.15186,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 28,mosque,Uttarda,23.20120,91.11419,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 29,mosque,Azgara,23.20012,91.17712,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 30,mosque,Uttarda,23.19410,91.10805,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 31,mosque,Gobindapur,23.18937,91.10617,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 32,mosque,Uttarda,23.18281,91.11102,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 33,mosque,Gobindapur,23.18235,91.10260,a real footprint near the middle of the village,same,,Not verified: our choice of building,
+mosque building,,Village mosque 34,mosque,Gobindapur,23.17087,91.09533,a real footprint near the middle of the village,same,,Not verified: our choice of building,

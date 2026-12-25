@@ -1,5 +1,5 @@
 import { CHUNK, SETTLEMENTS, type Zone } from './mapData.ts';
-import type { Bridge, Crossing, Edge, Layout, Node, Rail, Water } from './Layout.ts';
+import type { Bridge, Crossing, Culvert, Edge, Layout, Node, Rail, Water } from './Layout.ts';
 
 /** One square of the map and the parts of the network that touch it. */
 export class Region {
@@ -12,6 +12,7 @@ export class Region {
   rails: Rail[] = [];
   waters: Water[] = [];
   bridges: Bridge[] = [];
+  culverts: Culvert[] = [];
   crossings: Crossing[] = [];
   railBridges: Layout['railBridges'] = [];
   constructor(i: number, j: number) {
@@ -57,6 +58,7 @@ export class RegionIndex {
     line(L.waters, (r) => r.waters);
     for (const n of Object.values(L.nodes)) at(n.x, n.z).nodes.push(n);
     for (const b of L.bridges) at(b.x, b.z).bridges.push(b);
+    for (const b of L.culverts) at(b.x, b.z).culverts.push(b);
     for (const b of L.railBridges) at(b.x, b.z).railBridges.push(b);
     for (const c of L.crossings) at(c.x, c.z).crossings.push(c);
   }

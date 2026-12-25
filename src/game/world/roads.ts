@@ -160,11 +160,36 @@ function bridges(b: Batcher, col: ColliderGrid, reg: Region) {
   }
 }
 
+/** Low red and white parapets with their concrete kerb, where a road runs over a piped ditch. */
+function culverts(b: Batcher, col: ColliderGrid, reg: Region) {
+  for (const c of reg.culverts) {
+    const e = c.edge;
+    const n = Math.max(1, Math.round((c.half * 2) / 2.4));
+    for (let i = 0; i < n; i++) {
+      e.path.at(c.s - c.half + (c.half * 2 * i) / n, A);
+      e.path.at(c.s - c.half + (c.half * 2 * (i + 1)) / n, B);
+      for (const d of [1, -1]) {
+        const p = side(A, (e.hw + 0.3) * d);
+        const q = side(B, (e.hw + 0.3) * d);
+        const len = Math.hypot(q[0] - p[0], q[2] - p[2]);
+        const rot = Math.atan2(q[0] - p[0], q[2] - p[2]);
+        b.at((p[0] + q[0]) / 2, p[1], (p[2] + q[2]) / 2, rot);
+        b.box('plaster', 0, -0.8, 0, 0.42, 0.95, len, 0xb9b4a6);
+        b.box('plaster', 0, 0.15, 0, 0.24, 0.6, len, i % 2 ? 0xb8322a : 0xf0ece2);
+        if (!i || i === n - 1) b.box('plaster', 0, 0.15, (i ? 1 : -1) * (len / 2 - 0.15), 0.4, 0.78, 0.34, 0xf0ece2);
+        col.add(makeBox((p[0] + q[0]) / 2, (p[2] + q[2]) / 2, 0.35, len, rot, p[1] - 1, p[1] + 0.9, 'rail'));
+      }
+    }
+  }
+  b.at(0, 0, 0);
+}
+
 export function buildRoads(b: Batcher, L: Layout, col: ColliderGrid, reg: Region) {
   b.at(0, 0, 0);
   reg.edges.forEach((e) => ribbon(b, L, e, reg));
   reg.nodes.forEach((n) => junction(b, n));
   bridges(b, col, reg);
+  culverts(b, col, reg);
   b.at(0, 0, 0);
 }
 

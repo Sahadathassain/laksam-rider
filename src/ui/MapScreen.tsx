@@ -16,7 +16,7 @@ const CZ = (Z0 + Z1) / 2;
 const fitOf = (c: HTMLCanvasElement) => Math.min(c.clientWidth / (X1 - X0), c.clientHeight / (Z1 - Z0));
 const UNION = new Map(UNIONS.map((u) => [u.id as string, u]));
 const unionOf = (p: Place) => p.union ?? 'municipality';
-const confOf = (p: Place): Conf => INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov ? 'listed' : 'approximate');
+const confOf = (p: Place): Conf => INFO[p.id]?.conf ?? (p.osm ? 'exact' : p.ov || p.wd ? 'listed' : 'approximate');
 const WHERE: Record<Conf, string> = {
   exact: 'Position from OpenStreetMap.',
   surveyed: 'Position from a government GPS survey at the school.',

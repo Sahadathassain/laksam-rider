@@ -154,7 +154,7 @@ export class TerrainModel {
     let grass = 1;
     if (r) {
       const e = r.ref;
-      if (!L.onBridge(e, r.s, -1)) {
+      if (!L.onBridge(e, r.s, -1, false)) {
         const ry = r.path.at(r.s, tmp).y;
         const t = 1 - smoothstep(e.hw + 3.4, e.hw + 10 + ry * 3, r.d);
         y = lerp(y, ry - 0.16, t);
@@ -373,7 +373,7 @@ export class Terrain {
           vec3 crop = plotColor(plot);
           float rows = sin(plot.z * 14.0) * 0.5 + 0.5;
           // Between the rows of near rice you see wet mud.
-          float rice = step(plot.x, 0.70) + step(0.84, plot.x) * step(plot.x, 0.90);
+          float rice = step(plot.x, 0.70) + step(0.80, plot.x) * step(plot.x, 0.90);
           crop = mix(crop, mix(vec3(0.085, 0.072, 0.048), crop, 0.45 + 0.55 * rows), rice * (1.0 - smoothstep(8.0, 45.0, dist)));
           crop = mix(crop, soilT * crop * 3.2, (1.0 - rice) * 0.6 * (1.0 - far01));
           crop *= 0.70 + 0.60 * det;

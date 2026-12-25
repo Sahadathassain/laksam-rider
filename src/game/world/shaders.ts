@@ -27,8 +27,8 @@ vec3 plotColor(vec4 q){
   vec3 c = r < 0.34 ? vec3(0.150, 0.270, 0.040)   // young rice, bright
          : r < 0.58 ? vec3(0.125, 0.205, 0.045)   // standing rice
          : r < 0.70 ? vec3(0.075, 0.145, 0.035)   // deep green
-         : r < 0.84 ? vec3(0.270, 0.215, 0.115)   // stubble
-         : r < 0.90 ? vec3(0.330, 0.270, 0.085)   // ripe
+         : r < 0.80 ? vec3(0.270, 0.215, 0.115)   // stubble
+         : r < 0.90 ? vec3(0.345, 0.285, 0.052)   // ripe, golden as photographed at Mudaffarganj
          : r < 0.94 ? vec3(0.420, 0.390, 0.050)   // mustard
                     : vec3(0.210, 0.165, 0.110);  // ploughed
   return c * (0.82 + 0.36 * q.w);

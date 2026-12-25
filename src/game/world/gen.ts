@@ -7,6 +7,7 @@ import { SITES, TILE, TILES } from './derived.ts';
 import { Layout, type Edge, type Node } from './Layout.ts';
 import { populateLife, type Herds } from './Life.ts';
 import { CHUNK, WATER_LEVEL, zoneAt } from './mapData.ts';
+import { buildPower } from './powerline.ts';
 import { buildProps, buildSignals, planSigns } from './props.ts';
 import { RegionIndex, type Region } from './region.ts';
 import { buildRails, buildRoads } from './roads.ts';
@@ -146,6 +147,7 @@ export class Generator {
     const bl = new Buildings(b, L, T, col, this.atlas, reg, hash(ci, cj, 1));
     bl.chunk(homes);
     const { wires, lamps } = buildProps(b, L, T, col, this.atlas.uv, reg, this.signs.get(`${ci}|${cj}`) ?? []);
+    buildPower(b, col, reg, (x, z) => T.height(x, z), wires, (x, z) => { const r = L.road(x, z, 12); return !r || r.d > r.ref.hw + 1; });
     if (level === 'up') return { ...this.pack(b, bl, col), batches: b.take() };
     const trees = plant(L, T, col, reg, homes, hash(ci, cj, 2));
     const herds = populateLife(L, T, col, reg, hash(ci, cj, 3));

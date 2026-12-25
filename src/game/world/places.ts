@@ -3,15 +3,15 @@ import { INST_PLACES } from './institutions.ts';
 /**
  * Named places outside the municipality's centre, one block per union.
  * `osm`: position of that OpenStreetMap object. `ov`: position of that record in the Overture Maps places data,
- * which comes from public listings and can be some tens of metres out. Neither: approximate, and the map says so.
+ * which comes from public listings and can be some tens of metres out. `wd`: that Wikidata item. None of these: approximate, and the map says so.
  */
 export type PlaceKind = 'primary' | 'high' | 'college' | 'madrasa' | 'government' | 'railway' | 'transport' | 'market' | 'landmark' | 'public' | 'worship' | 'village';
-export interface Place { id: string; name: string; bn: string; x: number; z: number; r: number; osm?: string; ov?: string; note: string; kind: PlaceKind; union?: string }
+export interface Place { id: string; name: string; bn: string; x: number; z: number; r: number; osm?: string; ov?: string; wd?: string; note: string; kind: PlaceKind; union?: string }
 
 type Row = [id: string, name: string, bn: string, x: number, z: number, r: number, kind: PlaceKind, src: string, note: string];
 const rows: Record<string, Row[]> = {
   municipality: [
-    ['daulatganj', 'Daulatganj Railway Station', 'দৌলতগঞ্জ রেলস্টেশন', -91, 639, 60, 'railway', 'ov:9e66f432', 'Station on the Noakhali line, south of the bazaar.'],
+    ['daulatganj', 'Daulatganj Railway Station', 'দৌলতগঞ্জ রেলস্টেশন', -55, 667, 60, 'railway', 'wd:Q60454838', 'Station on the Noakhali line, south of the bazaar.'],
     ['agtower', 'AG Tower', 'এ জি টাওয়ার', 492, 382, 55, 'landmark', '', 'Shops, banks and a supermarket on the Chauddagram road, east of the bypass.'],
     ['pilotmarket', 'Pilot School Market', 'পাইলট স্কুল মার্কেট', 155, 315, 45, 'landmark', '', 'Bank, restaurant and shops on the Chauddagram road, beside the Pilot School.'],
     ['thana', 'Laksam Police Station', 'লাকসাম থানা', -122, 192, 50, 'government', 'ov:aaeb92f7', 'The town police station.'],
@@ -25,6 +25,8 @@ const rows: Record<string, Row[]> = {
     ['kundra', 'Kundra Govt. Primary School', 'কুন্দ্রা সরকারি প্রাথমিক বিদ্যালয়', 1833, -1810, 80, 'primary', 'ov:8fabd858', 'Primary school near the eastern edge of the municipality.'],
     ['batakhali', 'Batakhali Eidgah', 'বাতাখালী কেন্দ্রীয় ঈদগাহ', -1955, 1402, 80, 'worship', 'ov:abc14177', 'Eid prayer ground west of Paschimgaon.'],
     ['muddabridge', 'Mudaffarganj Road Bridge', 'মুদাফফরগঞ্জ সড়ক সেতু', -414, -2483, 60, 'landmark', 'osm:way 549530718', 'Where the Mudaffarganj road crosses the Dakatia.'],
+    ['amana', 'Amana Medical Center', 'আমানা মেডিকেল সেন্টার', -13, -55, 40, 'public', 'osm:way 315702331', 'Five-storey private hospital in north Laksam.'],
+    ['nfhostel', "Nawab Faizunnesa Girls' Hostel", 'নবাব ফয়জুন্নেছা মহিলা হোস্টেল', -546, 1197, 85, 'public', 'osm:way 432343103', 'Hostel of the college, north-east of its campus.'],
     ['cambrian', 'Cambrian School Laksam', 'ক্যামব্রিয়ান স্কুল লাকসাম', 798, -293, 50, 'high', 'osm:way 315572958', 'School on the east side of the main line.'],
     ['atimkhana', 'Laksam Atim Khana', 'লাকসাম এতিমখানা', 806, -350, 45, 'public', 'osm:way 315574093', 'Orphanage at Gondamara, which gives Atim Khana Road its name.'],
   ],
@@ -43,6 +45,7 @@ const rows: Record<string, Row[]> = {
     ['mudahospital', 'Mudaffarganj Hospital', 'মুদাফফরগঞ্জ হাসপাতাল', -7265, -3398, 70, 'public', 'osm:way 337159943', 'Hospital east of the market.'],
     ['alinowab', 'Ali Nowab School and College', 'আলী নওয়াব স্কুল অ্যান্ড কলেজ', -7805, -3274, 70, 'college', 'ov:b2490e5b', 'High school and college at Mudaffarganj.'],
     ['mudabridge', 'Chandpur Highway Bridge', 'চাঁদপুর মহাসড়ক সেতু', -7906, -3062, 50, 'landmark', 'osm:way 1243452700', 'Highway bridge west of Mudaffarganj.'],
+    ['mudabrick', 'Mudaffarganj Brickfield', 'মুদাফফরগঞ্জ ইটভাটা', -7233, -3535, 80, 'landmark', 'osm:way 337160177', 'Brickfield just north of the hospital. The map names it only "Brickfield".'],
     ['bamonda', 'Bamonda Govt. Primary School', 'বামন্ডা সরকারি প্রাথমিক বিদ্যালয়', -5204, -1985, 80, 'primary', 'osm:way 1355127240', 'Village primary school.'],
     ['aushpara', 'Aushpara Govt. Primary School', 'আউশপাড়া সরকারি প্রাথমিক বিদ্যালয়', -5766, -52, 90, 'primary', '', 'Village primary school north of the Chandpur railway.'],
     ['torabali', 'Torab Ali High School', 'তোরাব আলী হাই স্কুল', -6461, 1071, 80, 'high', 'osm:way 1306721402', 'High school close to the Chandpur railway.'],
@@ -72,6 +75,7 @@ const rows: Record<string, Row[]> = {
     ['anowara', 'Anowara Momin Dakhil Madrasah', 'আনোয়ারা মোমিন দাখিল মাদ্রাসা', -2961, 917, 90, 'madrasa', 'ov:10675019', 'Madrasah on the way to Keshtola.'],
     ['keshtola', 'Bara Keshtola High School', 'বড় কেশতলা বহুমুখী উচ্চ বিদ্যালয়', -3110, 1640, 90, 'high', 'ov:99be38c7', 'High school at Bara Keshtola.'],
     ['railkandir', 'Kandirpar Railway Bridge', 'কান্দিরপাড় রেল সেতু', -4874, 1157, 190, 'landmark', 'osm:way 1315056007', 'Chandpur line bridge in the south-west of the union.'],
+    ['railbrick', 'Brickfields on the Mudaffarganj Road', 'ইটভাটা', -1701, -2325, 120, 'landmark', 'osm:way 337160976', 'Two mapped brickfields side by side. The map names them only "Brickfield".'],
     ['bhakaddaeidgah', 'Bhakadda Eidgah', 'ভাকড্যা ঈদগাহ ময়দান', -3811, -311, 60, 'worship', 'osm:way 1243452680', 'Eid prayer ground at Bhakadda.'],
     ['mohara', 'Mohara Ideal School and College', 'মোহরা আইডিয়াল স্কুল অ্যান্ড কলেজ', -2057, -2789, 160, 'college', 'ov:3e36623a', 'School and college in the north of the union.'],
   ],
@@ -94,6 +98,8 @@ const rows: Record<string, Row[]> = {
   uttarda: [
     ['uttarda', 'Uttarda Union Parishad', 'উত্তরদা ইউনিয়ন পরিষদ', 1411, 4666, 70, 'government', 'osm:node 11283006201', 'Union council office on the Noakhali highway.'],
     ['uttardaschool', 'Uttarda High School', 'উত্তরদা উচ্চ বিদ্যালয়', 1418, 4833, 60, 'high', 'osm:way 1217710221', 'High school beside the union council.'],
+    ['substation', 'Laksam Grid Substation', 'লাকসাম গ্রিড উপকেন্দ্র', 1355, 4411, 80, 'landmark', 'osm:way 1429610303', '132 kV substation on the Noakhali highway.'],
+    ['uttardabrick', 'Uttarda Brickfield', 'উত্তরদা ইটভাটা', 979, 4027, 130, 'landmark', 'osm:way 1204927316', 'Mapped brickyard with its chimney. The name is ours, after the union.'],
     ['ramarbag', 'Ramarbag', 'রামারবাগ', -550, 4493, 120, 'village', 'osm:node 11363583936', 'Village in the west of the union.'],
     ['mamishwar', 'Mamishwar Baitun Noor Mosque', 'মামিশ্বর বাইতুন নূর জামে মসজিদ', -514, 5181, 80, 'worship', 'osm:node 11363583883', 'Central mosque of Mamishwar.'],
     ['atakora', 'Atakora', 'আতাকরা', -1235, 5212, 120, 'village', 'osm:node 11363583820', 'Village in the south-west of the union.'],
@@ -101,13 +107,13 @@ const rows: Record<string, Row[]> = {
     ['barakatbag', 'Barakatbag Bus Stop', 'বরকতবাগ বাস স্টপ', 1502, 6056, 70, 'transport', 'osm:node 11283006240', 'Bus stop on the Noakhali highway.'],
     ['dighdair', 'Dighdair', 'দিগধাইর', -1033, 6491, 120, 'village', 'osm:node 11363583671', 'Village in the south.'],
     ['khila', 'Khila Bazar and Station', 'খিলা বাজার ও স্টেশন', 929, 7868, 130, 'market', 'osm:node 6226494132', 'Market and railway station just over the southern boundary.'],
-    ['khilaschool', 'Khila Aziz Ullah High School', 'খিলা আজিজ উল্লাহ উচ্চ বিদ্যালয়', 546, 7512, 100, 'high', 'ov:849818e2', 'High school west of Khila Bazar.'],
+    ['khilaschool', 'Khila Aziz Ullah High School', 'খিলা আজিজ উল্লাহ উচ্চ বিদ্যালয়', 941, 8029, 100, 'high', 'osm:way 1280096010', 'High school south of Khila Bazar.'],
     ['jhikotia', "Gana Uddog Girls' High School and College", 'গণউদ্যোগ বালিকা উচ্চ বিদ্যালয় ও কলেজ', 1153, 7570, 100, 'college', 'ov:9bf156b6', 'Girls\' school and college on the Noakhali highway, beside Khila.'],
   ],
   azgara: [
     ['azgara', 'Azgara Bazar', 'আজগরা বাজার', 3190, 4067, 150, 'market', 'ov:95bff614', 'The market the union is named after.'],
     ['krishnapur', 'Krishnapur Ashrayan', 'কৃষ্ণপুর আশ্রয়ণ প্রকল্প', 1386, 5961, 130, 'village', 'osm:way 1217710228', 'Government housing settlement.'],
-    ['naoti', 'Naoti', 'নাওটি', 4034, 4470, 170, 'village', '', 'Village on the Chattogram railway. Position taken from a public listing and only approximate.'],
+    ['naoti', 'Naoti Railway Station', 'নাওটি রেলওয়ে স্টেশন', 3993, 4520, 170, 'railway', 'wd:Q60474077', 'Village station on the Chattogram line.'],
     ['tulagaon', 'Tulagaon', 'তুলাগাঁও', 5819, 4575, 480, 'village', '', 'Village near the eastern boundary. Position from GeoNames, good to a few hundred metres.'],
   ],
   east: [

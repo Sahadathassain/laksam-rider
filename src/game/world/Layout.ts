@@ -1,5 +1,6 @@
 import { Path, PathIndex, spline, intersectPaths, newSample, type Near, type XZ } from '../core/Path.ts';
 import { smoothstep } from '../core/math.ts';
+import { MAPPED_BRIDGES } from './crossings.ts';
 import { NODES, SIGNALS, EDGES, ROAD_TYPES, RAILS, TRAINS, WATERWAYS, zoneAt, type RoadType } from './mapData.ts';
 
 /** Rivers have proper bridges; canals and ditches are crossed by low culverts. */
@@ -8,6 +9,8 @@ export const isRiver = (w: { hw: number }) => w.hw > 8;
 export interface Node { id: string; x: number; z: number; edges: Edge[]; exit: boolean; signal: boolean; R: number; arms: { e: Edge; ang: number }[] }
 export interface Water { id: string; hw: number; bank: number; path: Path }
 export interface Bridge { edge: Edge; water: Water; s: number; half: number; h: number; ramp: number; room: number; x: number; z: number }
+/** A mapped bridge where no open water is drawn: parapets on a level road, the ditch in a pipe below. */
+export interface Culvert { osm: number; edge: Edge; s: number; half: number; x: number; z: number }
 export interface Crossing { id: number; edge: Edge; s: number; x: number; z: number; sin: number; tx: number; tz: number; closed: boolean; gated: boolean; half: number; clear: number }
 export interface Edge {
   id: number; a: Node; b: Node; type: RoadType; name: string; hw: number; fast: number; slow: number; speed: number; label: number;
@@ -37,6 +40,7 @@ export class Layout {
   roadIndex = new PathIndex<Edge>(20);
   bridges: Bridge[] = [];
   railBridges: { rail: Rail; s: number; half: number; x: number; z: number; big: boolean }[] = [];
+  culverts: Culvert[] = [];
   crossings: Crossing[] = [];
   edges: Edge[] = [];
   trainRoutes: { id: string; path: Path; crossings: { c: Crossing; s: number }[] }[] = [];
@@ -55,6 +59,7 @@ export class Layout {
     for (const [x, z] of SIGNALS) this.nodeNear(x, z).signal = true;
     this.buildRailBridges();
     this.edges.forEach((e) => this.roadIndex.add(e.path, e));
+    this.buildCulverts();
     this.buildTrainRoutes();
     this.buildLanes();
   }
@@ -149,6 +154,32 @@ export class Layout {
           this.railBridges.push({ rail: r, s: c.sa, half: (w.hw + w.bank) / Math.max(0.5, c.sin), x: c.x, z: c.z, big: isRiver(w) });
         }
       }
+    }
+  }
+
+  /** Mapped bridges the water lines do not already account for. */
+  buildCulverts() {
+    for (const [osm, x, z, len, rail] of MAPPED_BRIDGES) {
+      const list = rail ? this.railBridges : this.bridges;
+      if (list.some((b) => Math.hypot(b.x - x, b.z - z) < 30 + b.half)) continue;
+      const half = Math.min(15, Math.max(3, len / 2));
+      if (rail) {
+        const h = this.railIndex.nearest(x, z, 20);
+        if (!h) continue;
+        const o = h.path.at(h.s);
+        this.railBridges.push({ rail: h.ref, s: h.s, half, x: o.x, z: o.z, big: false });
+        continue;
+      }
+      const h = this.roadIndex.nearest(x, z, 16);
+      if (!h) continue;
+      const e = h.ref;
+      // The parapets keep clear of the junctions and level crossings beside them.
+      let lo = Math.max(h.s - half, e.a.R + 1);
+      let hi = Math.min(h.s + half, e.path.length - e.b.R - 1);
+      for (const k of e.crossings) if (k.s < h.s) lo = Math.max(lo, k.s + k.clear + 1); else hi = Math.min(hi, k.s - k.clear - 1);
+      if (hi - lo < 3) continue;
+      const o = e.path.at((lo + hi) / 2);
+      this.culverts.push({ osm, edge: e, s: (lo + hi) / 2, half: (hi - lo) / 2, x: o.x, z: o.z });
     }
   }
 
@@ -250,8 +281,10 @@ export class Layout {
     return !this.onBridge(e, s, 4) && !e.crossings.some((c) => Math.abs(c.s - s) < c.clear + 3);
   }
 
-  onBridge(edge: Edge, s: number, pad = 0) {
+  /** The bridge at this point of a road. A culvert counts too, unless only spans clear of the ground are wanted. */
+  onBridge(edge: Edge, s: number, pad = 0, culverts = true) {
     for (const b of edge.bridges) if (Math.abs(s - b.s) < b.half + pad) return b;
+    if (culverts) for (const b of this.culverts) if (b.edge === edge && Math.abs(s - b.s) < b.half + pad) return b;
     return null;
   }
 

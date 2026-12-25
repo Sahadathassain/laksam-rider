@@ -143,6 +143,13 @@ function species(lite: boolean) {
     for (let j = 0; j < n.count; j++) n.setXYZ(j, d.x, Math.abs(d.y) * 0.6 + 0.4, d.z);
     tal.push(part(g, 1, C(v < -0.45 ? 0xb99c6a : 0xffffff), () => 1.25 + 0.4 * v));
   }
+  // Date palm (khejur) of the field edges: rough grey stem, a mop of stiff arching fronds, old ones hanging.
+  const date: THREE.BufferGeometry[] = [trunk(0.2, 0.17, 5.4, 0.35, 7, 0x6a5f50)];
+  if (!lite) for (let i = 0; i < 9; i++) date.push(trunk(0.27 - (i % 2) * 0.03, 0.2, 0.16, 0, 6, i % 2 ? 0x5a4f42 : 0x776a58).translate(0.35 * ((0.5 + i * 0.56) / 5.4) ** 2, 0.5 + i * 0.56, 0));
+  for (let i = 0; i < (lite ? 10 : 22); i++) {
+    const old = i % 5 === 4;
+    date.push(frond(old ? 1.7 : 2.3, 0.85 * big ** 0.5, old ? 0.1 : [2.2, 1.5, 0.8][i % 3], old ? 2 : [1.5, 1.8, 1.9][i % 3], i * 2.4, [0.35, 5.35, 0], false, old ? 0xb59a6a : 0xd3dcc4));
+  }
   const banana: THREE.BufferGeometry[] = [];
   for (const [bx, bz, s] of [[0, 0, 1], [0.9, 0.5, 0.75], [-0.7, 0.7, 0.85], [0.2, -0.9, 0.6]]) {
     banana.push(trunk(0.14 * s, 0.09 * s, 1.9 * s, 0, 6, 0x8c9a55).translate(bx, 0, bz));
@@ -174,7 +181,7 @@ function species(lite: boolean) {
     hyacinth.push(part(g, 1, C(0xe6ffb4), () => 1.15));
     if (!lite && i % 6 === 2) hyacinth.push(part(new THREE.IcosahedronGeometry(0.085, 0).scale(1, 1.8, 1).translate(Math.cos(a) * r, 0.5, Math.sin(a) * r), 0, C(0xb39ad6)));
   }
-  return { mango, rain, timber, bush, coco: mergeGeometries(coco), betel: mergeGeometries(betel), tal: mergeGeometries(tal), banana: mergeGeometries(banana), bamboo: mergeGeometries(bamboo), hyacinth: mergeGeometries(hyacinth) };
+  return { mango, rain, timber, bush, coco: mergeGeometries(coco), betel: mergeGeometries(betel), tal: mergeGeometries(tal), date: mergeGeometries(date), banana: mergeGeometries(banana), bamboo: mergeGeometries(bamboo), hyacinth: mergeGeometries(hyacinth) };
 }
 export type Species = keyof ReturnType<typeof species>;
 
@@ -378,14 +385,25 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
   if (hashRow(reg) % 5 === 0) {
     const a = rng.range(0, 3.14);
     const [cx, cz] = [rng.range(reg.x0 + 60, reg.x1 - 60), rng.range(reg.z0 + 60, reg.z1 - 60)];
-    for (let k = -9; k <= 9; k++) if (rng.chance(0.8)) tree('tal', cx + Math.cos(a) * k * 5.5, cz + Math.sin(a) * k * 5.5, rng.range(0.8, 1.15));
+    for (let k = -9; k <= 9; k++) if (rng.chance(0.8)) tree(k % 4 === 2 ? 'date' : 'tal', cx + Math.cos(a) * k * 5.5, cz + Math.sin(a) * k * 5.5, rng.range(0.8, 1.15));
   }
+  // Two or three date palms together at a field corner.
+  for (let i = 0; i < 2; i++) {
+    const [cx, cz] = [rng.range(reg.x0 + 12, reg.x1 - 12), rng.range(reg.z0 + 12, reg.z1 - 12)];
+    for (let k = rng.int(1, 4); k > 0; k--) tree('date', cx + rng.range(-7, 7), cz + rng.range(-7, 7), rng.range(0.8, 1.25));
+  }
+  // The garden of the Nawab's house, as photographed in 2017: clipped trees by the steps, areca palms at the edge of the lawn.
+  for (const [sp, x, z, s, up] of GARDEN) if (reg.has(x, z, 0.8)) put(sp, x, z, up || T.height(x, z), s);
   // Beyond the mapped upazila: groves that close the horizon.
   const beyond = outsideBy((reg.x0 + reg.x1) / 2, (reg.z0 + reg.z1) / 2) > 560;
   for (let i = 0; i < (beyond ? 90 : 4); i++) tree(rng.pick(['mango', 'rain', 'mango', 'bamboo', 'timber', 'coco'] as const), rng.range(reg.x0, reg.x1), rng.range(reg.z0, reg.z1), beyond ? 1.25 : 1);
   return out;
 }
 
+/** Species, position, size and, for the weeds that grow on the old roofs, height. */
+const GARDEN: [Species, number, number, number, number?][] = [['mango', -657.6, 1291.5, 0.55], ['bush', -653.5, 1290.4, 1.3], ['bush', -650.4, 1290.2, 1.3], ['bush', -632.4, 1295.5, 0.9], ['betel', -640.5, 1306.4, 1], ['betel', -637.6, 1306, 1.05], ['coco', -616.5, 1293, 1], ['coco', -668, 1285, 0.9], ['bamboo', -650, 1254, 1],
+  ['bush', -638.6, 1290.6, 0.45, 4.9], ['bush', -636, 1291.6, 0.35, 4.9], ['bush', -634.6, 1288, 0.4, 4.9], ['bush', -653.2, 1285.6, 0.3, 9.9], ['bush', -635.4, 1284.9, 0.32, 9.9], ['bush', -648.8, 1285.8, 0.22, 9.9],
+  ['bush', -666.4, 1291.4, 0.5, 6.9], ['bush', -667, 1295, 0.35, 7.6], ['bush', -666.2, 1305.6, 0.55, 7.2], ['bush', -668.6, 1308, 0.45, 6.9], ['bush', -673, 1293, 0.5, 6.8], ['bush', -661.5, 1284.5, 0.35, 4]];
 const hashRow = (r: Region) => (Math.imul(r.x0 / CHUNK + 700, 40503) ^ Math.imul(r.z0 / CHUNK + 900, 30011)) >>> 4;
 
 interface Stand { mesh: THREE.InstancedMesh; low: THREE.InstancedMesh; card: THREE.InstancedMesh }
@@ -404,7 +422,7 @@ export class Vegetation {
     const dark = foliageMaterial(t.leavesDark);
     const palm = foliageMaterial(t.fronds);
     const fans = foliageMaterial(t.fan);
-    const mat: Record<Species, THREE.MeshLambertMaterial> = { mango: dark, rain: leaf, timber: dark, bush: leaf, coco: palm, betel: palm, tal: fans, banana: palm, bamboo: leaf, hyacinth: leaf };
+    const mat: Record<Species, THREE.MeshLambertMaterial> = { mango: dark, rain: leaf, timber: dark, bush: leaf, coco: palm, betel: palm, tal: fans, date: palm, banana: palm, bamboo: leaf, hyacinth: leaf };
     const cards = portraits(renderer, full, (sp) => mat[sp].map!);
     const depth = new Map<THREE.Material, THREE.MeshDepthMaterial>();
     for (const [m, map] of [[leaf, t.leaves], [dark, t.leavesDark], [palm, t.fronds], [fans, t.fan]] as const) {
@@ -550,7 +568,7 @@ export class Grass {
           vec2 wp = uCam + mod(inst.xy - uCam + R, 2.0 * R) - R;
           vec4 d = texture2D(uData, ((wp - uOrg) / 5.0 + 0.5) / ${Terrain.WIN.toFixed(1)});
           vec4 pl = plotInfo(wp);
-          float crop = step(pl.x, 0.70) + step(0.84, pl.x) * step(pl.x, 0.94);
+          float crop = step(pl.x, 0.70) + step(0.80, pl.x) * step(pl.x, 0.94);
           float field = step(0.5, d.g) * (1.0 - step(0.3, pl.y)) * crop;
           float wild = (1.0 - step(0.5, d.g)) * step(0.22 + inst.z * 0.4, d.a) + step(0.5, d.g) * max(step(0.3, pl.y) * step(0.4, inst.z), (1.0 - crop) * step(0.86, inst.z));
           float hgt = field * (pl.x < 0.34 ? 0.34 : pl.x < 0.58 ? 0.58 : 0.8) + wild * (0.13 + 0.42 * inst.z * inst.z * inst.z);

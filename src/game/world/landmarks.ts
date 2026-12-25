@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { makeBox } from '../core/Collision.ts';
 import { newSample } from '../core/Path.ts';
 import type { Buildings } from './buildings.ts';
-import { mosqueGate, nawabFront } from './realsites.ts';
+import { mosqueGate } from './realsites.ts';
+import { brickfield, substation, kachari, kachariWing, mosqueVeranda, nawabHouse2, nawabMosque, tombs } from './heritage.ts';
 import { OSM_AREAS } from './osmData.ts';
 
 type V3 = [number, number, number];
@@ -334,28 +335,43 @@ export function ghat(B: Buildings, x: number, z: number, rot: number, w = 7) {
   for (const s of [-1, 1]) b.box('plaster', s * (w / 2 + 0.3), -3, -1.6, 0.5, 3.6, 6, 0xd2c8b2);
 }
 
-function nawabHouse(B: Buildings) {
-  const g = facing(B, OSM_AREAS.nawab);
-  const f = { x: g.x, z: g.z, rot: g.rot, w: 40, d: 13 };
-  const spot = B.find(f.x, f.z, f.w, f.d + 6, f.rot, 1);
-  if (spot) [f.x, f.z] = spot;
-  B.place(f.x, f.z, f.w, f.d + 2, f.rot, 12);
-  nawabFront(B, f.w);
-  const [px, pz] = world(f, 15, 8.8);
-  B.col.add(makeBox(px, pz, 7, 3.4, f.rot, -3, 5));
-  compound(B, g, 0xd9b59a, 'nawab', 8);
+/**
+ * The Nawab's compound. House, kachari and east range stand on their own mapped outlines (OpenStreetMap ways 1217743332,
+ * 1217743329, 1217743331) round the mapped lawn. Which is which follows from the photographs: those taken on the kachari's
+ * terrace see the house ahead on the left, its porch at the far end and the low range beyond. The short west range is not mapped.
+ */
+function nawabCompound(B: Buildings) {
+  const g = OSM_AREAS.nawab;
+  nawabHouse2(B, -644.4, 1273.4, 19.7, 26.3, 0.013);
+  kachari(B, -672.6, 1299.6, 21.6, 16.8, Math.PI / 2 + 0.02);
+  kachariWing(B, -626, 1284.6, 12.8, 6.3, 0.02);
+  kachariWing(B, -659.4, 1284.2, 8, 4.4, 0.013);
+  B.col.reserved.push(makeBox(g[0], g[1], g[2] - 2, g[3] - 2, g[4]));
 }
 
 /** Everything that stands on a mapped, named site. Runs before the town is filled in around it. */
 export function landmarks(B: Buildings) {
   station(B);
-  nawabHouse(B);
+  nawabCompound(B);
   stadium(B);
   terminal(B);
   const m = facing(B, OSM_AREAS.mosque);
-  // Photo of 2025: blue-grey walls, red bands, green domes, short corner turrets.
-  B.mosque(m.x, m.z, m.rot, true, 1, { wall: 0x9aa6b8, dome: 0x2f7d46, band: 0xc4475c });
-  mosqueGate(B, { ...m, w: 17, d: 18 });
+  nawabMosque(B, m.x, m.z, m.rot);
+  // Photographs of 2017 fix the rest: the Nawab's family lies in a row under the south wall, the veranda is on the east, away
+  // from Makkah, and the gatehouse stands before it on the mapped path.
+  const [tx, tz] = world(m, -2.2, 11.4);
+  B.col.add(makeBox(tx, tz, 9.8, 3.6, m.rot, -1, 1));
+  tombs(B, { ...m, w: 17, d: 15 }, -2.2, 11.4, 4);
+  const [vx, vz] = world(m, 12.4, 1.4);
+  mosqueVeranda(B, vx, vz, 7.2, 10, m.rot);
+  mosqueGate(B, { x: -702, z: 1308.2, w: 9, d: 3.2, rot: Math.PI / 2 + m.rot }, 5.2);
+  const sub = B.find(1356, 4412, 62, 44, 0.11, 1);
+  if (sub) substation(B, sub[0], sub[1], 0.11);
+  // Brickfields: outlines or chimney mapped, the kiln itself is the usual kind of the district.
+  for (const [x, z, rot] of [[-7233, -3535, 1.45], [-1701, -2325, 0.15], [982, 3980, 0.1]]) {
+    const p = B.find(x, z, 50, 38, rot, 1);
+    if (p) brickfield(B, p[0], p[1], rot);
+  }
   // The village mosque at Gondamara stands on its own mapped footprint.
   const g = facing(B, OSM_AREAS.gondamara);
   B.mosque(g.x, g.z, g.rot, false);

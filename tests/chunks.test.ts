@@ -22,6 +22,10 @@ let t = performance.now();
 const G = new Generator({ uv, shopSigns: ['a', 'b'], trade: { a: 'a', b: 'b' } }, 'x/');
 const L = G.L;
 const base = G.resident();
+// A shape with a surface nobody made stops the whole game at the loading screen.
+const kit = fs.readFileSync(new URL('../src/game/world/materials.ts', import.meta.url), 'utf8');
+const surfaces = new Set([...kit.slice(kit.indexOf('function createMaterials')).matchAll(/^    (\w+): /gm)].map((m) => m[1]));
+const unknown = new Set(base.batches.map((b) => b.mat).filter((m) => !surfaces.has(m)));
 if (!part) console.log(`network, terrain and landmarks in ${((performance.now() - t) / 1000).toFixed(1)} s; ${base.batches.reduce((a, b) => a + b.f.length, 0)} floats`);
 
 const squares: [number, number][] = [];
@@ -39,6 +43,7 @@ for (const [i, j] of mine) {
   times.push(performance.now() - t);
   let near = 0;
   for (const b of p.batches) {
+    if (!surfaces.has(b.mat)) unknown.add(b.mat);
     for (const v of b.f) if (!Number.isFinite(v)) { bad.push(`${i},${j} not a number in ${b.mat}`); break; }
     const n = b.f.length;
     if (b.lvl === 'F' || b.lvl === 'A') trisFar += n;
@@ -65,6 +70,7 @@ for (const [i, j] of mine) {
 times.sort((a, b) => a - b);
 const q = (k: number) => times[Math.floor((times.length - 1) * k)].toFixed(0);
 check(`${mine.length} of ${squares.length} squares build without broken numbers or anything solid on a road`, !bad.length, bad.length ? `${bad.length}: ${bad.slice(0, 8).join('; ')}` : 'none');
+check('every surface used exists', surfaces.size > 20 && !unknown.size, [...unknown].join(', ') || `${surfaces.size} surfaces`);
 check('a square builds quickly', Number(q(0.95)) < 900, `median ${q(0.5)} ms, 95% ${q(0.95)} ms, slowest ${q(1)} ms`);
 console.log(`floats per square: near ${(tris / mine.length / 1000).toFixed(0)}k (most ${(most / 1000).toFixed(0)}k), far ${(trisFar / mine.length / 1000).toFixed(0)}k`);
 if (!part) {

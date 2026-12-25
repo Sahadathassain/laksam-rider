@@ -9,7 +9,7 @@ Written by `node tools/institutions/build.mjs`. Every count below is counted fro
 | Colleges, and schools with a college | 8 | 3 | 0 | 3 | 0 | 2 | 0 | 0 |
 | Madrasahs | 19 | 1 | 4 | 4 | 0 | 10 | 0 | 0 |
 | Government buildings | 14 | 3 | 0 | 5 | 1 | 2 | 3 | 1 |
-| Stations, markets and landmarks | 29 | 17 | 0 | 7 | 4 | 1 | 0 | 5 |
+| Stations, markets and landmarks | 29 | 17 | 0 | 7 | 4 | 1 | 0 | 6 |
 
 - **Exact**: a mapped object on OpenStreetMap. 35 in all.
 - **Surveyed**: a GPS reading taken at the school by the Local Government Engineering Department in 2006. 64.
@@ -29,7 +29,7 @@ Written by `node tools/institutions/build.mjs`. Every count below is counted fro
 
 ## Missing visual references
 
-Openly licensed photographs were found for 6 subjects (33 pictures). **No openly licensed photograph of any of the 124 schools, colleges or madrasahs was found.** Their buildings in the game stand on real footprints where one is mapped, but colour, height, windows, gate and yard are modelled on the usual style of such schools and are not a likeness. The same is true of every government building except the Upazila Parishad gate.
+Openly licensed photographs were found for 7 subjects (43 pictures). **No openly licensed photograph of any of the 124 schools, colleges or madrasahs was found.** Their buildings in the game stand on real footprints where one is mapped, but colour, height, windows, gate and yard are modelled on the usual style of such schools and are not a likeness. The same is true of every government building except the Upazila Parishad gate.
 
 ## Position not known
 

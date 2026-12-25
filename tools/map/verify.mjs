@@ -11,6 +11,10 @@ import { OSM_PONDS } from '../../src/game/world/osmData.ts';
 const root = new URL('../../', import.meta.url);
 const gz = (f) => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`tools/map/raw/${f}`, root))));
 const X = gz('osm.json.gz');
+// Objects the first extract left out, read later.
+const more = JSON.parse(fs.readFileSync(new URL('tools/map/raw/extra.json', root)));
+X.nodes.push(...more.nodes);
+X.ways.push(...more.ways);
 const node = new Map(X.nodes.map(([id, lon, lat, tags]) => [id, { id, lon, lat, tags }]));
 const way = new Map(X.ways.map(([id, nodes, tags]) => [id, { id, nodes, tags }]));
 const rel = new Map(X.relations.map(([id, members, tags]) => [id, { id, members, tags }]));
@@ -57,6 +61,8 @@ const row = (p) => {
   const [lat, lon] = toGeo(p.x, p.z);
   const at = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
   if (p.ov) return `| ${p.name} | ${at} | Overture place ${p.ov} | (listing) | within tens of metres |`;
+  if (p.wd) return `| ${p.name} | ${at} | Wikidata ${p.wd} | (coordinate without a source) | |`;
+  if (!p.osm && INFO[p.id]?.conf === 'surveyed') return `| ${p.name} | ${at} | Government GPS survey | see INSTITUTION_QA.md | |`;
   if (!p.osm) return `| ${p.name} | ${at} | **${INFO[p.id]?.conf === 'village' ? 'Village only' : 'Approximate'}** | ${INFO[p.id] ? 'see INSTITUTION_QA.md' : 'none'} | |`;
   const d = gap(p), t = tags(p), [k, id] = p.osm.split(' ');
   if (d === null) bad.push(`${p.id}: ${p.osm} is not in the extract`);
@@ -165,7 +171,7 @@ What this table does **not** say:
 
 ## Places
 
-${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => !p.osm && !p.ov && INFO[p.id]?.conf === 'surveyed')} from the government GPS survey of schools, ${by((p) => !p.osm && !p.ov && !['village', 'surveyed'].includes(INFO[p.id]?.conf))} approximate, ${by((p) => INFO[p.id]?.conf === 'village')} marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
+${by((p) => p.osm)} from OpenStreetMap, ${by((p) => p.ov)} from Overture listings, ${by((p) => p.wd)} from Wikidata, ${by((p) => !p.osm && !p.ov && INFO[p.id]?.conf === 'surveyed')} from the government GPS survey of schools, ${by((p) => !p.osm && !p.ov && !p.wd && !['village', 'surveyed'].includes(INFO[p.id]?.conf))} approximate, ${by((p) => INFO[p.id]?.conf === 'village')} marking only a village or compound. Distance is from the marker to the object's outline or line. Map origin ${GEO.lat}, ${GEO.lon}; scale 1:1.
 
 One place was also compared with an independent source: Nawab Faizunnesa Government College is within 150 m of its Wikipedia coordinate (\`npm test\` checks this).
 
@@ -185,7 +191,7 @@ Roads move where a playable width needs room: parallel roads closer than their w
 
 | Thing | From the data | Modelled |
 | --- | --- | --- |
-| Roads, junctions (${Object.keys(L.nodes).length}), ${L.bridges.length} bridges, ${L.crossings.length} level crossings | Position and connection | Width, surface, signs, kerbs, lights; bridges where a mapped road meets mapped water |
+| Roads, junctions (${Object.keys(L.nodes).length}), ${L.bridges.length} road bridges, ${L.culverts.length} culverts, ${L.railBridges.length} railway bridges, ${L.crossings.length} level crossings | Position and connection | Width, surface, signs, kerbs, lights; bridges where a mapped road meets mapped water |
 | Railway | Track lines, station buildings, platforms | Trains, timetable, signals, gates |
 | River, canals, ${OSM_PONDS.length} ponds | Outline | Depth, steps, boats |
 | ${MODEL_PONDS.length} small homestead ponds | Nothing | All of it: decoration, not real ponds |
@@ -193,7 +199,8 @@ Roads move where a playable width needs room: parallel roads closer than their w
 | Named buildings (${SITES.length}) | Position; nearly all stand on a real footprint | How they look |
 | Village mosques without a name | A real footprint | That this building is the mosque: our choice |
 | Traffic lights (${SIGNALS.length}) | Junctions are real | The lights are a game feature |
-| Trees, crops, animals, people, vehicles, fuel stations, poles | Nothing | All of it |
+| High-voltage lines | Position of every tower | Height and shape of the towers |
+| Trees, crops, animals, people, vehicles, fuel stations, roadside poles | Nothing | All of it |
 | Ground | Nothing | Flat with raised roads and dug water: the area is a flood plain, and no height data was used |
 `;
 fs.writeFileSync(new URL('docs/MAP_VERIFICATION.md', root), md);
