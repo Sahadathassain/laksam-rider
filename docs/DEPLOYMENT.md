@@ -47,7 +47,7 @@ Needs WebGL 2: current Chrome, Edge, Firefox and Safari 15 or later. If the grap
 
 ## Licence duty
 
-The map uses OpenStreetMap and Overture data under the ODbL, and boundaries under CC BY 3.0 IGO. Keep the credits on the map screen and in the README, and publish changes to the map data under the same licence.
+The map uses OpenStreetMap and Overture data under the ODbL, and boundaries under CC BY 3.0 IGO, and building and tree heights under CC BY 4.0. Keep the credits on the map screen and in the README, and publish changes to the map data under the same licence.
 
 ## GitHub
 

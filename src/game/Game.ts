@@ -24,7 +24,7 @@ const Q: Record<Quality, { pr: number; shadow: number; half: number; grass: numb
   medium: { pr: 1, shadow: 1536, half: 42, grass: 6500, draw: 370, fog: 620, cars: 54, peds: 60 },
   high: { pr: 1.5, shadow: 2048, half: 62, grass: 15000, draw: 560, fog: 900, cars: 74, peds: 90 },
 };
-const TIMES: TimeOfDay[] = ['day', 'sunset', 'evening'];
+const TIMES: TimeOfDay[] = ['day', 'sunset', 'evening', 'night'];
 const DENSITY = { light: 0.5, normal: 1, busy: 1.5 };
 /** Missions keep the vehicle counts their safety rules and medal times were set with; Free Ride is busier. */
 const MISSION: Record<ModeId, number> = { free: 1, checkpoint: 0.75, traffic: 1, trial: 0.45 };
@@ -169,6 +169,17 @@ export class Game {
   /** Draw everything once, seen or not: drivers finish their work on a material only at its first use, and that must not happen mid-ride. */
   private warm() {
     const gl = this.renderer.getContext();
+    // One small square of every surface, so that those not near the start are ready too.
+    const g = new THREE.PlaneGeometry(0.1, 0.1);
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(12).fill(1), 3));
+    const samples = new THREE.Group();
+    for (const m of Object.values(this.world.mats)) for (const shade of [true, false]) {
+      const q = new THREE.Mesh(g, m);
+      q.receiveShadow = shade;
+      q.frustumCulled = false;
+      samples.add(q);
+    }
+    this.world.scene.add(samples);
     for (const s of [this.world.scene, this.garage.scene]) {
       const was: [THREE.Object3D, boolean, boolean][] = [];
       s.traverse((o) => {
@@ -176,13 +187,15 @@ export class Game {
         o.visible = true;
         o.frustumCulled = false;
       });
-      this.renderer.render(s, this.camera);
+      this.draw(s);
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
       for (const [o, v, f] of was) {
         o.visible = v;
         o.frustumCulled = f;
       }
     }
+    this.world.scene.remove(samples);
+    g.dispose();
   }
 
   dispose() {
@@ -485,7 +498,7 @@ export class Game {
       this.finish?.dispose();
       this.finish = want ? new Finish() : null;
     }
-    if (this.finish && scene === this.world.scene) this.finish.render(this.renderer, scene, this.camera, this.world.sky.night);
+    if (this.finish && scene === this.world.scene) this.finish.render(this.renderer, scene, this.camera, this.world.sky.night, this.world.sky.sun, this.world.sky.dir);
     else this.renderer.render(scene, this.camera);
   }
   /** Leave out the finishing pass, for comparisons. */

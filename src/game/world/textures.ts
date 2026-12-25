@@ -79,7 +79,9 @@ function normalFromField(size: number, f: Float32Array, strength: number) {
 function road(kind: string, seed: number) {
   const W = 512;
   const H = 1024;
-  const [c, x] = canvas(W, H);
+  // Drawn at twice the size of the layout, so the surface holds up right in front of the wheel.
+  const [c, x] = canvas(W * 2, H * 2);
+  x.scale(2, 2);
   const rng = makeRng(seed);
   const rural = kind === 'rural';
   x.fillStyle = rural ? '#6d675d' : kind === 'town' ? '#5f5e5b' : '#55565a';
@@ -118,9 +120,14 @@ function road(kind: string, seed: number) {
     x.stroke();
   }
   // Aggregate
-  const img = x.getImageData(0, 0, W, H);
+  const img = x.getImageData(0, 0, W * 2, H * 2);
+  const chips = new Float32Array(W * 4);
+  for (let k = 0; k < chips.length; k++) chips[k] = rng.next();
+  let run = 0;
   for (let i = 0; i < img.data.length; i += 4) {
-    const n = (rng.next() - 0.5) * 34;
+    // Mostly fine grit, now and then a pale or black stone two pixels wide.
+    if (run <= 0 && rng.next() < 0.03) run = 2;
+    const n = run-- > 0 ? (chips[(i >> 3) % chips.length] - 0.45) * 78 : (rng.next() - 0.5) * 30;
     img.data[i] += n;
     img.data[i + 1] += n;
     img.data[i + 2] += n;
@@ -676,6 +683,8 @@ export function createTextures() {
     brickN: relief(256, 2.2, (px, py) => { const r = Math.floor(py / 16); const u = (((px + (r % 2) * 32) % 64) + 64) % 64; return u < 2 || u > 62 || py % 16 < 2 ? 0 : 0.7; }),
     tinN: relief(256, 5, (px) => Math.sin((px / 256) * Math.PI * 2 * 12) * 0.5 + 0.5),
     pavingN: relief(256, 1.8, (px, py) => { const r = Math.floor(py / 32); const u = (((px + (r % 2) * 32) % 64) + 64) % 64; return u < 2 || u > 62 || py % 32 < 2 ? 0 : 0.7; }),
+    /** Relief of stones in tar, two metres and a bit across. */
+    grain: normalFromField(512, fbmField(512, 64, 3, 91), 2.6),
     plasterN: normalFromField(256, fbmField(256, 8, 6, 23), 1.7),
     fronds: fronds(),
     tuft: grassTuft(),

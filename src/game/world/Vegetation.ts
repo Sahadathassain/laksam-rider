@@ -270,8 +270,14 @@ function portraits(r: THREE.WebGLRenderer, full: Record<Species, THREE.BufferGeo
 export type Trees = Partial<Record<Species, number[] | Float32Array>>;
 const STEP = 9;
 
-/** Decides what grows in one square of the map. Trees are planted by our own rules; they are not surveyed. */
-export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region, homes: Plot[], seed: number): Trees {
+/** Height of each model as drawn at size 1, metres. */
+const TALL: Record<Species, number> = { mango: 6.6, rain: 9.6, timber: 10.8, bush: 1.8, coco: 10.2, betel: 9.6, tal: 11, date: 7.4, banana: 3.8, bamboo: 9, hyacinth: 0.3 };
+
+/**
+ * Decides what grows in one square of the map. Where the canopy height map (Meta and WRI, 10 m cells) covers the square, a tree
+ * stands where one was measured, as tall as it was measured; which kind it is follows our own rules. Elsewhere all of it is ours.
+ */
+export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region, homes: Plot[], seed: number, canopy: (x: number, z: number) => number = () => -1): Trees {
   const rng = makeRng(seed);
   const o = newSample();
   const out: Record<string, number[]> = {};
@@ -299,14 +305,40 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
   const float = (x: number, z: number) => {
     if (reg.has(x, z, 1.8) && T.height(x, z) < WATER_LEVEL - 0.45) put('hyacinth', x, z, WATER_LEVEL + 0.06, rng.range(0.8, 1.5));
   };
+  const real = canopy((reg.x0 + reg.x1) / 2, (reg.z0 + reg.z1) / 2) >= 0;
+  if (real) grove();
+  /** One tree per measured cell. Neighbouring cells lean to the same kinds, so that bamboo, palms and orchards form stands. */
+  function grove() {
+    for (let cx = Math.floor(reg.x0 / 10) * 10; cx < reg.x1; cx += 10) for (let cz = Math.floor(reg.z0 / 10) * 10; cz < reg.z1; cz += 10) {
+      const h = canopy(cx + 5, cz + 5);
+      if (h <= 0) continue;
+      const open = [[10, 0], [-10, 0], [0, 10], [0, -10]].filter(([u, v]) => canopy(cx + 5 + u, cz + 5 + v) <= 0).length;
+      const patch = Math.sin(cx * 0.031 + Math.sin(cz * 0.023) * 2.1) + Math.sin(cz * 0.037 - cx * 0.013);
+      const r = L.road(cx + 5, cz + 5, 16);
+      const kinds: readonly Species[] = h < 5 ? ['banana', 'mango', 'bush', 'banana', 'date']
+        : open >= 3 ? ['tal', 'date', 'timber', 'coco']
+        : r ? ['timber', 'rain', 'timber', 'mango', 'timber']
+        : patch > 0.95 ? ['bamboo', 'bamboo', 'bamboo', 'mango']
+        : patch < -0.95 ? ['betel', 'betel', 'coco', 'mango']
+        : h > 10.5 ? ['timber', 'rain', 'timber', 'betel', 'coco', 'rain'] : ['mango', 'timber', 'mango', 'betel', 'coco', 'mango'];
+      for (let k = 0; k < 4; k++) {
+        const sp = rng.pick(kinds);
+        const size = Math.max(0.72, Math.min(sp === 'mango' || sp === 'rain' ? 1.5 : 1.4, h / TALL[sp]));
+        if (!tree(sp, cx + rng.range(0.8, 9.2), cz + rng.range(0.8, 9.2), size)) continue;
+        // Undergrowth at the edge of a grove, where light gets in.
+        if (open && rng.chance(0.4)) tree('bush', cx + rng.range(0, 10), cz + rng.range(0, 10), rng.range(0.6, 1.1));
+        break;
+      }
+    }
+  }
   // A home stands in its own grove: fruit trees, palms and bamboo behind, bananas and bushes at the sides.
   for (const p of homes) {
     const town = zoneAt(p.x, p.z)?.kind === 'town';
-    const n = town ? rng.int(1, 3) : rng.int(6, 11);
+    const n = real ? (town ? 0 : rng.int(0, 2)) : town ? rng.int(1, 3) : rng.int(6, 11);
     for (let i = 0; i < n; i++) {
       const u = rng.range(-1, 1) * (p.w / 2 + 9);
       const back = Math.abs(u) > p.w / 2 + 2 ? rng.range(-1, 0.8) * (p.d / 2 + 5) : -(p.d / 2 + rng.range(2.4, 13));
-      tree(rng.pick(['mango', 'mango', 'timber', 'coco', 'betel', 'betel', 'betel', 'banana', 'bamboo', 'timber', 'bush', 'mango'] as const), p.x + u * p.c + back * p.s, p.z - u * p.s + back * p.c, rng.range(0.75, 1.1));
+      tree(real ? rng.pick(['banana', 'bush'] as const) : rng.pick(['mango', 'mango', 'timber', 'coco', 'betel', 'betel', 'betel', 'banana', 'bamboo', 'timber', 'bush', 'mango'] as const), p.x + u * p.c + back * p.s, p.z - u * p.s + back * p.c, rng.range(0.75, 1.1));
     }
   }
   for (const p of T.ponds) {
@@ -324,7 +356,7 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
           const z = a[1] + ((c[1] - a[1]) * s) / len;
           if (!reg.has(x, z)) continue;
           const side = pondDist(p, x + nx * 2, z + nz * 2) > 0 ? rng.range(3.4, 5) : -rng.range(3.4, 5);
-          if (rng.chance(0.72)) tree(rng.chance(0.7) ? row : rng.pick(['coco', 'betel', 'bush', 'banana', 'mango'] as const), x + nx * side, z + nz * side, rng.range(0.8, 1.1), 3.2);
+          if (!real && rng.chance(0.72)) tree(rng.chance(0.7) ? row : rng.pick(['coco', 'betel', 'bush', 'banana', 'mango'] as const), x + nx * side, z + nz * side, rng.range(0.8, 1.1), 3.2);
           if (rng.chance(0.3)) float(x - nx * side * rng.range(0.7, 1.3), z - nz * side * rng.range(0.7, 1.3));
         }
       });
@@ -350,7 +382,7 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
         if (wood < -0.7 || (e.type !== 'highway' && zoneAt(o.x, o.z)?.kind === 'town' && !rng.chance(0.16))) continue;
         const off = e.hw + rng.range(3.6, 6.2);
         const { x, z, tx, tz } = o;
-        tree(rng.pick(kinds), x + tz * off * sd, z - tx * off * sd, rng.range(0.8, 1.1), 3);
+        if (!real) tree(rng.pick(kinds), x + tz * off * sd, z - tx * off * sd, rng.range(0.8, 1.1), 3);
         if (rng.chance(0.55)) tree('bush', x + tz * (off + 1.6) * sd + 1.5, z - tx * (off + 1.6) * sd, rng.range(0.55, 1), 2.6);
       }
     }
@@ -364,13 +396,13 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
         if (rng.chance(0.42)) float(x + tz * w.hw * rng.range(0.35, 0.95) * sd, z - tx * w.hw * rng.range(0.35, 0.95) * sd);
         if (!rng.chance(0.5)) continue;
         const off = w.hw + w.bank + rng.range(0, 5);
-        tree(rng.pick(['bamboo', 'bush', 'coco', 'bush', 'mango', 'timber'] as const), x + tz * off * sd, z - tx * off * sd);
+        tree(real ? 'bush' : rng.pick(['bamboo', 'bush', 'coco', 'bush', 'mango', 'timber'] as const), x + tz * off * sd, z - tx * off * sd);
       }
     }
   }
   // Homestead woods: every village sits inside a belt of trees, which is what closes the view across the fields.
   const seedAt = homes.filter((p) => zoneAt(p.x, p.z)?.kind !== 'town');
-  for (let k = 0, m = Math.min(16, Math.ceil(seedAt.length * 0.5)); k < m; k++) {
+  for (let k = 0, m = real ? 0 : Math.min(16, Math.ceil(seedAt.length * 0.5)); k < m; k++) {
     const p = rng.pick(seedAt);
     const a = rng.range(0, 6.283);
     const [cx, cz] = [p.x + Math.cos(a) * rng.range(14, 34), p.z + Math.sin(a) * rng.range(14, 34)];
@@ -382,13 +414,13 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
     }
   }
   // Rows of palmyra on the banks between fields.
-  if (hashRow(reg) % 5 === 0) {
+  if (!real && hashRow(reg) % 5 === 0) {
     const a = rng.range(0, 3.14);
     const [cx, cz] = [rng.range(reg.x0 + 60, reg.x1 - 60), rng.range(reg.z0 + 60, reg.z1 - 60)];
     for (let k = -9; k <= 9; k++) if (rng.chance(0.8)) tree(k % 4 === 2 ? 'date' : 'tal', cx + Math.cos(a) * k * 5.5, cz + Math.sin(a) * k * 5.5, rng.range(0.8, 1.15));
   }
   // Two or three date palms together at a field corner.
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < (real ? 0 : 2); i++) {
     const [cx, cz] = [rng.range(reg.x0 + 12, reg.x1 - 12), rng.range(reg.z0 + 12, reg.z1 - 12)];
     for (let k = rng.int(1, 4); k > 0; k--) tree('date', cx + rng.range(-7, 7), cz + rng.range(-7, 7), rng.range(0.8, 1.25));
   }
@@ -396,7 +428,7 @@ export function plant(L: Layout, T: TerrainModel, col: ColliderGrid, reg: Region
   for (const [sp, x, z, s, up] of GARDEN) if (reg.has(x, z, 0.8)) put(sp, x, z, up || T.height(x, z), s);
   // Beyond the mapped upazila: groves that close the horizon.
   const beyond = outsideBy((reg.x0 + reg.x1) / 2, (reg.z0 + reg.z1) / 2) > 560;
-  for (let i = 0; i < (beyond ? 90 : 4); i++) tree(rng.pick(['mango', 'rain', 'mango', 'bamboo', 'timber', 'coco'] as const), rng.range(reg.x0, reg.x1), rng.range(reg.z0, reg.z1), beyond ? 1.25 : 1);
+  for (let i = 0; i < (beyond && !real ? 90 : real ? 0 : 4); i++) tree(rng.pick(['mango', 'rain', 'mango', 'bamboo', 'timber', 'coco'] as const), rng.range(reg.x0, reg.x1), rng.range(reg.z0, reg.z1), beyond ? 1.25 : 1);
   return out;
 }
 

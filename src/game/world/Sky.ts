@@ -1,24 +1,27 @@
 import * as THREE from 'three';
 import { skyUniforms } from '../vehicles/parts.ts';
 import { damp } from '../core/math.ts';
+import './air.ts';
 import { timeUniform, windUniform } from './Vegetation.ts';
 
-export type TimeOfDay = 'day' | 'sunset' | 'evening';
+export type TimeOfDay = 'day' | 'sunset' | 'evening' | 'night';
 interface Preset {
   el: number; az: number; top: number; hor: number; sun: number; sunI: number; hemiSky: number; hemiGround: number; hemiI: number;
   fog: number; cloud: number; cloudDark: number; cover: number; night: number; exposure: number;
 }
 export const PRESETS: Record<TimeOfDay, Preset> = {
-  day: { el: 43, az: 215, top: 0x3f7ab8, hor: 0xd3dfe4, sun: 0xffecc8, sunI: 4.1, hemiSky: 0xbfd6ea, hemiGround: 0x7d7352, hemiI: 1.12, fog: 0xc9d5d8, cloud: 0xffffff, cloudDark: 0xb4c0c8, cover: 0.5, night: 0, exposure: 1 },
+  day: { el: 43, az: 215, top: 0x2f6cb3, hor: 0xcfdfe8, sun: 0xffe9c2, sunI: 4.5, hemiSky: 0xbfd6ea, hemiGround: 0x7d7352, hemiI: 1.12, fog: 0xc9d5d8, cloud: 0xffffff, cloudDark: 0xb4c0c8, cover: 0.5, night: 0, exposure: 1 },
   sunset: { el: 10, az: 262, top: 0x54719f, hor: 0xffbd7c, sun: 0xffa552, sunI: 3.6, hemiSky: 0xbdb0cc, hemiGround: 0x6b5338, hemiI: 1.0, fog: 0xdfb591, cloud: 0xffcfa6, cloudDark: 0x9a7685, cover: 0.5, night: 0.45, exposure: 1.05 },
-  evening: { el: 22, az: 120, top: 0x0f1c3d, hor: 0x56608a, sun: 0x9db6ff, sunI: 0.55, hemiSky: 0x6f86c4, hemiGround: 0x3a3a48, hemiI: 1.35, fog: 0x3c4668, cloud: 0x59658c, cloudDark: 0x27304d, cover: 0.44, night: 1, exposure: 1.12 },
+  /** The blue half hour: the sun is down, the west still glows and the lamps come on. */
+  evening: { el: 5, az: 268, top: 0x22375f, hor: 0xcb9a80, sun: 0xffa680, sunI: 0.8, hemiSky: 0x8fa3c8, hemiGround: 0x4c4a48, hemiI: 1.5, fog: 0x7f7f90, cloud: 0xa08c94, cloudDark: 0x434a63, cover: 0.48, night: 0.78, exposure: 1.1 },
+  night: { el: 34, az: 120, top: 0x070e22, hor: 0x2a3458, sun: 0x9db6ff, sunI: 0.6, hemiSky: 0x5f76b4, hemiGround: 0x2a2a36, hemiI: 1.05, fog: 0x1f2840, cloud: 0x36415f, cloudDark: 0x151c30, cover: 0.46, night: 1, exposure: 1.14 },
 };
 
 const DAWN: Preset = { ...PRESETS.sunset, az: 98 };
 /** One full day in seconds, and what the sky does during it: [share of the day, look at its end]. */
 export const DAY = 720;
-const HOURS: [number, Preset][] = [[0.36, PRESETS.day], [0.1, PRESETS.sunset], [0.07, PRESETS.sunset], [0.08, PRESETS.evening], [0.23, PRESETS.evening], [0.06, DAWN], [0.1, PRESETS.day]];
-const START: Record<TimeOfDay, number> = { day: 0, sunset: 0.46, evening: 0.61 };
+const HOURS: [number, Preset][] = [[0.3, PRESETS.day], [0.1, PRESETS.sunset], [0.06, PRESETS.sunset], [0.07, PRESETS.evening], [0.04, PRESETS.evening], [0.07, PRESETS.night], [0.2, PRESETS.night], [0.06, DAWN], [0.1, PRESETS.day]];
+const START: Record<TimeOfDay, number> = { day: 0, sunset: 0.4, evening: 0.53, night: 0.64 };
 const ca = new THREE.Color();
 const cb = new THREE.Color();
 const COLOURS = ['top', 'hor', 'hemiSky', 'hemiGround', 'fog', 'cloud', 'cloudDark'] as const;

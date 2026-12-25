@@ -200,6 +200,14 @@ export class Props {
       new THREE.MeshBasicMaterial({ map: tex.glow, color: 0xffc77a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 }),
       Props.MAX,
     );
+    this.pools.material.onBeforeCompile = (sh) => {
+      sh.uniforms.uNoise = { value: tex.ground };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp = (instanceMatrix * vec4(position, 1.0)).xz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vWp; uniform sampler2D uNoise;').replace('#include <map_fragment>', `
+        float r = length(vMapUv - 0.5) * 2.0;
+        float n = texture2D(uNoise, vWp * 0.37).r * 0.6 + texture2D(uNoise, vWp * 0.06).r * 0.4;
+        diffuseColor.a *= pow(max(1.0 - r, 0.0), 1.35) * (0.45 + 0.95 * n);`);
+    };
     this.pools.count = 0;
     this.pools.frustumCulled = false;
     this.pools.visible = false;
@@ -216,7 +224,7 @@ export class Props {
 
   setNight(n: number) {
     this.pools.visible = n > 0.4;
-    this.pools.material.opacity = Math.max(0, n - 0.3) * 1.25;
+    this.pools.material.opacity = Math.max(0, n - 0.3) * 0.42;
   }
 
   /** state(node, edge) -> 0 red, 1 amber, 2 green */

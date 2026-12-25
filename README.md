@@ -3,12 +3,13 @@
 A 3D open-world motorcycle game for the browser, set in Laksam Upazila, Cumilla, Bangladesh. Play it at https://laksam-rider.vercel.app
 
 The map covers the municipality and all eight unions as one connected world at 1:1 scale: about 600 km of roads, 110,000 building footprints, the railways, the Dakatia, canals and ponds, and 215 named places, among them the schools, colleges and madrasahs on the official list.
-How buildings look, shop names, trees, people and traffic are modelled. [docs/MAP_VERIFICATION.md](docs/MAP_VERIFICATION.md) lists the coverage of each union, what is real, what is modelled and what is missing.
+How buildings look, shop names, kinds of trees, people and traffic are modelled. [docs/MAP_VERIFICATION.md](docs/MAP_VERIFICATION.md) lists the coverage of each union, what is real, what is modelled and what is missing.
 
 ## Map credits
 
 - Roads, rail, water, places: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
 - Building footprints: [Overture Maps Foundation](https://overturemaps.org), with OpenStreetMap, Google Open Buildings and Microsoft data, ODbL 1.0; some places CDLA-Permissive 2.0
+- Building heights: Google Open Buildings 2.5D Temporal (2023), CC BY 4.0. Tree positions and heights: High Resolution Canopy Height Maps, Meta and World Resources Institute, CC BY 4.0; see [tools/map/measure](tools/map/measure/README.md)
 - Institutions: names from the Laksam Upazila portal and the Cumilla Board; sources and how sure each position is in [LAKSAM_INSTITUTION_MAPPING_PROGRESS.md](LAKSAM_INSTITUTION_MAPPING_PROGRESS.md) and [docs/INSTITUTION_QA.md](docs/INSTITUTION_QA.md)
 - Reference photographs, not shipped with the game: [assets/reference/laksam](assets/reference/laksam/README.md)
 - Union boundaries: Bangladesh Bureau of Statistics and OCHA, through [geoBoundaries](https://www.geoboundaries.org), CC BY 3.0 IGO

@@ -27,8 +27,12 @@ say(`landmarks placed: ${col.all.size} solid parts, ${col.reserved.length} groun
 
 // --- Footprints -> oriented boxes in metres --------------------------------------------
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('raw/footprints.json.gz', import.meta.url))));
+// Measured height of each footprint, 2023 (see tools/map/measure/README.md). 0: nothing measured there.
+const HEIGHT = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('raw/heights.json.gz', import.meta.url))));
+if (HEIGHT.length !== F.length) throw new Error('heights.json.gz belongs to other footprints: run tools/map/measure/pack.mjs again');
+const storeys = (h) => (h < 4.7 ? 1 : h < 7.5 ? 2 : h < 10.2 ? 3 : h < 12.8 ? 4 : h < 15.5 ? 5 : 6);
 const total = {}, kept = {}, src = {}, drop = { small: 0, road: 0, water: 0, landmark: 0, overlap: 0 };
-let list = F.map(([lon, lat, w, d, rot, s, cls, fl]) => { const [x, z] = toXZ(lon, lat); return { x, z, w, d, rot, s, cls, fl }; }).filter((b) => outside([b.x, b.z]) < 700);
+let list = F.map(([lon, lat, w, d, rot, s, cls, fl], i) => { const [x, z] = toXZ(lon, lat); return { x, z, w, d, rot, s, cls, fl, h: HEIGHT[i] }; }).filter((b) => outside([b.x, b.z]) < 700);
 for (const b of list) { const u = (b.u = unionAt([b.x, b.z])?.id ?? 'edge'); total[u] = (total[u] ?? 0) + 1; }
 say(`${list.length} footprints on the map`);
 const n0 = list.length;
@@ -88,7 +92,7 @@ say(`${out.length} of ${n0} kept; left out:`, J(drop), `; moved ${pushed} (media
 const at = new Buckets(50); for (const b of out) { b.c = Math.cos(b.rot); b.s2 = b.s; b.s = Math.sin(b.rot); at.add(b, b.x, b.z, Math.max(b.w, b.d) / 2); }
 const near = (x, z, r) => { const s = new Set(); for (let i = -r; i <= r; i += 50) for (let j = -r; j <= r; j += 50) for (const b of at.at(x + i, z + j)) if (Math.hypot(b.x - x, b.z - z) < r) s.add(b); return [...s]; };
 function face(b, tx, tz) { const want = Math.atan2(tx - b.x, tz - b.z); let best = [0, -2]; for (let k = 0; k < 4; k++) { const c = Math.cos(b.rot + (k * Math.PI) / 2 - want); if (c > best[1]) best = [k, c]; } if (best[0] % 2) [b.w, b.d] = [b.d, b.w]; b.rot += (best[0] * Math.PI) / 2; }
-const rng = makeRng(515);
+const rng = makeRng(515); let measured = 0;
 for (const b of out) {
   const r = L.road(b.x, b.z, 130), zone = zoneAt(b.x, b.z, 15), town = zone?.kind === 'town', bazaar = zone?.kind === 'bazaar', A = b.w * b.d;
   if (r && !b.front) { r.path.at(r.s, o); face(b, o.x, o.z); }
@@ -99,8 +103,14 @@ for (const b of out) {
   else if ((town || bazaar) && front && lo > 3 && A < 420) { b.kind = K.shop; b.v = town ? rng.pick([1, 1, 2, 2, 3, 4]) : rng.pick([1, 1, 1, 2, 2, 3]); }
   else if (A > 95 && lo > 7.5) { b.kind = K.shop; b.v = town ? rng.pick([1, 2, 2, 3, 4, 5]) : rng.pick([1, 1, 1, 2, 2]); }
   else { b.kind = K.house; b.v = A < 28 || lo < 4.6 ? 5 : rng.int(0, 4); }
+  // The measured height decides the number of storeys; a count given on the map comes before it.
+  if (b.h >= 2 && !b.front) {
+    if (b.kind === K.shop || b.kind === K.block) { b.v = storeys(b.h); measured++; }
+    else if (b.kind === K.house && b.h >= 5.6 && A > 45 && lo > 5) { b.kind = K.shop; b.v = storeys(b.h); measured++; }
+  }
   if (b.kind === K.shop && b.fl) b.v = Math.min(6, b.fl);
 }
+say(`${measured} buildings with storeys from their measured height`);
 // Each village and bazaar has its mosque: where none is tagged, a mid-sized footprint near the middle stands in for it.
 // What the map itself says a building is goes before our reading of its size.
 let typed = 0; const untyped = [];
@@ -111,7 +121,7 @@ for (const t of JSON.parse(fs.readFileSync(new URL('raw/typed-buildings.json', i
   typed++; b.typed = t.osm;
   if (t.kind === 'mosque') { b.kind = K.mosque; b.v = 0; }
   else if (t.kind === 'industrial') { b.kind = K.shed; b.v = 0; }
-  else { if (b.w < b.d) { [b.w, b.d] = [b.d, b.w]; b.rot += Math.PI / 2; } b.kind = K.block; b.v = t.levels || (b.w * b.d > 260 ? 2 : 1); }
+  else { if (b.w < b.d) { [b.w, b.d] = [b.d, b.w]; b.rot += Math.PI / 2; } b.kind = K.block; b.v = t.levels || (b.h >= 2 ? storeys(b.h) : b.w * b.d > 260 ? 2 : 1); }
 }
 say(`${typed} buildings drawn as the type the map gives; no outline left for: ${untyped.join('; ') || 'none'}`);
 let stand = 0;

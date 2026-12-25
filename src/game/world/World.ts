@@ -113,7 +113,16 @@ export class World {
         vec3 n1 = texture2D(normalMap, vNormalMapUv + vec2(uTime * 0.008, uTime * 0.005)).xyz * 2.0 - 1.0;
         vec3 n2 = texture2D(normalMap, vNormalMapUv * 0.43 - vec2(uTime * 0.005, uTime * 0.007)).xyz * 2.0 - 1.0;
         vec3 mapN = normalize(vec3((n1.xy + n2.xy) * normalScale, 1.0));
-        normal = normalize(tbn * mapN);`);
+        normal = normalize(tbn * mapN);`).replace('#include <opaque_fragment>', `
+        // Banks and trees darken what a low view mirrors; steeply down you see the green-brown water itself.
+        vec3 eyeV = normalize(vViewPosition);
+        float up = (vec4(reflect(-eyeV, normal), 0.0) * viewMatrix).y;
+        float bank = 1.0 - smoothstep(0.03, 0.2, up);
+        outgoingLight = mix(outgoingLight, outgoingLight * vec3(0.42, 0.50, 0.36), bank * 0.75);
+        #if NUM_DIR_LIGHTS > 0
+          outgoingLight += directionalLights[0].color * pow(max(dot(reflect(-eyeV, normal), directionalLights[0].direction), 0.0), 420.0) * 1.6;
+        #endif
+        #include <opaque_fragment>`);
     };
   }
 

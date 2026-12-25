@@ -53,6 +53,8 @@ export class Generator {
   private url: string;
   private tiles = new Map<string, Promise<void>>();
   private homes = new Map<string, PlotB[]>();
+  /** Measured tree height in 10 m cells, one sheet per tile. */
+  private canopy = new Map<string, Uint8Array>();
   private yards: Box[] = [];
 
   constructor(atlas: AtlasInfo, url: string, L = new Layout()) {
@@ -90,6 +92,9 @@ export class Generator {
     }
     if (!r?.ok) throw new Error(`No footprints for ${i} ${j}`);
     const a = new Uint16Array(await r.arrayBuffer());
+    // Without the tree sheet the square is planted by rule, as before.
+    const t = await fetch(`${this.url}t_${i}_${j}.bin`).catch(() => null);
+    if (t?.ok) this.canopy.set(`${i}_${j}`, new Uint8Array(await t.arrayBuffer()));
     for (let n = 0; n < a.length; n += 6) {
       const rot = a[n + 4] / 10000;
       const p: PlotB = { x: i * TILE + a[n] / 32, z: j * TILE + a[n + 1] / 32, w: a[n + 2] / 100, d: a[n + 3] / 100, rot, c: Math.cos(rot), s: Math.sin(rot), kind: a[n + 5] >> 8, v: a[n + 5] & 255 };
@@ -149,7 +154,14 @@ export class Generator {
     const { wires, lamps } = buildProps(b, L, T, col, this.atlas.uv, reg, this.signs.get(`${ci}|${cj}`) ?? []);
     buildPower(b, col, reg, (x, z) => T.height(x, z), wires, (x, z) => { const r = L.road(x, z, 12); return !r || r.d > r.ref.hw + 1; });
     if (level === 'up') return { ...this.pack(b, bl, col), batches: b.take() };
-    const trees = plant(L, T, col, reg, homes, hash(ci, cj, 2));
+    const trees = plant(L, T, col, reg, homes, hash(ci, cj, 2), (x, z) => {
+      const [i, j] = [Math.floor(x / TILE), Math.floor(z / TILE)];
+      const s = this.canopy.get(`${i}_${j}`);
+      if (!s) return -1;
+      const c = Math.floor((z - j * TILE) / 10) * 200 + Math.floor((x - i * TILE) / 10);
+      const q = (s[c >> 1] >> (c & 1 ? 4 : 0)) & 15;
+      return q ? 2 + q * 1.5 : 0;
+    });
     const herds = populateLife(L, T, col, reg, hash(ci, cj, 3));
     const walks = this.walks(reg, col);
     const ground = T.chunk(ci, cj);

@@ -25,6 +25,15 @@ const SIGN_STYLES = [
   ['#f4c21b', '#8d1420', '#173a22'], ['#f3efe2', '#a4161f', '#14507a'], ['#5a1a6b', '#ffe15c', '#ffffff'], ['#0a6d7c', '#ffffff', '#ffe06a'],
 ];
 
+/** Marks a pane as glass: the window materials read the lower alpha and mirror the sky there. */
+function pane(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  c.save();
+  c.globalCompositeOperation = 'destination-out';
+  c.fillStyle = 'rgba(0,0,0,.2)';
+  c.fillRect(x, y, w, h);
+  c.restore();
+}
+
 export class Atlas {
   canvas = document.createElement('canvas');
   ctx: CanvasRenderingContext2D;
@@ -410,6 +419,7 @@ export class Atlas {
       g.addColorStop(1, '#456575');
       c.fillStyle = g;
       c.fillRect(8, 8, 114, 134);
+      pane(c, 8, 8, 114, 134);
       c.fillStyle = '#d9d2bd';
       c.fillRect(62, 8, 6, 134);
       c.fillRect(8, 46, 114, 5);
@@ -445,6 +455,7 @@ export class Atlas {
       c.fillRect(66, 9, 55, 132);
       c.fillStyle = 'rgba(190,60,60,.28)';
       c.fillRect(9, 9, 24, 132);
+      pane(c, 9, 9, 112, 132);
       c.strokeStyle = '#8f8a7c';
       c.lineWidth = 3;
       for (const y of [30, 56, 82, 108]) c.strokeRect(12, y, 106, 0.5);

@@ -77,6 +77,17 @@ Measured at 1280×720 on a laptop with Intel UHD 620 graphics, high quality:
 
 The graphics chip was running slowly when these were taken, so only the comparison between columns means anything. Riding across the map later in the same session, the new version ran at a median of 16.7 ms a frame. Adaptive resolution and the medium and low settings remain for slower machines.
 
+## Measured heights, trees and light (26 December 2026)
+
+- **Storeys** of about 10,800 shops, blocks and larger homes now follow a measured building height (Google Open Buildings 2.5D Temporal, 2023, CC BY 4.0) instead of chance. The measurement is an estimate from satellite pictures and runs low for tall buildings; a count from the map or a photograph wins.
+- **Trees** stand where trees were measured, about as tall as measured (canopy height map by Meta and the World Resources Institute, CC BY 4.0, read in 10 m cells). The kind of tree is our choice.
+- **Air**: haze is bluish in the middle distance, glows round a low sun and lies as thin mist over the fields at sunset and dusk.
+- **Surfaces**: roads have visible stones and worn lines; window panes mirror the sky; tin roofs catch the sun; water darkens under its banks.
+- **Hours**: day, sunset, evening (dusk with the lamps on) and a new night. High quality adds sunlight streaming past roofs and crowns, and light sharpening.
+- **Speed**: nine fixed views, old and new build on the same laptop at 1280×720. High 29 to 44 ms a frame before and after, medium the same within the spread between runs. Every surface is now prepared while loading, so none causes a pause during a ride.
+
+Google Maps and Street View were not used: their terms do not allow building models or data from them.
+
 ## Pending
 
 - Position and photographs of the four priority places.
